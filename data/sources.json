@@ -1,5 +1,5 @@
 {
-  "description": "Provenance of every source PDF in data/raw/. Written by hand when a PDF is added; pipeline code never writes data/raw/.",
+  "description": "Provenance of every source PDF in data/raw/. Written by hand when a PDF is added; pipeline code never writes data/raw/. Handbook PDFs (kind 'handbook') are never committed: the UGC holds sole publishing rights; only derived tables are.",
   "sources": [
     {
       "academic_year": "2017/2018",
@@ -52,6 +52,136 @@
       "downloaded": "2026-12-22",
       "matches_reference_copy": true,
       "notes": "Downloaded from ugc.ac.lk; sha256 identical to madukamalruk/sri-lanka-ugc-cutoffs-dataset@578ee9d copy."
+    },
+    {
+      "academic_year": "2016/2017",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2016_2017/HANDBOOK__2016-2017_ENGLISH.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2016_17/HANDBOOK%20%202016-2017%20ENGLISH.pdf",
+      "sha256": "7339cafae810b7f1f05f3a82fdd5af5ff4d6be182626351bb13ce4b1d7127742",
+      "bytes": 37273953,
+      "downloaded": "2026-12-22",
+      "text_layer": false,
+      "notes": "Image-only scan (no text layer); not parsed. Cover checked for the academic year."
+    },
+    {
+      "academic_year": "2017/2018",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2017_2018/ENGLISH_HANDBOOK_2017-2018.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2017_18/ENGLISH%20HANDBOOK%202017-2018.pdf",
+      "sha256": "5f95c80229be79602e897405f4000688de55e91714a67561c00649351819be92",
+      "bytes": 65923780,
+      "downloaded": "2026-12-22",
+      "text_layer": false,
+      "notes": "Image-only scan (no text layer); not parsed. Cover checked for the academic year."
+    },
+    {
+      "academic_year": "2018/2019",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2018_2019/ENGLISH_HANDBOOK.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2018_19/ENGLISH%20HANDBOOK.pdf",
+      "sha256": "cdd6b9b2e580cae29c632b274575ee75c860b7283f3dd1479130866af8564e40",
+      "bytes": 64090800,
+      "downloaded": "2026-12-22",
+      "text_layer": false,
+      "notes": "Image-only scan (no text layer); not parsed. Cover checked for the academic year."
+    },
+    {
+      "academic_year": "2019/2020",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2019_2020/ENGLISH_HANDBOOK.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://ugc.ac.lk/downloads/admissions/Handbook_2019_20/ENGLISH%20HANDBOOK.pdf",
+      "sha256": "555735ac3b6b42851ae0d53424d0b1d3dc64d2d3d12524c4f9daf173ccdb6375",
+      "bytes": 2039493,
+      "downloaded": "2026-12-22",
+      "text_layer": true,
+      "notes": "Official UGC Student Handbook (English). Title year checked."
+    },
+    {
+      "academic_year": "2020/2021",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2020_2021/HANDBOOK_ENGLISH.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://ugc.ac.lk/downloads/admissions/Handbook_2020_21/HANDBOOK_ENGLISH.pdf",
+      "sha256": "b5a6ef45e427416b0aee2cff15a50c05760ea14bd4b8df8c3b2c0712fe7ea7f5",
+      "bytes": 6802796,
+      "downloaded": "2026-12-22",
+      "text_layer": true,
+      "notes": "Official UGC Student Handbook (English). Title year checked."
+    },
+    {
+      "academic_year": "2021/2022",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2021_2022/HANDBOOK_ENGLISH.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2021_22/HANDBOOK_ENGLISH.pdf",
+      "sha256": "fc9add3cd46424b06993f304520b5eb1f14954e6c6e206ccd0edb8053ff53104",
+      "bytes": 57911704,
+      "downloaded": "2026-12-22",
+      "text_layer": false,
+      "notes": "Image-only scan (no text layer); not parsed. Cover checked for the academic year."
+    },
+    {
+      "academic_year": "2022/2023",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2022_2023/student_handbook_english.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://ugc.ac.lk/downloads/admissions/Handbook_2022_23/student_handbook_english.pdf",
+      "sha256": "86e2123c9da5e5c0465faad6bc372540ce930a4212169bd96687701e85e781a1",
+      "bytes": 5455457,
+      "downloaded": "2026-12-22",
+      "text_layer": true,
+      "notes": "Official UGC Student Handbook (English). Title year checked."
+    },
+    {
+      "academic_year": "2023/2024",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2023_2024/student_handbook_english.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://ugc.ac.lk/downloads/admissions/Handbook_2023_24/student_handbook_english.pdf",
+      "sha256": "3596b061460d2f414b2fcf1926df11fca45ef4624f728001687f91df2aed930a",
+      "bytes": 12181230,
+      "downloaded": "2026-12-22",
+      "text_layer": true,
+      "notes": "Official UGC Student Handbook (English). Title year checked."
+    },
+    {
+      "academic_year": "2024/2025",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2024_2025/student_handbook_english.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2024_25/student_handbook_english.pdf",
+      "sha256": "d8457dc3dab446f2ef09e792aa4abc3f5f0cb0104b147213d475d327ef365255",
+      "bytes": 5876649,
+      "downloaded": "2026-12-22",
+      "text_layer": true,
+      "notes": "Official UGC Student Handbook (English). Title year checked."
+    },
+    {
+      "academic_year": "2025/2026",
+      "syllabus": "combined",
+      "path": "data/raw/handbooks/2025_2026/student_handbook_english.pdf",
+      "kind": "handbook",
+      "origin": "official",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf",
+      "sha256": "8b9cc7b24ed2a10ed19c22a1e12d0a9336c0db15f1623ea2aca35334e005c93d",
+      "bytes": 14961593,
+      "downloaded": "2026-12-22",
+      "text_layer": true,
+      "notes": "Official UGC Student Handbook (English). Title year checked."
     }
   ],
   "not_found": [
