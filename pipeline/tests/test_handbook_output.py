@@ -30,7 +30,9 @@ UNICODE_COLUMNS = [
     "course_id",
     "university_id",
     "course_proposed_intake",
+    "intake_source",
     "media",
+    "media_source",
     "aptitude_test",
     "has_history",
     "source_page",
@@ -70,6 +72,20 @@ def test_unicodes_schema_and_uniqueness(unicodes: pd.DataFrame) -> None:
     assert set(unicodes["aptitude_test"].unique()) <= {True, False}
     assert unicodes["course_raw"].notna().all()
     assert unicodes["university_raw"].notna().all()
+
+
+def test_intake_and_media_cite_clause_and_page(unicodes: pd.DataFrame) -> None:
+    with_intake = unicodes[unicodes["course_proposed_intake"].notna()]
+    assert (
+        with_intake["intake_source"].str.fullmatch(r"§2\.2\.[\d.]+(?: \(\d+\))?, PDF p\.\d+").all()
+    )
+    with_media = unicodes[unicodes["media"].notna()]
+    assert with_media["media_source"].str.fullmatch(r"§2\.2\.[\d.]+(?: \(\d+\))?, PDF p\.\d+").all()
+    assert set("".join(with_media["media"]).replace(", ", "|").split("|")) <= {
+        "Sinhala",
+        "Tamil",
+        "English",
+    }
 
 
 def test_one_row_per_unicode_per_text_handbook(unicodes: pd.DataFrame) -> None:

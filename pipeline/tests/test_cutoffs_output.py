@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from ugc_pipeline.ingest_reference import CUTOFF_SCHEMA
+from ugc_pipeline.build_dataset import MERGED_SCHEMA
 from ugc_pipeline.reference import REPO_ROOT
 
 CUTOFFS = REPO_ROOT / "data" / "processed" / "cutoffs.parquet"
@@ -33,7 +33,7 @@ def cutoffs() -> pd.DataFrame:
 
 
 def test_matches_the_cutoffs_schema(cutoffs: pd.DataFrame) -> None:
-    CUTOFF_SCHEMA.validate(cutoffs)
+    MERGED_SCHEMA.validate(cutoffs)
 
 
 def test_25_districts_per_course_university_year(cutoffs: pd.DataFrame) -> None:

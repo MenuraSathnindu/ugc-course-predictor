@@ -162,3 +162,14 @@ def test_years_without_a_handbook_keep_uni_code_null_and_are_not_problems() -> N
     assert out["uni_code"].isna().all()
     assert out["course_id"].eq("medicine").all()
     assert problems == []
+
+
+def test_merged_schema_adds_the_handbook_columns_after_uni_code() -> None:
+    from ugc_pipeline.build_dataset import MERGED_COLUMNS
+
+    assert MERGED_COLUMNS[3:7] == ["uni_code", "course_id", "university_id", "stream_quota"]
+    assert [c for c in MERGED_COLUMNS if c not in OUTPUT_COLUMNS] == [
+        "course_id",
+        "university_id",
+        "stream_quota",
+    ]
