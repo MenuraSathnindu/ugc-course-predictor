@@ -39,3 +39,12 @@ def test_find_cell_reports_nqc_as_printed() -> None:
     pdf = _pdf("COP_2016_2017-ENGLISH.pdf")
 
     assert find_cell(pdf, 1, "MEDICINE", "University of Colombo", "Kilinochchi") == "NQC"
+
+
+@pytest.mark.needs_pdf
+def test_find_cell_ignores_markers_in_the_course_argument() -> None:
+    # Raw course names carry */# markers (e.g. "ARTS *"); the lookup must still match.
+    pdf = _pdf("COP_2018_2019-ENGLISH.pdf")
+
+    assert find_cell(pdf, 4, "ARTS *", "Eastern University, Sri Lanka", "Vavuniya") == "1.0985"
+    assert find_cell(pdf, 4, "ARTS", "Eastern University, Sri Lanka", "Vavuniya") == "1.0985"
