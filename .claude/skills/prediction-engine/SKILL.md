@@ -13,8 +13,9 @@ description: Use when writing, changing or debugging the course prediction engin
 - All tunable numbers come from **`web/public/data/params.json`** (produced by the
   pipeline). Pass the parsed params into the functions; never hard-code them in engine
   code.
-- Use the domain rules in CLAUDE.md: NQC is null and never 0, `*` courses ignore the
-  district, and 2019/20 old and new syllabus series stay separate.
+- Use the domain rules in CLAUDE.md: NQC is null and never 0, `*` courses use the
+  per-district value like any other course (it can differ by district; never collapse
+  it), and 2019/20 old and new syllabus series stay separate.
 - **Course identity:** identify a course by `uni_code` (the UGC Uni-Code; never call it
   `unicode`). `uni_code` is null until the Handbook phase fills it, so until then key
   courses on `(course, university)`. Write the key type so switching to `uni_code` is a
@@ -66,7 +67,7 @@ p = null is skipped in the product and flagged in the output.
 
 - **Every bug fix starts with a failing test** that reproduces it.
 - Table-driven tests: label boundaries (0.1, 0.3, 0.7, 0.9 exactly), ECDF ties,
-  empty residuals, NQC histories, `*` courses that ignore the district, and
+  empty residuals, NQC histories, `*` courses whose cut-off differs by district, and
   preference walks where p = 1 early (later P(k) must be 0).
 - Every results view renders `<EstimateNotice/>`. Add a component test whenever you
   add a view.

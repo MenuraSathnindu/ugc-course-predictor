@@ -48,7 +48,9 @@ A PostToolUse hook formats edited files automatically (Prettier / ruff format).
 
 - **NQC** (no qualified candidates) = `null` value with status `'NQC'`. NEVER `0`.
 - Z-scores have exactly **4 decimals**. Keep them as printed; never round differently.
-- `*` after a course = 100% all-island merit: the district is ignored for that course.
+- `*` after a course = selection on all-island merit, but the published cut-off can still
+  differ by district (district floor rule; ARTS `*` did in 2016/17–2020/21). Always use the
+  per-district value; never collapse `*` courses to one value.
 - `#` after a course = aptitude/practical test required.
 - 2019/20 has separate **'old'** and **'new'** syllabus rows. Never mix them in one series.
 - Allocation = the **highest preference** in the student's ordered list whose cut-off

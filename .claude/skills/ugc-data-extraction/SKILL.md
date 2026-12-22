@@ -43,8 +43,10 @@ course_name_raw, university_raw`. The pandera schema is `CUTOFF_SCHEMA` in
   from real PDFs by `pipeline/tests/test_district_order.py`; never hand-edit it. (It
   starts Colombo, Gampaha, Kalutara, **Matale, Kandy**: not alphabetical, not by province.)
 - Column header = course name + university, sometimes with the Uni-Code, plus markers:
-  - `*` → 100% all-island merit. Store `all_island_merit = true`; the district is
-    ignored when predicting (all 25 cells normally repeat one value).
+  - `*` → selection on all-island merit. Store `all_island_merit = true`. The printed
+    cut-off can still differ by district (district floor rule: ARTS `*` did in
+    2016/17–2020/21; since 2021/22 every `*` block repeats one value). Keep all 25
+    per-district values; never collapse a `*` block.
   - `#` → aptitude/practical test required. Store `aptitude_test = true`.
   - Strip markers from the name _after_ recording them.
 - **Multi-page blocks:** wide tables continue across pages. Header columns on page N+1
@@ -101,7 +103,7 @@ lookup. **An unmapped alias is an error**: add a row to the CSV (with the PDF pa
 - `status ∈ {VALUE, NQC, NOT_OFFERED}`; `z` null iff status ≠ VALUE.
 - `z` was printed as `^-?\d\.\d{4}$` and is in [-3.5, 3.5].
 - `all_island_merit` / `aptitude_test` agree with the `*` / `#` in `course_name_raw`.
-- `*` courses: all VALUE cells in the block are normally equal (report exceptions).
+- `*` courses keep 25 per-district rows; their values may differ (never collapse).
 - No duplicate keys; `source_pdf` and `page` are non-null.
 - Once `uni_code` is filled, it exists in the alias table for that year.
 - Year-over-year jumps greater than 1.0 for the same course and district are flagged
