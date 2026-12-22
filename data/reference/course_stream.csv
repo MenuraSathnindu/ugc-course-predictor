@@ -1,0 +1,149 @@
+course_code,course_id,stream,rule_note,has_subject_prerequisite,clause,source_page
+001,medicine,BIO,"§2.2.3.1, PDF p.57",True,2.2.3.1,57
+002,dental-surgery,BIO,"§2.2.3.2, PDF p.58",True,2.2.3.2,58
+003,veterinary-science,BIO,"§2.2.3.3, PDF p.58",True,2.2.3.3,58
+004,agriculture,BIO,"§2.2.3.5, PDF p.59",True,2.2.3.5,59
+005,food-science-amp-nutrition,BIO,"§2.2.3.9, PDF p.60",True,2.2.3.9,60
+006,biological-science,BIO,"§2.2.3.14, PDF p.62",True,2.2.3.14,62
+007,,BIO,"§2.2.3.15, PDF p.63",True,2.2.3.15,63
+008,engineering,PHYS,"§2.2.4.1, PDF p.75",True,2.2.4.1,75
+009,engineering-em,PHYS,"§2.2.4.2, PDF p.76",True,2.2.4.2,76
+010,engineering-tm,PHYS,"§2.2.4.3, PDF p.76",True,2.2.4.3,76
+011,quantity-surveying,OTHER,"§2.2.8.3, PDF p.91",True,2.2.8.3,91
+012,computer-science,PHYS,"§2.2.4.6, PDF p.77",True,2.2.4.6,77
+013,physical-science,PHYS,"§2.2.4.5, PDF p.77",True,2.2.4.5,77
+014,surveying-science,OTHER,"§2.2.8.4, PDF p.92",True,2.2.8.4,92
+015,,PHYS,"§2.2.4.7, PDF p.78",True,2.2.4.7,78
+016,management,COMMERCE,"§2.2.2.1, PDF p.50",True,2.2.2.1,50
+017,,COMMERCE,"§2.2.2.3, PDF p.50",True,2.2.2.3,50
+018,commerce,COMMERCE,"§2.2.2.4, PDF p.50",True,2.2.2.4,50
+019,arts,ARTS,"§2.2.1.1, PDF p.38",True,2.2.1.1,38
+020,arts-sp-mass-media,ARTS,"§2.2.1.1 (1), PDF p.42",False,2.2.1.1,42
+021,arts-sab,ARTS,"§2.2.1.1 (2), PDF p.43: ...Streams students to seek admissions to this course of study, of the total number of seats available (350), 55% is allocated from the Arts Stream and balance is allocated from the Commerce Stream.",False,2.2.1.1,43
+021,arts-sab,COMMERCE,"§2.2.1.1 (2), PDF p.43: ...Streams students to seek admissions to this course of study, of the total number of seats available (350), 55% is allocated from the Arts Stream and balance is allocated from the Commerce Stream.",False,2.2.1.1,43
+022,management-studies-tv,COMMERCE,"§2.2.2.5, PDF p.53: ...of the Eastern University, Sri Lanka However, when selecting students, it will be ensured that at least 60% of the intake to the University of Vavuniya, Sri Lanka and at least 40% of the intake to the...",False,2.2.2.5,53
+023,architecture,OTHER,"§2.2.8.6, PDF p.93",True,2.2.8.6,93
+024,design,OTHER,"§2.2.8.9, PDF p.96",True,2.2.8.9,96
+025,law,OTHER,"§2.2.8.10, PDF p.97",True,2.2.8.10,97
+026,information-technology-it,OTHER,"§2.2.8.1, PDF p.90",True,2.2.8.1,90
+027,management-and-information-technology-mit,BIO,"§2.2.8.2, PDF p.90: (a) At least a Very Good Pass (B) in Mathematics (b) At least a Credit Pass (C) in English 40% from the proposed intake of this course of study will be selected from the Biological Science Stream and...",True,2.2.8.2,90
+027,management-and-information-technology-mit,OTHER,"§2.2.8.2, PDF p.90: (a) At least a Very Good Pass (B) in Mathematics (b) At least a Credit Pass (C) in English 40% from the proposed intake of this course of study will be selected from the Biological Science Stream and...",True,2.2.8.2,90
+027,management-and-information-technology-mit,PHYS,"§2.2.8.2, PDF p.90: (a) At least a Very Good Pass (B) in Mathematics (b) At least a Credit Pass (C) in English 40% from the proposed intake of this course of study will be selected from the Biological Science Stream and...",True,2.2.8.2,90
+028,management-and-public-policy,COMMERCE,"§2.2.2.2, PDF p.50",True,2.2.2.2,50
+029,communication-studies,ARTS,"§2.2.1.1 (3), PDF p.43",True,2.2.1.1,43
+030,urban-informatics-and-planning,OTHER,"§2.2.8.5, PDF p.92",True,2.2.8.5,92
+031,,ARTS,"§2.2.1.1 (4), PDF p.44",True,2.2.1.1,44
+032,,BIO,"§2.2.3.11, PDF p.61",True,2.2.3.11,61
+033,,BIO,"§2.2.3.12, PDF p.61",True,2.2.3.12,61
+034,fashion-design-amp-product-development,OTHER,"§2.2.8.7, PDF p.94",True,2.2.8.7,94
+035,food-science-amp-technology,BIO,"§2.2.3.10, PDF p.61",True,2.2.3.10,61
+036,,BIO,"§2.2.3.13, PDF p.62",True,2.2.3.13,62
+037,nursing,BIO,"§2.2.3.17, PDF p.64",True,2.2.3.17,64
+038,information-and-communication-technology-ict,OTHER,"§2.2.8.28, PDF p.109",True,2.2.8.28,109
+039,agricultural-technology-amp-management,BIO,"§2.2.3.4, PDF p.58",True,2.2.3.4,58
+041,arts-sp-performing-arts,ARTS,"§2.2.1.1 (1), PDF p.42",False,2.2.1.1,42
+050,health-promotion,BIO,"§2.2.3.16, PDF p.64",True,2.2.3.16,64
+051,pharmacy,BIO,"§2.2.3.18, PDF p.65",True,2.2.3.18,65
+052,medical-laboratory-sciences,BIO,"§2.2.3.19, PDF p.65",True,2.2.3.19,65
+053,radiography,BIO,"§2.2.3.20, PDF p.66",True,2.2.3.20,66
+054,physiotherapy,BIO,"§2.2.3.21, PDF p.66",True,2.2.3.21,66
+055,environmental-conservation-amp-management,BIO,"§2.2.3.24, PDF p.67",True,2.2.3.24,67
+056,facilities-management,OTHER,"§2.2.8.11, PDF p.98",True,2.2.8.11,98
+057,transport-management-amp-logistics-engineering-tmle,PHYS,"§2.2.4.4, PDF p.76",True,2.2.4.4,76
+058,biochemistry-amp-molecular-biology,BIO,"§2.2.3.22, PDF p.67",True,2.2.3.22,67
+059,industrial-statistics-amp-mathematical-finance,PHYS,"§2.2.4.8, PDF p.79",True,2.2.4.8,79
+060,statistics-amp-operations-research,PHYS,"§2.2.4.9, PDF p.80",True,2.2.4.9,80
+062,fisheries-amp-marine-sciences,BIO,"§2.2.3.23, PDF p.67",True,2.2.3.23,67
+063,islamic-studies,ARTS,"§2.2.1.1 (5), PDF p.44",True,2.2.1.1,44
+064,science-and-technology,OTHER,"§2.2.8.13, PDF p.99",True,2.2.8.13,99
+065,computer-science-amp-technology,OTHER,"§2.2.8.14, PDF p.100",True,2.2.8.14,100
+066,entrepreneurship-and-management,BIO,"§2.2.8.15, PDF p.101",False,2.2.8.15,101
+066,entrepreneurship-and-management,COMMERCE,"§2.2.8.15, PDF p.101",False,2.2.8.15,101
+066,entrepreneurship-and-management,OTHER,"§2.2.8.15, PDF p.101",False,2.2.8.15,101
+066,entrepreneurship-and-management,PHYS,"§2.2.8.15, PDF p.101",False,2.2.8.15,101
+067,animal-production-and-food-technology,BIO,"§2.2.3.27, PDF p.69",True,2.2.3.27,69
+068,music,ARTS,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",True,2.2.1.1,45
+069,dance,ARTS,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46",True,2.2.1.1,45
+070,art-amp-design,ARTS,"§2.2.1.1 (9), PDF p.45",True,2.2.1.1,45
+071,drama-amp-theatre,ARTS,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.46",True,2.2.1.1,45
+072,visual-amp-technological-arts,ARTS,"§2.2.1.1 (10), PDF p.46",True,2.2.1.1,46
+073,export-agriculture,BIO,"§2.2.3.28, PDF p.69",True,2.2.3.28,69
+075,industrial-information-technology,OTHER,"§2.2.8.16, PDF p.101",True,2.2.8.16,101
+076,mineral-resources-and-technology,OTHER,"§2.2.8.17, PDF p.102",True,2.2.8.17,102
+077,business-information-systems-honours-bis,COMMERCE,"§2.2.2.6, PDF p.54",True,2.2.2.6,54
+079,management-and-information-technology-seusl,OTHER,"§2.2.8.12, PDF p.99",False,2.2.8.12,99
+081,physical-education,OTHER,"§2.2.8.19, PDF p.103",False,2.2.8.19,103
+082,sports-science-amp-management,OTHER,"§2.2.8.20, PDF p.104",False,2.2.8.20,104
+083,speech-and-hearing-sciences,BIO,"§2.2.3.36, PDF p.73",True,2.2.3.36,73
+084,arabic-language,ARTS,"§2.2.1.1 (6), PDF p.44",True,2.2.1.1,44
+085,visual-arts,ARTS,"§2.2.1.1 (8), PDF p.45",True,2.2.1.1,45
+086,animal-science-amp-fisheries,BIO,"§2.2.3.25, PDF p.68",True,2.2.3.25,68
+087,food-production-amp-technology-management,BIO,"§2.2.3.26, PDF p.68",True,2.2.3.26,68
+088,aquatic-resources-technology,BIO,"§2.2.3.29, PDF p.70",True,2.2.3.29,70
+090,hospitality-tourism-and-events-management,BIO,"§2.2.8.18, PDF p.103",False,2.2.8.18,103
+090,hospitality-tourism-and-events-management,COMMERCE,"§2.2.8.18, PDF p.103",False,2.2.8.18,103
+090,hospitality-tourism-and-events-management,OTHER,"§2.2.8.18, PDF p.103",False,2.2.8.18,103
+090,hospitality-tourism-and-events-management,PHYS,"§2.2.8.18, PDF p.103",False,2.2.8.18,103
+091,information-technology-amp-management,OTHER,"§2.2.8.22, PDF p.105",True,2.2.8.22,105
+092,tourism-amp-hospitality-management,ARTS,"§2.2.8.23, PDF p.106",True,2.2.8.23,106
+092,tourism-amp-hospitality-management,BIO,"§2.2.8.23, PDF p.106",True,2.2.8.23,106
+092,tourism-amp-hospitality-management,COMMERCE,"§2.2.8.23, PDF p.106",True,2.2.8.23,106
+092,tourism-amp-hospitality-management,OTHER,"§2.2.8.23, PDF p.106",True,2.2.8.23,106
+092,tourism-amp-hospitality-management,PHYS,"§2.2.8.23, PDF p.106",True,2.2.8.23,106
+093,agricultural-resource-management-and-technology,BIO,"§2.2.3.6, PDF p.59",True,2.2.3.6,59
+094,agri-business-management,BIO,"§2.2.3.7, PDF p.59",True,2.2.3.7,59
+095,green-technology,BIO,"§2.2.3.8, PDF p.60",True,2.2.3.8,60
+096,information-systems,OTHER,"§2.2.8.24, PDF p.106: Note: 60% of the proposed intake for the course of study in Information Systems by the relevant University/Higher Education Institute will be selected from students who have sat for Combined Mathemati...",True,2.2.8.24,106
+097,landscape-architecture,OTHER,"§2.2.8.8, PDF p.95",True,2.2.8.8,95
+098,translation-studies,OTHER,"§2.2.8.25, PDF p.107",True,2.2.8.25,107
+099,software-engineering,OTHER,"§2.2.8.29, PDF p.110",True,2.2.8.29,110
+100,film-amp-television-studies,OTHER,"§2.2.8.26, PDF p.108",False,2.2.8.26,108
+101,project-management,OTHER,"§2.2.8.27, PDF p.108",True,2.2.8.27,108
+102,engineering-technology-et,ET,"§2.2.5.1, PDF p.84",True,2.2.5.1,84
+103,biosystems-technology-bst,BST,"§2.2.6.1, PDF p.86",True,2.2.6.1,86
+104,information-communication-technology,BST,"§2.2.7, PDF p.88",True,2.2.7,88
+104,information-communication-technology,ET,"§2.2.7, PDF p.88",True,2.2.7,88
+105,teaching-english-as-a-second-language-tesl,ARTS,"§2.2.1.1 (7), PDF p.44",True,2.2.1.1,44
+106,marine-and-freshwater-sciences,OTHER,"§2.2.8.31, PDF p.111",True,2.2.8.31,111
+107,food-business-management,BIO,"§2.2.8.30, PDF p.110: 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",True,2.2.8.30,110
+107,food-business-management,COMMERCE,"§2.2.8.30, PDF p.110: 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",True,2.2.8.30,110
+107,food-business-management,OTHER,"§2.2.8.30, PDF p.110: 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",True,2.2.8.30,110
+107,food-business-management,PHYS,"§2.2.8.30, PDF p.110: 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",True,2.2.8.30,110
+108,physical-science-ict,PHYS,"§2.2.4.10, PDF p.80",True,2.2.4.10,80
+109,business-science,COMMERCE,"§2.2.8.32, PDF p.111",True,2.2.8.32,111
+109,business-science,OTHER,"§2.2.8.32, PDF p.111",True,2.2.8.32,111
+109,business-science,PHYS,"§2.2.8.32, PDF p.111",True,2.2.8.32,111
+110,financial-engineering,OTHER,"§2.2.8.33, PDF p.112",True,2.2.8.33,112
+111,geographical-information-science,ARTS,"§2.2.8.34, PDF p.112",False,2.2.8.34,112
+111,geographical-information-science,BIO,"§2.2.8.34, PDF p.112",False,2.2.8.34,112
+111,geographical-information-science,OTHER,"§2.2.8.34, PDF p.112",False,2.2.8.34,112
+111,geographical-information-science,PHYS,"§2.2.8.34, PDF p.112",False,2.2.8.34,112
+112,social-work,ARTS,"§2.2.1.2, PDF p.47",False,2.2.1.2,47
+113,financial-mathematics-and-industrial-statistics,OTHER,"§2.2.8.35, PDF p.113",True,2.2.8.35,113
+114,human-resource-development,OTHER,"§2.2.8.36, PDF p.113",False,2.2.8.36,113
+115,occupational-therapy,BIO,"§2.2.3.30, PDF p.70",True,2.2.3.30,70
+116,optometry,BIO,"§2.2.3.31, PDF p.71",True,2.2.3.31,71
+117,artificial-intelligence,PHYS,"§2.2.4.11, PDF p.81",True,2.2.4.11,81
+118,applied-chemistry,BIO,"§2.2.3.32, PDF p.71",True,2.2.3.32,71
+119,electronics-and-computer-science,PHYS,"§2.2.4.12, PDF p.81",True,2.2.4.12,81
+127,accounting-information-systems,COMMERCE,"§2.2.2.7, PDF p.54",True,2.2.2.7,54
+128,arts-information-technology,ARTS,"§2.2.1.3, PDF p.48",True,2.2.1.3,48
+129,aquatic-bioresources,BIO,"§2.2.3.33, PDF p.71",False,2.2.3.33,71
+130,urban-bioresources,BIO,"§2.2.3.34, PDF p.72",False,2.2.3.34,72
+131,financial-economics,ARTS,"§2.2.8.37, PDF p.113",True,2.2.8.37,113
+131,financial-economics,COMMERCE,"§2.2.8.37, PDF p.113",True,2.2.8.37,113
+131,financial-economics,OTHER,"§2.2.8.37, PDF p.113",True,2.2.8.37,113
+132,english-language-amp-applied-linguistics,OTHER,"§2.2.8.38, PDF p.114",False,2.2.8.38,114
+133,,COMMERCE,"§2.2.2.8, PDF p.55",True,2.2.2.8,55
+134,,OTHER,"§2.2.8.39, PDF p.114",False,2.2.8.39,114
+135,plantation-management-and-technology,OTHER,"§2.2.8.40, PDF p.115",True,2.2.8.40,115
+136,data-science,PHYS,"§2.2.4.13, PDF p.82",True,2.2.4.13,82
+137,primary-education,OTHER,"§2.2.8.41, PDF p.115",False,2.2.8.41,115
+138,medical-imaging-technology,BIO,"§2.2.3.35, PDF p.72",True,2.2.3.35,72
+139,polymer-science-and-industrial-management,OTHER,"§2.2.8.42, PDF p.116",True,2.2.8.42,116
+141,sports-science,OTHER,"§2.2.8.21, PDF p.104",False,2.2.8.21,104
+142,geographical-information-systems,ARTS,"§2.2.8.43, PDF p.116",False,2.2.8.43,116
+142,geographical-information-systems,BIO,"§2.2.8.43, PDF p.116",False,2.2.8.43,116
+142,geographical-information-systems,OTHER,"§2.2.8.43, PDF p.116",False,2.2.8.43,116
+142,geographical-information-systems,PHYS,"§2.2.8.43, PDF p.116",False,2.2.8.43,116
+143,electronic-and-intelligent-systems-engineering,PHYS,"§2.2.4.14, PDF p.82",True,2.2.4.14,82
