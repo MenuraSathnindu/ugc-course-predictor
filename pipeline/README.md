@@ -105,3 +105,17 @@ uv run python -m ugc_pipeline.crosscheck <pdf> <page> "<course as printed>" "<un
 
 Test fixtures are synthetic PDFs: regenerate them with
 `uv run python tests/fixtures/make_fixtures.py`.
+
+## Back-test and params.json
+
+```bash
+uv run python -m ugc_pipeline.backtest
+```
+
+Writes `web/public/data/params.json` (estimator, residual pools q1..q99, label
+thresholds, P clamp, `data_version` = sha256 of a canonical CSV of `cutoffs.parquet`),
+`web/src/engine/__fixtures__/golden.json` (20 cases for the TS engine) and
+`data/reports/backtest.md`. Rolling origins 2021/22–2024/25 tune the choice; 2025/26 is
+held out and only reported. Tuning-set coverage, Brier and labels are leave-one-origin-out.
+Rerun it whenever `cutoffs.parquet` changes: `test_backtest.py` checks that the
+committed golden fixture and `data_version` match the data.
