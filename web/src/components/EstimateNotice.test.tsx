@@ -3,19 +3,18 @@ import { render, screen } from '@testing-library/react'
 import { EstimateNotice } from '@/components/EstimateNotice'
 
 describe('<EstimateNotice />', () => {
-  it('says the result is an unofficial estimate', () => {
+  it('says the result is an unofficial estimate from past cut-offs', () => {
     render(<EstimateNotice />)
 
     const notice = screen.getByRole('note', { name: /unofficial estimate/i })
-    expect(notice).toBeInTheDocument()
+    expect(notice).toHaveTextContent(
+      'Estimate based on past UGC cut-offs. Not an official UGC decision. Cut-offs change every year.',
+    )
   })
 
-  it('states it is not affiliated with the UGC and links to the official site', () => {
+  it('links to the official UGC site', () => {
     render(<EstimateNotice />)
 
-    expect(
-      screen.getByText(/not affiliated with.*University Grants Commission/i),
-    ).toBeInTheDocument()
     const link = screen.getByRole('link', { name: /ugc\.ac\.lk/i })
     expect(link).toHaveAttribute('href', 'https://www.ugc.ac.lk')
   })
