@@ -107,23 +107,26 @@ export function buildContext(data: SeriesData, before: string): EstimateContext 
     }
     const values: History = kept.filter(([, z]) => typeof z === 'number') as History
     ctx.own.set(k, values)
+    if (values.length === 0) continue
+    // Per-row lookups, hoisted out of the per-year loop (this loop dominates engine start-up).
+    const q = quota ?? ''
+    const cuq = getOrSet(ctx.byCuq, `${course}|${univ}|${q}`, () => new Map<string, number[]>())
+    const cqd = getOrSet(
+      getOrSet(
+        ctx.byCqd,
+        `${course}|${q}|${district}`,
+        () => new Map<string, Map<string, number>>(),
+      ),
+      univ,
+      () => new Map<string, number>(),
+    )
+    const byYear = getOrSet(ctx.byCourse, course, () => new Map<string, number[]>())
+    const groupPrefix = `${course}|${q}|${district}|`
     for (const [year, z] of values) {
-      getOrSet(
-        getOrSet(ctx.byCuq, `${course}|${univ}|${quota ?? ''}`, () => new Map()),
-        year,
-        () => [],
-      ).push(z)
-      getOrSet(
-        getOrSet(ctx.byCqd, `${course}|${quota ?? ''}|${district}`, () => new Map()),
-        univ,
-        () => new Map(),
-      ).set(year, z)
-      getOrSet(
-        getOrSet(ctx.byCourse, course, () => new Map()),
-        year,
-        () => [],
-      ).push(z)
-      getOrSet(groups, `${course}|${quota ?? ''}|${district}|${year}`, () => new Map()).set(univ, z)
+      getOrSet(cuq, year, () => []).push(z)
+      cqd.set(year, z)
+      getOrSet(byYear, year, () => []).push(z)
+      getOrSet(groups, groupPrefix + year, () => new Map()).set(univ, z)
     }
   }
   const diffs = new Map<string, number[]>()
