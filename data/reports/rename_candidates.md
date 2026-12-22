@@ -26,6 +26,7 @@ To merge a pair, add `a,b,note` to `mappings/course_merges.csv` and re-run
 | :--- | :--- | :--- |
 | AGRICULTURAL RESOURCE MANAGEMENT & TECHNOLOGY | AGRICULTURAL RESOURCE MANAGEMENT AND TECHNOLOGY | similar names, no Uni-Code evidence (University of Ruhuna: 2016/2017-2019/2020 vs 2020/2021-2025/2026) |
 | ANIMAL PRODUCTION AND FOOD TECHNOLOGY | ANIMAL SCIENCE | Uni-Code 067U at Uva Wellassa University of Sri Lanka, 2020/2021 -> 2022/2023; Handbook 2021/2022 not readable |
+| AYURVEDA MEDICINE & SURGERY | AYURVEDIC MEDICINE & SURGERY | Uni-Code 032A at University of Colombo, 2023/2024 -> 2024/2025; names conflict |
 | BIOSYSTEMS TECHNOLOGY | BIOSYSTEMS TECHNOLOGY (BST) | similar names, no Uni-Code evidence (Eastern University, Sri Lanka: 2016/2017-2018/2019 vs 2019/2020-2025/2026) |
 | BUSINESS INFORMATION SYSTEMS (HONOURS) (BIS) | BUSINESS INFORMATION SYSTEMS (SPECIAL) (BIS) | Uni-Code 077C at University of Sri Jayewardenepura, 2019/2020 -> 2020/2021; names conflict |
 | BUSINESS INFORMATION SYSTEMS (SPECIAL) | BUSINESS INFORMATION SYSTEMS (SPECIAL) (BIS) | similar names, no Uni-Code evidence (University of Sri Jayewardenepura: 2016/2017-2018/2019 vs 2019/2020) |
