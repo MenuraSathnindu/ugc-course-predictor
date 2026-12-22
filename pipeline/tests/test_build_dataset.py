@@ -71,3 +71,94 @@ def test_override_for_a_cell_not_in_reference_fails() -> None:
 def test_extra_year_that_overlaps_reference_fails() -> None:
     with pytest.raises(ValueError, match="already in the reference"):
         build_cutoffs(REFERENCE, extra=[block("2016/2017", "ugc-pdf:x.pdf")])
+
+
+# --- Handbook join: uni_code, course_id, university_id, stream_quota ---------------------
+
+from ugc_pipeline.build_dataset import attach_handbook  # noqa: E402
+
+
+def _pair(course: str, university: str, year: str = "2025/2026") -> pd.DataFrame:
+    frame = block(year, "ref")
+    return frame.assign(course=course, university=university, course_name_raw=course)
+
+
+def _unicodes(rows: list[tuple[str, str, str, str]]) -> pd.DataFrame:
+    return pd.DataFrame(rows, columns=["academic_year", "uni_code", "course_id", "university_id"])
+
+
+def test_attach_fills_uni_code_by_year_course_id_and_university_id() -> None:
+    cut = pd.concat([_pair("MEDICINE", "Uni X"), _pair("NEW THING", "Uni X")], ignore_index=True)
+    out, problems = attach_handbook(
+        cut,
+        _unicodes([("2025/2026", "001A", "medicine", "uni-x")]),
+        course_ids={"MEDICINE": "medicine", "NEW THING": "new-thing"},
+        university_ids={"Uni X": "uni-x"},
+        stream_quota={},
+    )
+
+    med = out[out["course"] == "MEDICINE"]
+    assert set(med["uni_code"]) == {"001A"}
+    assert set(med["course_id"]) == {"medicine"}
+    assert set(med["university_id"]) == {"uni-x"}
+    assert out.loc[out["course"] == "NEW THING", "uni_code"].isna().all()
+    assert [(p.academic_year, p.course, p.problem) for p in problems] == [
+        ("2025/2026", "NEW THING", "unmatched")
+    ]
+
+
+def test_attach_maps_stream_split_columns_to_one_unicode() -> None:
+    cut = pd.concat(
+        [
+            _pair("ARTS (SAB) - A [Arts Stream]", "Uni X"),
+            _pair("ARTS (SAB) - B [Commerce Stream]", "Uni X"),
+        ],
+        ignore_index=True,
+    )
+    out, problems = attach_handbook(
+        cut,
+        _unicodes([("2025/2026", "021L", "arts-sab", "uni-x")]),
+        course_ids={
+            "ARTS (SAB) - A [Arts Stream]": "arts-sab",
+            "ARTS (SAB) - B [Commerce Stream]": "arts-sab",
+        },
+        university_ids={"Uni X": "uni-x"},
+        stream_quota={
+            "ARTS (SAB) - A [Arts Stream]": "ARTS",
+            "ARTS (SAB) - B [Commerce Stream]": "COMMERCE",
+        },
+    )
+
+    assert problems == []
+    assert set(out["uni_code"]) == {"021L"}
+    per_district = out.groupby("district_id")["stream_quota"].agg(lambda s: sorted(s))
+    assert (per_district.map(tuple) == ("ARTS", "COMMERCE")).all()
+
+
+def test_attach_reports_ambiguous_matches_without_filling() -> None:
+    out, problems = attach_handbook(
+        _pair("MEDICINE", "Uni X"),
+        _unicodes(
+            [("2025/2026", "001A", "medicine", "uni-x"), ("2025/2026", "001Z", "medicine", "uni-x")]
+        ),
+        course_ids={"MEDICINE": "medicine"},
+        university_ids={"Uni X": "uni-x"},
+        stream_quota={},
+    )
+
+    assert out["uni_code"].isna().all()
+    assert [p.problem for p in problems] == ["ambiguous: 001A, 001Z"]
+
+
+def test_years_without_a_handbook_keep_uni_code_null_and_are_not_problems() -> None:
+    out, problems = attach_handbook(
+        _pair("MEDICINE", "Uni X", year="2017/2018"),
+        _unicodes([("2025/2026", "001A", "medicine", "uni-x")]),
+        course_ids={"MEDICINE": "medicine"},
+        university_ids={"Uni X": "uni-x"},
+        stream_quota={},
+    )
+
+    assert out["uni_code"].isna().all()
+    assert out["course_id"].eq("medicine").all()
+    assert problems == []

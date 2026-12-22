@@ -1,0 +1,150 @@
+"""Checks on the committed handbook-derived tables and the uni_code join."""
+
+import re
+
+import pandas as pd
+import pytest
+
+from ugc_pipeline.reference import REPO_ROOT, load_districts
+
+REFERENCE = REPO_ROOT / "data" / "reference"
+REPORTS = REPO_ROOT / "data" / "reports"
+UNICODES = REFERENCE / "unicodes.csv"
+COURSE_STREAM = REFERENCE / "course_stream.csv"
+CUTOFFS = REPO_ROOT / "data" / "processed" / "cutoffs.parquet"
+
+# Handbooks with a text layer, and the total each states in section 3.1.
+STATED_TOTALS = {
+    "2019/2020": 225,
+    "2020/2021": 244,
+    "2022/2023": 257,
+    "2023/2024": 257,
+    "2024/2025": 261,
+    "2025/2026": 255,
+}
+UNICODE_COLUMNS = [
+    "academic_year",
+    "uni_code",
+    "course_raw",
+    "university_raw",
+    "course_id",
+    "university_id",
+    "course_proposed_intake",
+    "media",
+    "aptitude_test",
+    "has_history",
+    "source_page",
+]
+STREAM_COLUMNS = [
+    "course_code",
+    "course_id",
+    "stream",
+    "rule_note",
+    "has_subject_prerequisite",
+    "clause",
+    "source_page",
+]
+STREAMS = {"ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST", "OTHER"}
+
+
+@pytest.fixture(scope="module")
+def unicodes() -> pd.DataFrame:
+    return pd.read_csv(UNICODES, dtype={"uni_code": str, "academic_year": str})
+
+
+@pytest.fixture(scope="module")
+def streams() -> pd.DataFrame:
+    return pd.read_csv(COURSE_STREAM, dtype={"course_code": str})
+
+
+@pytest.fixture(scope="module")
+def cutoffs() -> pd.DataFrame:
+    return pd.read_parquet(CUTOFFS)
+
+
+def test_unicodes_schema_and_uniqueness(unicodes: pd.DataFrame) -> None:
+    assert list(unicodes.columns) == UNICODE_COLUMNS
+    assert not unicodes.duplicated(["academic_year", "uni_code"]).any()
+    assert unicodes["uni_code"].map(lambda c: bool(re.fullmatch(r"\d{3}[A-Z]", c))).all()
+    assert unicodes["source_page"].gt(0).all()
+    assert set(unicodes["aptitude_test"].unique()) <= {True, False}
+    assert unicodes["course_raw"].notna().all()
+    assert unicodes["university_raw"].notna().all()
+
+
+def test_one_row_per_unicode_per_text_handbook(unicodes: pd.DataFrame) -> None:
+    assert unicodes.groupby("academic_year").size().to_dict() == STATED_TOTALS
+
+
+def test_course_stream_schema(streams: pd.DataFrame) -> None:
+    assert list(streams.columns) == STREAM_COLUMNS
+    assert set(streams["stream"]) <= STREAMS
+    assert streams["course_code"].str.fullmatch(r"\d{3}").all()
+    assert set(streams["has_subject_prerequisite"].unique()) <= {True, False}
+    assert streams["clause"].str.startswith("2.2.").all()
+    assert not streams.duplicated(["course_code", "stream"]).any()
+
+
+def test_every_2025_26_pair_has_exactly_one_uni_code(cutoffs: pd.DataFrame) -> None:
+    pairs = cutoffs[cutoffs["academic_year"] == "2025/2026"]
+    per_pair = pairs.groupby(["course", "university"])["uni_code"].agg(
+        lambda s: s.dropna().nunique()
+    )
+    assert (per_pair == 1).all(), per_pair[per_pair != 1].index.tolist()
+
+
+def test_every_2025_26_pair_has_an_eligible_stream(
+    cutoffs: pd.DataFrame, streams: pd.DataFrame
+) -> None:
+    pairs = cutoffs[cutoffs["academic_year"] == "2025/2026"].drop_duplicates(
+        ["course", "university"]
+    )
+    codes = set(streams["course_code"])
+    missing = pairs[~pairs["uni_code"].str[:3].isin(codes)]
+    assert missing.empty, missing[["course", "university", "uni_code"]].values.tolist()
+
+
+def test_split_unicodes_have_two_series_per_district(cutoffs: pd.DataFrame) -> None:
+    split = cutoffs[cutoffs["stream_quota"].notna() & cutoffs["uni_code"].notna()]
+    assert not split.empty
+    groups = split.groupby(["academic_year", "uni_code", "district_id"])["stream_quota"]
+    assert (groups.size() == 2).all()
+    assert (groups.nunique() == 2).all()
+
+
+def test_series_key_is_unique(cutoffs: pd.DataFrame) -> None:
+    keyed = cutoffs[cutoffs["uni_code"].notna()]
+    key = ["academic_year", "syllabus", "uni_code", "stream_quota", "district_id"]
+    assert not keyed.duplicated(key).any()
+
+
+def test_stream_quota_only_on_split_courses(cutoffs: pd.DataFrame) -> None:
+    allowed = {"ARTS", "COMMERCE", "BIO", "PHYS", "OTHER", "ANY", "BIO+PHYS"}
+    assert set(cutoffs["stream_quota"].dropna()) <= allowed
+    split_courses = set(pd.read_csv(REPO_ROOT / "mappings" / "stream_quota.csv")["course"])
+    assert set(cutoffs.loc[cutoffs["stream_quota"].notna(), "course"]) <= split_courses
+
+
+def test_has_history_flags_new_courses(unicodes: pd.DataFrame) -> None:
+    gis = unicodes[
+        (unicodes["academic_year"] == "2025/2026")
+        & (unicodes["course_raw"] == "GEOGRAPHICAL INFORMATION SYSTEMS")
+    ]
+    assert gis["has_history"].astype(str).tolist() == ["False"]
+    med = unicodes[(unicodes["academic_year"] == "2025/2026") & (unicodes["uni_code"] == "001A")]
+    assert med["has_history"].astype(str).tolist() == ["True"]
+
+
+def test_review_reports_exist() -> None:
+    for name in ("handbook_todo.md", "rename_candidates.md", "edd_check.md"):
+        assert (REPORTS / name).exists(), name
+    coverage = (REPORTS / "coverage.md").read_text(encoding="utf-8")
+    assert "Handbook" in coverage
+
+
+def test_districts_csv_edds_match_the_2025_26_handbook() -> None:
+    report = (REPORTS / "edd_check.md").read_text(encoding="utf-8")
+    edds = sorted(d.name_en for d in load_districts() if d.is_edd)
+    assert "Result: MATCH" in report
+    for name in edds:
+        assert name in report
