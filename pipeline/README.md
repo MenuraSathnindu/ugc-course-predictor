@@ -73,6 +73,12 @@ newest Handbook), `course_id` / `university_id` in `mappings/`, and
 `data/reports/handbook_todo.md`, `rename_candidates.md`, `edd_check.md`, and rebuilds
 `cutoffs.parquet`. Handbook PDFs are never committed (UGC copyright).
 
+- `course_stream.csv` is derived from the Handbook, except where the maintainer has
+  decided a code: `mappings/course_stream_decisions.csv` (`course_code`, space-separated
+  `streams`, `has_subject_prerequisite`, `rule_note`, `decided`) replaces that code's rows
+  and keeps the Handbook clause and page. Codes still undecided go in
+  `mappings/eligibility_uncertain.csv` (`eligibility_uncertain = true`); a code cannot be
+  in both files.
 - `course_proposed_intake` is the **course-level** total printed in section 2.2 for the
   course code, repeated on every Uni-Code of that course. It is **not** the intake of
   one university. It is empty where a code has no single printed total (e.g. Music 068,

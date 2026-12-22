@@ -58,6 +58,7 @@ UNICODE_COLUMNS = [
     "has_history",
     "source_page",
 ]
+STREAM_CODES = ["ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST", "OTHER"]
 STREAM_COLUMNS = [
     "course_code",
     "course_id",
@@ -238,7 +239,11 @@ def assemble(
     latest = max(years, key=lambda y: year_start(y.academic_year))
     uncertain_csv = mappings_dir / "eligibility_uncertain.csv"
     uncertain = set(_read_csv(uncertain_csv)["course_code"]) if uncertain_csv.exists() else set()
-    _write_course_stream(latest, unicodes, reference_dir / COURSE_STREAM_CSV.name, uncertain)
+    decisions_csv = mappings_dir / "course_stream_decisions.csv"
+    decisions = _read_csv(decisions_csv) if decisions_csv.exists() else pd.DataFrame()
+    _write_course_stream(
+        latest, unicodes, reference_dir / COURSE_STREAM_CSV.name, uncertain, decisions
+    )
     _write_md(reports_dir / "edd_check.md", edd_report(latest))
     matched_codes = set(zip(joined["academic_year"], joined["uni_code"].fillna(""), strict=True))
     _write_md(
@@ -254,32 +259,60 @@ def assemble(
 
 
 def _write_course_stream(
-    latest: HandbookYear, unicodes: pd.DataFrame, path: Path, uncertain: set[str]
+    latest: HandbookYear,
+    unicodes: pd.DataFrame,
+    path: Path,
+    uncertain: set[str],
+    decisions: pd.DataFrame,
 ) -> None:
     """Eligible streams per course code. `eligibility_uncertain` marks codes whose streams
-    the maintainer has not settled (mappings/eligibility_uncertain.csv)."""
+    the maintainer has not settled (mappings/eligibility_uncertain.csv). A row in
+    mappings/course_stream_decisions.csv replaces a code's streams, prerequisite flag and
+    rule note; the Handbook clause and page are kept."""
     rows = unicodes[unicodes["academic_year"] == latest.academic_year]
     ids: dict[str, set[str]] = defaultdict(set)
     for code, course_id in zip(rows["uni_code"].str[:3], rows["course_id"], strict=True):
         if isinstance(course_id, str):
             ids[code].add(course_id)
-    table = pd.DataFrame(
-        [
-            {
-                "course_code": s.course_code,
-                "course_id": "|".join(sorted(ids.get(s.course_code, set()))),
-                "stream": s.stream,
-                "rule_note": s.rule_note,
-                "has_subject_prerequisite": s.has_subject_prerequisite,
-                "clause": s.clause,
-                "source_page": s.page,
-                "eligibility_uncertain": s.course_code in uncertain,
-            }
-            for s in latest.streams
-        ],
-        columns=STREAM_COLUMNS,
-    )
-    _write_csv(table, path)
+    decided = {d["course_code"]: d for d in decisions.to_dict("records")}
+    known = {s.course_code for s in latest.streams}
+    if missing := sorted(set(decided) - known):
+        raise ValueError(f"course_stream_decisions.csv: codes not in the Handbook: {missing}")
+    if both := sorted(set(decided) & uncertain):
+        raise ValueError(f"codes both decided and uncertain: {both}")
+    out: list[dict[str, object]] = []
+    done: set[str] = set()
+    for s in latest.streams:
+        base = {
+            "course_code": s.course_code,
+            "course_id": "|".join(sorted(ids.get(s.course_code, set()))),
+            "clause": s.clause,
+            "source_page": s.page,
+            "eligibility_uncertain": s.course_code in uncertain,
+        }
+        d = decided.get(s.course_code)
+        if d is None:
+            out.append(
+                base
+                | {
+                    "stream": s.stream,
+                    "rule_note": s.rule_note,
+                    "has_subject_prerequisite": s.has_subject_prerequisite,
+                }
+            )
+            continue
+        if s.course_code in done:
+            continue
+        done.add(s.course_code)
+        streams = d["streams"].split()
+        if unknown := set(streams) - set(STREAM_CODES):
+            raise ValueError(f"course_stream_decisions.csv {s.course_code}: {sorted(unknown)}")
+        flag = {"True": True, "False": False}[d["has_subject_prerequisite"]]
+        out.extend(
+            base | {"stream": st, "rule_note": d["rule_note"], "has_subject_prerequisite": flag}
+            for st in streams
+        )
+    _write_csv(pd.DataFrame(out, columns=STREAM_COLUMNS), path)
 
 
 # ---------------------------------------------------------------------------

@@ -42,9 +42,8 @@ description: Use when writing, changing or debugging the course prediction engin
   course code (first 3 digits of the Uni-Code). `has_subject_prerequisite = true` means
   the Handbook names specific A/L subjects: show a "check subject requirements" badge
   (i18n key) rather than deciding eligibility from the stream alone.
-- **Uncertain eligibility:** rows with `eligibility_uncertain = true` (029 Communication
-  Studies, 118 Applied Chemistry; see `mappings/eligibility_uncertain.csv`) have streams
-  the maintainer has not settled. Show these courses to **every** stream with a "check
+- **Uncertain eligibility:** rows with `eligibility_uncertain = true` (codes listed in
+  `mappings/eligibility_uncertain.csv`) have streams the maintainer has not settled. Show these courses to **every** stream with a "check
   eligibility in the UGC Handbook" warning (i18n key); never hide them silently and
   never drop them from the preference walk.
 
