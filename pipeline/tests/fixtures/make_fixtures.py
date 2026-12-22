@@ -311,14 +311,22 @@ def build(path: Path, pages: list[Page]) -> None:
     c.setTitle(SYNTHETIC)
     c.setAuthor("ugc-course-predictor test suite")
     for page in pages:
+        c.setPageSize(PAGE)
+        c.setPageRotation(90 if page.rotated else 0)
+        c.saveState()
         if page.rotated:
-            # As in the 2016/17 PDF: landscape MediaBox, /Rotate 90, content drawn normally.
-            c.setPageRotation(90)
+            # As in the 2016/17 PDF: the raw MediaBox is portrait with /Rotate 90 and the
+            # content is drawn sideways, so viewers (and pdfplumber) see an upright
+            # landscape page. reportlab swaps the MediaBox when the page is rotated;
+            # this transform turns the drawing to match.
+            c.translate(PAGE[1], 0)
+            c.rotate(90)
         _title(c)
         if page.notice_only:
             _draw_notice(c)
         else:
             _draw_table(c, page)
+        c.restoreState()
         c.showPage()
     c.save()
 
