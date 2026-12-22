@@ -1,0 +1,94 @@
+{
+  "data_version": "sha256:739a0ffbec98e8ecf8a4e345be8d72a9c0b77855d24c2cc718f4f7e4ae223d88",
+  "schema": 1,
+  "universities": [
+    {
+      "id": "eastern-university-sri-lanka",
+      "name_en": "Eastern University, Sri Lanka"
+    },
+    {
+      "id": "gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka",
+      "name_en": "Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka"
+    },
+    {
+      "id": "institute-of-indigenous-medicine",
+      "name_en": "Institute of Indigenous Medicine"
+    },
+    {
+      "id": "rajarata-university-of-sri-lanka",
+      "name_en": "Rajarata University of Sri Lanka"
+    },
+    {
+      "id": "ramanathan-academy-of-fine-arts",
+      "name_en": "Ramanathan Academy of Fine Arts"
+    },
+    {
+      "id": "sabaragamuwa-university-of-sri-lanka",
+      "name_en": "Sabaragamuwa University of Sri Lanka"
+    },
+    {
+      "id": "south-eastern-university-of-sri-lanka",
+      "name_en": "South Eastern University of Sri Lanka"
+    },
+    {
+      "id": "swami-vipulananda-institute-of-aesthetic-studies",
+      "name_en": "Swami Vipulananda Institute of Aesthetic Studies"
+    },
+    {
+      "id": "trincomalee-campus-eastern-university-sri-lanka",
+      "name_en": "Trincomalee Campus, Eastern University, Sri Lanka"
+    },
+    {
+      "id": "university-of-colombo",
+      "name_en": "University of Colombo"
+    },
+    {
+      "id": "university-of-colombo-school-of-computing",
+      "name_en": "University of Colombo School of Computing"
+    },
+    {
+      "id": "university-of-colombo-sri-palee-campus",
+      "name_en": "University of Colombo - Sri Palee Campus"
+    },
+    {
+      "id": "university-of-jaffna",
+      "name_en": "University of Jaffna"
+    },
+    {
+      "id": "university-of-kelaniya",
+      "name_en": "University of Kelaniya"
+    },
+    {
+      "id": "university-of-moratuwa",
+      "name_en": "University of Moratuwa"
+    },
+    {
+      "id": "university-of-peradeniya",
+      "name_en": "University of Peradeniya"
+    },
+    {
+      "id": "university-of-ruhuna",
+      "name_en": "University of Ruhuna"
+    },
+    {
+      "id": "university-of-sri-jayewardenepura",
+      "name_en": "University of Sri Jayewardenepura"
+    },
+    {
+      "id": "university-of-the-visual-amp-performing-arts",
+      "name_en": "University of the Visual & Performing Arts"
+    },
+    {
+      "id": "university-of-vavuniya-sri-lanka",
+      "name_en": "University of Vavuniya, Sri Lanka"
+    },
+    {
+      "id": "uva-wellassa-university-of-sri-lanka",
+      "name_en": "Uva Wellassa University of Sri Lanka"
+    },
+    {
+      "id": "wayamba-university-of-sri-lanka",
+      "name_en": "Wayamba University of Sri Lanka"
+    }
+  ]
+}
