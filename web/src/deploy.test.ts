@@ -28,6 +28,10 @@ describe('vercel.json: security headers on every path', () => {
   const paths = ['/', '/index.html', '/assets/index-a1.js', '/data/params.json', '/robots.txt']
 
   it('a strict Content-Security-Policy: own origin only, no eval, no blob:, no framing', () => {
+    // One exception: inline <style> elements (not style attributes, never scripts). Radix
+    // Dialog's scroll lock (react-remove-scroll) injects one, with a scrollbar width that
+    // varies, so no hash can cover it; the e2e run under this CSP found nothing else.
+    const inlineStyleElements = ["'self'", "'unsafe-inline'"]
     for (const path of paths) {
       const p = csp(path)
       expect(p['default-src']).toEqual(["'self'"])
@@ -38,12 +42,14 @@ describe('vercel.json: security headers on every path', () => {
       expect(p['font-src']).toEqual(["'self'"])
       expect(p['img-src']).toEqual(["'self'"])
       expect(p['style-src']).toEqual(["'self'"])
+      expect(p['style-src-elem']).toEqual(inlineStyleElements)
       expect(p['manifest-src']).toEqual(["'self'"])
       expect(p['object-src']).toEqual(["'none'"])
       expect(p['base-uri']).toEqual(["'none'"])
       expect(p['form-action']).toEqual(["'none'"])
       expect(p['frame-ancestors']).toEqual(["'none'"])
       for (const [name, sources] of Object.entries(p)) {
+        if (name === 'style-src-elem') continue
         for (const s of sources) {
           expect(s, `${name} ${s}`).toMatch(/^'(self|none)'$/)
         }

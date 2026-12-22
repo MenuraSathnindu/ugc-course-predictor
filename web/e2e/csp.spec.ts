@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 // The preview server sends the security headers from vercel.json (vite.config.ts), so the
 // production build runs here under the production Content-Security-Policy.
 
-type CspWindow = Window & { __csp: string[] }
+type CspWindow = Window & { cspViolations: string[] }
 
 /** Collect CSP violations (page and worker console, violation events), page errors and failed requests. */
 async function watch(page: Page) {
@@ -15,14 +15,14 @@ async function watch(page: Page) {
   page.on('requestfailed', (r) => problems.push(`failed: ${r.url()} ${r.failure()?.errorText}`))
   await page.addInitScript(() => {
     const w = window as unknown as CspWindow
-    w.__csp = []
+    w.cspViolations = []
     document.addEventListener('securitypolicyviolation', (e) =>
-      w.__csp.push(`${e.effectiveDirective} ${e.blockedURI}`),
+      w.cspViolations.push(`${e.effectiveDirective} ${e.blockedURI}`),
     )
   })
   return async () => [
     ...problems,
-    ...(await page.evaluate(() => (window as unknown as CspWindow).__csp)),
+    ...(await page.evaluate(() => (window as unknown as CspWindow).cspViolations)),
   ]
 }
 
@@ -98,20 +98,27 @@ test('the whole app works under the CSP: worker, data, fonts, dialog, drag and d
   expect(await problems()).toEqual([])
 })
 
-test('the CSP is enforced: eval and requests to other origins are refused', async ({ page }) => {
+test('the CSP is enforced: inline scripts, eval and other origins are refused', async ({
+  page,
+}) => {
   await page.goto('/')
-  // Assert on the violation events, not on failures: csp-check.invalid would fail anyway.
-  const refused = await page.evaluate(async () => {
+  // Page-side probes: code run by page.evaluate itself is exempt from the eval check, and
+  // csp-check.invalid would fail without a CSP too, so assert on the violation events.
+  const result = await page.evaluate(async () => {
+    const w = window as unknown as { inlineRan?: boolean; evalRan?: boolean }
     const seen: string[] = []
     document.addEventListener('securitypolicyviolation', (e) => seen.push(e.effectiveDirective))
-    try {
-      new Function('return 1')()
-    } catch {
-      // expected
-    }
+    const script = document.createElement('script')
+    script.textContent = 'window.inlineRan = true'
+    document.head.append(script)
+    setTimeout('window.evalRan = true', 0)
     await fetch('https://csp-check.invalid/').catch(() => undefined)
-    await new Promise((r) => setTimeout(r, 200))
-    return seen.sort()
+    await new Promise((r) => setTimeout(r, 300))
+    return { inline: !!w.inlineRan, eval: !!w.evalRan, refused: seen.sort() }
   })
-  expect(refused).toEqual(['connect-src', 'script-src'])
+  expect(result).toEqual({
+    inline: false,
+    eval: false,
+    refused: ['connect-src', 'script-src', 'script-src-elem'],
+  })
 })
