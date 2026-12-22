@@ -24,10 +24,14 @@ description: Use when writing, changing or debugging the course prediction engin
 - **Stream quotas:** some Uni-Codes split their intake by A/L stream and publish one
   cut-off series per stream (e.g. 021L ARTS (SAB): `ARTS` and `COMMERCE`; 022R/022W
   `COMMERCE` and `ANY`; 027D `BIO` and `OTHER`; 107L `BIO+PHYS` and `COMMERCE`). Those
-  rows carry `stream_quota` (null elsewhere). `data/reference/stream_quota_members.csv`
-  maps each label to the streams it admits (`ANY` = all streams, `BIO+PHYS` = BIO and
-  PHYS, `OTHER` = PHYS and OTHER for MIT). A student is eligible for **every** series
-  whose members include their stream. If more than one matches (e.g. a Commerce student
+  rows carry `stream_quota` (null elsewhere). `data/reference/stream_quota_series.csv`
+  (built from `stream_quota_members.csv`) lists the streams each series admits, per
+  course: `ANY` = all streams, `BIO+PHYS` = BIO and PHYS, and `OTHER` is the rule
+  `*REST*` = every stream the course admits in `course_stream.csv` except those of its
+  other series (MIT 027: `BIO` → BIO, `OTHER` → PHYS and OTHER; Handbook §2.2.8.2 "the
+  remaining will be selected from other relevant subject combinations"). Read the
+  resolved table; never re-derive `*REST*` in the engine. A student is eligible for
+  **every** series whose members include their stream. If more than one matches (e.g. a Commerce student
   for Management Studies (TV) A `COMMERCE` and B `ANY`), compute the probability for
   each and use the **higher** one, and say in the result which series it came from.
   Reason: the quota is a reserved minimum, not a cap — Handbook 2025/26 §2.2.2.5 (PDF
@@ -42,26 +46,45 @@ description: Use when writing, changing or debugging the course prediction engin
   course code (first 3 digits of the Uni-Code). `has_subject_prerequisite = true` means
   the Handbook names specific A/L subjects: show a "check subject requirements" badge
   (i18n key) rather than deciding eligibility from the stream alone.
-- **Uncertain eligibility:** rows with `eligibility_uncertain = true` (029 Communication
-  Studies, 118 Applied Chemistry; see `mappings/eligibility_uncertain.csv`) have streams
-  the maintainer has not settled. Show these courses to **every** stream with a "check
+- **Uncertain eligibility:** rows with `eligibility_uncertain = true` (codes listed in
+  `mappings/eligibility_uncertain.csv`) have streams the maintainer has not settled. Show these courses to **every** stream with a "check
   eligibility in the UGC Handbook" warning (i18n key); never hide them silently and
   never drop them from the preference walk.
 
 ## Probability of clearing one course
 
-1. `estimate` = the predicted cut-off for the target year, from that course and
-   district's history, using the method in params.
-2. `residuals` = historical (actual − predicted) errors for the method, from params.
-3. The probability that the student clears the cut-off is the **empirical CDF of the
-   residuals at `z − estimate`**:
+All numbers come from `web/public/data/params.json` (written by
+`uv run python -m ugc_pipeline.backtest`; see `data/reports/backtest.md`).
 
-   ```
-   p = (# residuals r with r ≤ z − estimate) / residuals.length
-   ```
-
-   Clamp p to [0, 1]. If there are no residuals or no estimate (for example, every year
-   was NQC or NOT_OFFERED), return `null` with a reason. Never return 0 as a stand-in.
+1. **History:** the series' published values (status `VALUE`) from years before the
+   target year, oldest first; 2019/20 uses the new-syllabus row; NQC is never a value.
+2. **Estimate** with `params.estimator` (`naive` = last value; `ewm` = weighted mean of
+   the last 3, newest first, weights renormalised when fewer; `median3`; `ewm_trend` =
+   ewm + `damping` × least-squares slope of the last 3 against the exam start year).
+   Confidence: `high` with ≥ 3 own values, `medium` with 1–2.
+3. **No own value** (new offering, or an NQC-only series): fallback, confidence `low`:
+   - f1: median over all districts of the same course, university and stream_quota in
+     their latest year;
+   - f2: median of the other universities' values for the same course, stream_quota and
+     district in their latest year, plus `params.university_offsets[university_id]`
+     (0 if absent);
+   - f3: median of the course over all universities and districts in its latest year;
+   - none: return `null` with a reason. Never return 0 as a stand-in.
+4. **Residual pool:** try `"{stream_group}|{apt|noapt}|{confidence}"`, then
+   `"*|{apt|noapt}|{confidence}"`, `"*|*|{confidence}"`, `"*|*|*"`; use the first key
+   present in `params.pools` (pools under `min_pool_size` residuals are not stored).
+   Stream group = the course's single stream in `course_stream.csv` (for a
+   stream_quota series, in `stream_quota_series.csv`), else `MULTI`; `UNKNOWN` when the
+   course has no Handbook stream.
+5. **P(admit)** = F(x) at x = z − estimate, with q1..q99 from the pool:
+   - x < q1 → 0.005; x > q99 → 0.995;
+   - otherwise i = number of quantiles ≤ x; p = i/100 + (x − q_i)/(q_{i+1} − q_i)/100
+     (p = 0.99 at x = q99); clamp to `params.p_clamp` = [0.005, 0.995].
+   - p is never exactly 0 or 1. **The UI shows "<1%" and ">99%" at the clamps, never
+     "0%" or "100%"**: past cut-offs have moved by more than 1.0 in a year.
+6. `web/src/engine/__fixtures__/golden.json` holds 20 cases (normal, `*`, `#`,
+   stream_quota, fallback, NQC-only, EDD) with inputs, estimate, quantiles and p at
+   several z. The TS engine must reproduce them (estimate and p to 1e-6).
 
 ## Labels
 

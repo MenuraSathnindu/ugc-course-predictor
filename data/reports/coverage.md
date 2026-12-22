@@ -31,10 +31,10 @@ Totals: 66,525 rows (53,600 VALUE, 12,925 NQC, 0 NOT_OFFERED).
 - UGC Student Handbook 2016/2017 (English, data/sources.json): found, image-only scan (no text layer); not read, `uni_code` null.
 - UGC Student Handbook 2017/2018 (English, data/sources.json): found, image-only scan (no text layer); not read, `uni_code` null.
 - UGC Student Handbook 2018/2019 (English, data/sources.json): found, image-only scan (no text layer); not read, `uni_code` null.
-- UGC Student Handbook 2019/2020 (English, data/sources.json): read; `uni_code` filled for 448 of 456 cut-off columns (any others are listed in handbook_todo.md).
-- UGC Student Handbook 2020/2021 (English, data/sources.json): read; `uni_code` filled for 245 of 247 cut-off columns (any others are listed in handbook_todo.md).
+- UGC Student Handbook 2019/2020 (English, data/sources.json): read; `uni_code` filled for 454 of 456 cut-off columns (any others are listed in handbook_todo.md).
+- UGC Student Handbook 2020/2021 (English, data/sources.json): read; `uni_code` filled for 247 of 247 cut-off columns (any others are listed in handbook_todo.md).
 - UGC Student Handbook 2021/2022 (English, data/sources.json): found, image-only scan (no text layer); not read, `uni_code` null.
-- UGC Student Handbook 2022/2023 (English, data/sources.json): read; `uni_code` filled for 259 of 261 cut-off columns (any others are listed in handbook_todo.md).
-- UGC Student Handbook 2023/2024 (English, data/sources.json): read; `uni_code` filled for 260 of 262 cut-off columns (any others are listed in handbook_todo.md).
+- UGC Student Handbook 2022/2023 (English, data/sources.json): read; `uni_code` filled for 261 of 261 cut-off columns (any others are listed in handbook_todo.md).
+- UGC Student Handbook 2023/2024 (English, data/sources.json): read; `uni_code` filled for 262 of 262 cut-off columns (any others are listed in handbook_todo.md).
 - UGC Student Handbook 2024/2025 (English, data/sources.json): read; `uni_code` filled for 266 of 266 cut-off columns (any others are listed in handbook_todo.md).
 - UGC Student Handbook 2025/2026 (English, data/sources.json): read; `uni_code` filled for 260 of 260 cut-off columns (any others are listed in handbook_todo.md).

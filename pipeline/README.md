@@ -73,6 +73,21 @@ newest Handbook), `course_id` / `university_id` in `mappings/`, and
 `data/reports/handbook_todo.md`, `rename_candidates.md`, `edd_check.md`, and rebuilds
 `cutoffs.parquet`. Handbook PDFs are never committed (UGC copyright).
 
+- `course_stream.csv` is derived from the Handbook, except where the maintainer has
+  decided a code: `mappings/course_stream_decisions.csv` (`course_code`, space-separated
+  `streams`, `has_subject_prerequisite`, `rule_note`, `decided`) replaces that code's rows
+  and keeps the Handbook clause and page. Codes still undecided go in
+  `mappings/eligibility_uncertain.csv` (`eligibility_uncertain = true`); a code cannot be
+  in both files.
+- Handbook names are matched to cut-off courses through `mappings/course_aliases.csv`
+  by name key. Where two canonical names share a key, an explicit, year-scoped row in
+  `mappings/handbook_course_aliases.csv` (`academic_year`, `uni_code`, `course_raw`,
+  `course_name_en`, `notes` with pages) decides it; the printed name must match.
+- `data/reference/stream_quota_series.csv` (written by `build_dataset`) gives the
+  streams of each split series: the members in `stream_quota_members.csv`, where the
+  member `*REST*` (used by `OTHER`) means every stream of the course in
+  `course_stream.csv` except those of its other series. A rule that leaves no stream, or
+  a label without members, stops the build.
 - `course_proposed_intake` is the **course-level** total printed in section 2.2 for the
   course code, repeated on every Uni-Code of that course. It is **not** the intake of
   one university. It is empty where a code has no single printed total (e.g. Music 068,
@@ -90,3 +105,17 @@ uv run python -m ugc_pipeline.crosscheck <pdf> <page> "<course as printed>" "<un
 
 Test fixtures are synthetic PDFs: regenerate them with
 `uv run python tests/fixtures/make_fixtures.py`.
+
+## Back-test and params.json
+
+```bash
+uv run python -m ugc_pipeline.backtest
+```
+
+Writes `web/public/data/params.json` (estimator, residual pools q1..q99, label
+thresholds, P clamp, `data_version` = sha256 of a canonical CSV of `cutoffs.parquet`),
+`web/src/engine/__fixtures__/golden.json` (20 cases for the TS engine) and
+`data/reports/backtest.md`. Rolling origins 2021/22–2024/25 tune the choice; 2025/26 is
+held out and only reported. Tuning-set coverage, Brier and labels are leave-one-origin-out.
+Rerun it whenever `cutoffs.parquet` changes: `test_backtest.py` checks that the
+committed golden fixture and `data_version` match the data.

@@ -1,0 +1,17 @@
+course_code,course_id,stream_quota,stream,rule
+021,arts-sab,ARTS,ARTS,members
+021,arts-sab,COMMERCE,COMMERCE,members
+022,management-studies-tv,ANY,ARTS,members
+022,management-studies-tv,ANY,COMMERCE,members
+022,management-studies-tv,ANY,BIO,members
+022,management-studies-tv,ANY,PHYS,members
+022,management-studies-tv,ANY,ET,members
+022,management-studies-tv,ANY,BST,members
+022,management-studies-tv,ANY,OTHER,members
+022,management-studies-tv,COMMERCE,COMMERCE,members
+027,management-and-information-technology-mit,BIO,BIO,members
+027,management-and-information-technology-mit,OTHER,OTHER,*REST*
+027,management-and-information-technology-mit,OTHER,PHYS,*REST*
+107,food-business-management,BIO+PHYS,BIO,members
+107,food-business-management,BIO+PHYS,PHYS,members
+107,food-business-management,COMMERCE,COMMERCE,members

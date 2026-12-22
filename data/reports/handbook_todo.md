@@ -114,12 +114,3 @@ not know). `has_history` is empty where the names are not in the alias tables.
 | Year | Cut-off course (printed) | Cut-off university (printed) | Problem |
 | :--- | :--- | :--- | :--- |
 | 2019/2020 | AGRICULTURAL RESOURCE MANAGEMENT & TECHNOLOGY | University of Ruhuna | unmatched |
-| 2019/2020 | AYURVEDIC MEDICINE & SURGERY | Gampaha Wickramaarachchi Ayurveda Institute | unmatched |
-| 2019/2020 | AYURVEDIC MEDICINE & SURGERY | Institute of Indigenous Medicine | unmatched |
-| 2019/2020 | MANAGEMENT (PUBLIC) SPECIAL | University of Sri Jayewardenepura | unmatched |
-| 2020/2021 | AYURVEDIC MEDICINE & SURGERY | The Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka | unmatched |
-| 2020/2021 | AYURVEDIC MEDICINE & SURGERY | Institute of Indigenous Medicine | unmatched |
-| 2022/2023 | AYURVEDIC MEDICINE & SURGERY | The Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka | unmatched |
-| 2022/2023 | AYURVEDIC MEDICINE & SURGERY | University of Colombo | unmatched |
-| 2023/2024 | AYURVEDIC MEDICINE & SURGERY | The Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka | unmatched |
-| 2023/2024 | AYURVEDIC MEDICINE & SURGERY | University of Colombo | unmatched |

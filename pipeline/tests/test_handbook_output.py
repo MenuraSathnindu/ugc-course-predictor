@@ -9,6 +9,7 @@ from ugc_pipeline.reference import REPO_ROOT, load_districts
 
 REFERENCE = REPO_ROOT / "data" / "reference"
 REPORTS = REPO_ROOT / "data" / "reports"
+MAPPINGS = REPO_ROOT / "mappings"
 UNICODES = REFERENCE / "unicodes.csv"
 COURSE_STREAM = REFERENCE / "course_stream.csv"
 CUTOFFS = REPO_ROOT / "data" / "processed" / "cutoffs.parquet"
@@ -102,12 +103,41 @@ def test_course_stream_schema(streams: pd.DataFrame) -> None:
     assert not streams.duplicated(["course_code", "stream"]).any()
 
 
-def test_uncertain_eligibility_is_flagged_for_029_and_118(streams: pd.DataFrame) -> None:
-    # Maintainer decision in PR #3: streams of 029 and 118 are unresolved; the app shows
-    # them to every stream with a warning (mappings/eligibility_uncertain.csv).
+def test_uncertain_eligibility_flags_only_codes_in_the_mapping(streams: pd.DataFrame) -> None:
+    # The maintainer lists unsettled codes in mappings/eligibility_uncertain.csv; the app
+    # shows them to every stream with a warning.
+    uncertain = pd.read_csv(MAPPINGS / "eligibility_uncertain.csv", dtype=str)
+    assert list(uncertain.columns) == ["course_code", "reason", "decided"]
     assert set(streams["eligibility_uncertain"].unique()) <= {True, False}
     flagged = set(streams.loc[streams["eligibility_uncertain"], "course_code"])
-    assert flagged == {"029", "118"}
+    # No code is uncertain after PR #3; the file stays (header only) for future years.
+    assert flagged == set(uncertain["course_code"]) == set()
+
+
+def test_029_communication_studies_is_open_to_every_stream(streams: pd.DataFrame) -> None:
+    # Maintainer decision in PR #3 (mappings/course_stream_decisions.csv).
+    rows = streams[streams["course_code"] == "029"]
+    assert set(rows["stream"]) == STREAMS
+    assert len(rows) == len(STREAMS)
+    assert rows["has_subject_prerequisite"].all()
+    assert not rows["eligibility_uncertain"].any()
+    assert set(rows["rule_note"]) == {
+        "§2.2.1.1(3): any stream; one A/L subject must be a C in Sinhala, Tamil or English; "
+        "C in English at O/L (English medium)"
+    }
+    assert set(rows["clause"].astype(str)) == {"2.2.1.1"}
+
+
+def test_118_applied_chemistry_is_bio_and_phys(streams: pd.DataFrame) -> None:
+    # Maintainer decision in PR #3 (mappings/course_stream_decisions.csv).
+    rows = streams[streams["course_code"] == "118"]
+    assert sorted(rows["stream"]) == ["BIO", "PHYS"]
+    assert rows["has_subject_prerequisite"].all()
+    assert not rows["eligibility_uncertain"].any()
+    assert set(rows["rule_note"]) == {
+        "§2.2.3.32: S in Chemistry and Physics + Biology / Combined Mathematics / "
+        "Mathematics / Higher Mathematics / Agricultural Science"
+    }
 
 
 def test_every_2025_26_pair_has_exactly_one_uni_code(cutoffs: pd.DataFrame) -> None:
@@ -179,11 +209,68 @@ def test_districts_csv_edds_match_the_2025_26_handbook() -> None:
 
 def test_every_stream_quota_label_has_members(cutoffs: pd.DataFrame) -> None:
     members = pd.read_csv(REFERENCE / "stream_quota_members.csv", dtype=str)
-    assert list(members.columns) == ["stream_quota", "stream", "evidence"]
+    assert list(members.columns) == ["stream_quota", "stream", "evidence", "rule_note"]
     assert not members.duplicated(["stream_quota", "stream"]).any()
-    assert set(members["stream"]) <= STREAMS
+    assert set(members["stream"]) <= STREAMS | {"*REST*"}
     assert set(cutoffs["stream_quota"].dropna()) <= set(members["stream_quota"])
     by_label = members.groupby("stream_quota")["stream"].agg(set)
     assert by_label["ANY"] == STREAMS
     assert by_label["BIO+PHYS"] == {"BIO", "PHYS"}
+    # OTHER is a rule, not a fixed list (maintainer decision, PR #3).
+    assert by_label["OTHER"] == {"*REST*"}
+    rest = members[members["stream"] == "*REST*"]
+    assert rest["rule_note"].str.contains("§2.2.8.2", regex=False).all()
+    assert rest["rule_note"].str.contains("other relevant subject combinations").all()
     assert members["evidence"].str.len().gt(0).all()
+
+
+def test_stream_quota_series_resolve_every_split_series(cutoffs: pd.DataFrame) -> None:
+    series = pd.read_csv(REFERENCE / "stream_quota_series.csv", dtype=str)
+    assert list(series.columns) == ["course_code", "course_id", "stream_quota", "stream", "rule"]
+    assert set(series["stream"]) <= STREAMS
+    split = cutoffs.dropna(subset=["stream_quota"])
+    expected = set(zip(split["course_id"], split["stream_quota"], strict=True))
+    assert set(zip(series["course_id"], series["stream_quota"], strict=True)) == expected
+
+
+def test_mit_series_cover_its_eligible_streams_without_overlap(streams: pd.DataFrame) -> None:
+    series = pd.read_csv(REFERENCE / "stream_quota_series.csv", dtype=str)
+    mit = series[series["course_code"] == "027"]
+    by_quota = mit.groupby("stream_quota")["stream"].agg(set)
+    assert set(by_quota.index) == {"BIO", "OTHER"}
+    assert by_quota["BIO"].isdisjoint(by_quota["OTHER"])
+    eligible = set(streams.loc[streams["course_code"] == "027", "stream"])
+    assert by_quota["BIO"] | by_quota["OTHER"] == eligible
+
+
+def test_handbook_years_without_a_uni_code_are_only_the_known_open_columns(
+    cutoffs: pd.DataFrame,
+) -> None:
+    # Ayurvedic Medicine & Surgery 2019/20-2023/24 and Management (Public) Special 2019/20
+    # join via approved aliases (PR #3); this one remains open in handbook_todo.md.
+    years = {"2019/2020", "2020/2021", "2022/2023", "2023/2024", "2024/2025", "2025/2026"}
+    open_cols = cutoffs[cutoffs["academic_year"].isin(years) & cutoffs["uni_code"].isna()]
+    assert set(zip(open_cols["academic_year"], open_cols["course"], strict=True)) == {
+        ("2019/2020", "AGRICULTURAL RESOURCE MANAGEMENT & TECHNOLOGY"),
+    }
+
+
+def test_2019_20_management_public_special_has_the_special_course_id(
+    unicodes: pd.DataFrame,
+) -> None:
+    # Its name key collides with MANAGEMENT (PUBLIC) (SPECIAL); an explicit Handbook alias
+    # (mappings/handbook_course_aliases.csv) resolves it (PR #3).
+    aliases = pd.read_csv(MAPPINGS / "course_aliases.csv", dtype=str, keep_default_na=False)
+    special = set(aliases.loc[aliases["alias"] == "MANAGEMENT (PUBLIC) (SPECIAL)", "course_id"])
+    row = unicodes[(unicodes["academic_year"] == "2019/2020") & (unicodes["uni_code"] == "028C")]
+    assert len(row) == 1
+    assert set(row["course_id"]) == special == {"management-public-special"}
+
+
+def test_split_course_streams_equal_the_union_of_their_series(streams: pd.DataFrame) -> None:
+    # A split course admits exactly the streams its stream_quota series admit (PR #3).
+    series = pd.read_csv(REFERENCE / "stream_quota_series.csv", dtype=str)
+    assert not series.empty
+    for code, group in series.groupby("course_code"):
+        eligible = set(streams.loc[streams["course_code"] == code, "stream"])
+        assert eligible == set(group["stream"]), code

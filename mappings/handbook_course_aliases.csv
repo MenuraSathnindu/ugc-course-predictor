@@ -1,0 +1,2 @@
+academic_year,uni_code,course_raw,course_name_en,notes
+2019/2020,028C,MANAGEMENT (PUBLIC) SPECIAL,MANAGEMENT (PUBLIC) SPECIAL,"Handbook 2019/20 Uni-Code list PDF p.140; the 2019/20 cut-off PDFs print 'MANAGEMENT (PUBLIC) SPECIAL' (2019_2020-OLD_SYLLABUS_ENGLISH.pdf p.4, 2019_2020-NEW_SYLLABUS_ENGLISH.pdf p.4), course_id management-public-special, shared with 'MANAGEMENT (PUBLIC) (SPECIAL)' (2016/17-2018/19) by the rule-b merge. Needed because both names have the same name key. Checked in both PDFs; approved in PR #3"
