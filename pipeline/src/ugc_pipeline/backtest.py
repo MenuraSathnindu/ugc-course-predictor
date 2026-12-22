@@ -418,6 +418,14 @@ def build_pools(
     return pools
 
 
+def pools_from_params(params: Mapping[str, object]) -> dict[str, Pool]:
+    stored: Mapping[str, Mapping[str, object]] = params["pools"]  # type: ignore[assignment]
+    return {
+        k: Pool(int(v["n"]), tuple(float(q) for q in v["quantiles"]))  # type: ignore[arg-type, union-attr]
+        for k, v in stored.items()
+    }
+
+
 def resolve_pool(pools: Mapping[str, Pool], key: PoolKey) -> str:
     for level in key.levels():
         if level in pools:
@@ -483,6 +491,34 @@ def _mixture_quantile(level: float, q: tuple[float, ...], sigma: float) -> float
         else:
             lo = mid
     return hi
+
+
+WalkItem = tuple[float, Sequence[float], float]  # (z - estimate, quantiles, sigma)
+
+
+def preference_walk(
+    items: Sequence[WalkItem | None],
+    nodes: Sequence[float] = GH_NODES,
+    weights: Sequence[float] = GH_WEIGHTS,
+) -> tuple[list[float | None], float]:
+    """P(placed at each preference) and P(no placement), conditioning on the shared
+    stream-wide shock: at node k every course's shift is sigma_g * nodes[k], the walk
+    runs with those (unclamped) p_j, and the results are averaged with the weights.
+    None items (no estimate, not eligible) are skipped. Approximate: courses are
+    independent given the shock."""
+    slots: list[float | None] = [None if it is None else 0.0 for it in items]
+    none = 0.0
+    for n, w in zip(nodes, weights, strict=True):
+        remaining = 1.0
+        for j, it in enumerate(items):
+            if it is None:
+                continue
+            x, q, sigma = it
+            p = cdf_raw(x - sigma * n, q)
+            slots[j] += w * remaining * p  # type: ignore[operator]
+            remaining *= 1 - p
+        none += w * remaining
+    return slots, none
 
 
 def label_for(p: float, thresholds: Mapping[str, float] = LABEL_THRESHOLDS) -> str:
@@ -956,6 +992,8 @@ def golden_document(
                 "pool": level,
                 "quantiles": list(quantiles),
                 "sigma": sigma,
+                "interval80": _interval(estimate, quantiles, sigma, 0.1, 0.9),
+                "interval50": _interval(estimate, quantiles, sigma, 0.25, 0.75),
                 "probes": probes,
             }
         )
@@ -969,6 +1007,16 @@ def golden_document(
         },
         "cases": out,
     }
+
+
+def _interval(
+    estimate: float, quantiles: Sequence[float], sigma: float, lo: float, hi: float
+) -> list[float]:
+    """Cut-off range: estimate + the lo/hi points of the residual mixture."""
+    return [
+        round(estimate + mixture_quantile(lo, quantiles, sigma), GOLDEN_DECIMALS),
+        round(estimate + mixture_quantile(hi, quantiles, sigma), GOLDEN_DECIMALS),
+    ]
 
 
 def _round_inputs(inputs: Mapping[str, object]) -> dict[str, object]:

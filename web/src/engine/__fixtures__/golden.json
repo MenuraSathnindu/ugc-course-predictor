@@ -60,6 +60,14 @@
         }
       ],
       "id": "case-01",
+      "interval50": [
+        1.176684,
+        1.308849
+      ],
+      "interval80": [
+        1.112151,
+        1.377704
+      ],
       "key": {
         "course_id": "biological-science",
         "district_id": "kegalle",
@@ -290,6 +298,14 @@
         }
       ],
       "id": "case-02",
+      "interval50": [
+        1.249091,
+        1.400685
+      ],
+      "interval80": [
+        1.173379,
+        1.47369
+      ],
       "key": {
         "course_id": "engineering-technology-et",
         "district_id": "gampaha",
@@ -535,6 +551,14 @@
         }
       ],
       "id": "case-03",
+      "interval50": [
+        1.318514,
+        1.400693
+      ],
+      "interval80": [
+        1.27946,
+        1.444997
+      ],
       "key": {
         "course_id": "management",
         "district_id": "kegalle",
@@ -780,6 +804,14 @@
         }
       ],
       "id": "case-04",
+      "interval50": [
+        1.131938,
+        1.31725
+      ],
+      "interval80": [
+        1.023737,
+        1.434663
+      ],
       "key": {
         "course_id": "project-management",
         "district_id": "kalutara",
@@ -1025,6 +1057,14 @@
         }
       ],
       "id": "case-05",
+      "interval50": [
+        1.656499,
+        1.7462
+      ],
+      "interval80": [
+        1.621736,
+        1.783894
+      ],
       "key": {
         "course_id": "arts",
         "district_id": "ampara",
@@ -1270,6 +1310,14 @@
         }
       ],
       "id": "case-06",
+      "interval50": [
+        1.140614,
+        1.222793
+      ],
+      "interval80": [
+        1.10156,
+        1.267097
+      ],
       "key": {
         "course_id": "arts-sab",
         "district_id": "ampara",
@@ -1480,6 +1528,14 @@
         }
       ],
       "id": "case-07",
+      "interval50": [
+        1.100167,
+        1.251929
+      ],
+      "interval80": [
+        1.024359,
+        1.336487
+      ],
       "key": {
         "course_id": "teaching-english-as-a-second-language",
         "district_id": "ampara",
@@ -1705,6 +1761,14 @@
         }
       ],
       "id": "case-08",
+      "interval50": [
+        -0.207606,
+        0.183402
+      ],
+      "interval80": [
+        -0.436274,
+        0.4067
+      ],
       "key": {
         "course_id": "dance",
         "district_id": "ampara",
@@ -1950,6 +2014,14 @@
         }
       ],
       "id": "case-09",
+      "interval50": [
+        -0.581441,
+        -0.175018
+      ],
+      "interval80": [
+        -0.87956,
+        0.09476
+      ],
       "key": {
         "course_id": "landscape-architecture",
         "district_id": "puttalam",
@@ -2150,6 +2222,14 @@
         }
       ],
       "id": "case-10",
+      "interval50": [
+        0.411041,
+        0.818445
+      ],
+      "interval80": [
+        0.12169,
+        1.094332
+      ],
       "key": {
         "course_id": "sports-science",
         "district_id": "monaragala",
@@ -2395,6 +2475,14 @@
         }
       ],
       "id": "case-11",
+      "interval50": [
+        1.140614,
+        1.222793
+      ],
+      "interval80": [
+        1.10156,
+        1.267097
+      ],
       "key": {
         "course_id": "arts-sab",
         "district_id": "monaragala",
@@ -2605,6 +2693,14 @@
         }
       ],
       "id": "case-12",
+      "interval50": [
+        1.180292,
+        1.327523
+      ],
+      "interval80": [
+        1.112709,
+        1.409747
+      ],
       "key": {
         "course_id": "management-and-information-technology-mit",
         "district_id": "ampara",
@@ -2850,6 +2946,14 @@
         }
       ],
       "id": "case-13",
+      "interval50": [
+        1.218992,
+        1.366223
+      ],
+      "interval80": [
+        1.151409,
+        1.448447
+      ],
       "key": {
         "course_id": "management-studies-tv",
         "district_id": "jaffna",
@@ -3044,6 +3148,14 @@
       },
       "history": [],
       "id": "case-14",
+      "interval50": [
+        0.913566,
+        1.197281
+      ],
+      "interval80": [
+        0.749019,
+        1.329545
+      ],
       "key": {
         "course_id": "biological-science",
         "district_id": "ampara",
@@ -3248,6 +3360,14 @@
       },
       "history": [],
       "id": "case-15",
+      "interval50": [
+        1.314007,
+        1.599875
+      ],
+      "interval80": [
+        1.145631,
+        1.731138
+      ],
       "key": {
         "course_id": "information-systems",
         "district_id": "ampara",
@@ -3450,6 +3570,14 @@
       },
       "history": [],
       "id": "case-16",
+      "interval50": [
+        0.451091,
+        0.734806
+      ],
+      "interval80": [
+        0.286544,
+        0.86707
+      ],
       "key": {
         "course_id": "siddha-medicine-amp-surgery",
         "district_id": "ampara",
@@ -3702,6 +3830,14 @@
         }
       ],
       "id": "case-17",
+      "interval50": [
+        1.343402,
+        1.627116
+      ],
+      "interval80": [
+        1.17876,
+        1.759378
+      ],
       "key": {
         "course_id": "computer-science",
         "district_id": "vavuniya",
@@ -3933,6 +4069,14 @@
         }
       ],
       "id": "case-18",
+      "interval50": [
+        0.14165,
+        0.472303
+      ],
+      "interval80": [
+        -0.082952,
+        0.625615
+      ],
       "key": {
         "course_id": "music",
         "district_id": "hambantota",
@@ -4153,6 +4297,14 @@
         }
       ],
       "id": "case-19",
+      "interval50": [
+        1.578536,
+        1.733694
+      ],
+      "interval80": [
+        1.489485,
+        1.810599
+      ],
       "key": {
         "course_id": "business-information-systems-special-bis",
         "district_id": "puttalam",
@@ -4363,6 +4515,14 @@
         }
       ],
       "id": "case-20",
+      "interval50": [
+        1.075167,
+        1.226929
+      ],
+      "interval80": [
+        0.999359,
+        1.311487
+      ],
       "key": {
         "course_id": "mineral-resources-amp-technology",
         "district_id": "batticaloa",

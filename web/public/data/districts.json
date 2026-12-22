@@ -1,0 +1,156 @@
+{
+  "data_version": "sha256:739a0ffbec98e8ecf8a4e345be8d72a9c0b77855d24c2cc718f4f7e4ae223d88",
+  "districts": [
+    {
+      "id": "colombo",
+      "is_edd": false,
+      "name_en": "Colombo",
+      "ugc_order": 1
+    },
+    {
+      "id": "gampaha",
+      "is_edd": false,
+      "name_en": "Gampaha",
+      "ugc_order": 2
+    },
+    {
+      "id": "kalutara",
+      "is_edd": false,
+      "name_en": "Kalutara",
+      "ugc_order": 3
+    },
+    {
+      "id": "matale",
+      "is_edd": false,
+      "name_en": "Matale",
+      "ugc_order": 4
+    },
+    {
+      "id": "kandy",
+      "is_edd": false,
+      "name_en": "Kandy",
+      "ugc_order": 5
+    },
+    {
+      "id": "nuwara-eliya",
+      "is_edd": true,
+      "name_en": "Nuwara Eliya",
+      "ugc_order": 6
+    },
+    {
+      "id": "galle",
+      "is_edd": false,
+      "name_en": "Galle",
+      "ugc_order": 7
+    },
+    {
+      "id": "matara",
+      "is_edd": false,
+      "name_en": "Matara",
+      "ugc_order": 8
+    },
+    {
+      "id": "hambantota",
+      "is_edd": true,
+      "name_en": "Hambantota",
+      "ugc_order": 9
+    },
+    {
+      "id": "jaffna",
+      "is_edd": true,
+      "name_en": "Jaffna",
+      "ugc_order": 10
+    },
+    {
+      "id": "kilinochchi",
+      "is_edd": true,
+      "name_en": "Kilinochchi",
+      "ugc_order": 11
+    },
+    {
+      "id": "mannar",
+      "is_edd": true,
+      "name_en": "Mannar",
+      "ugc_order": 12
+    },
+    {
+      "id": "mullaitivu",
+      "is_edd": true,
+      "name_en": "Mullaitivu",
+      "ugc_order": 13
+    },
+    {
+      "id": "vavuniya",
+      "is_edd": true,
+      "name_en": "Vavuniya",
+      "ugc_order": 14
+    },
+    {
+      "id": "trincomalee",
+      "is_edd": true,
+      "name_en": "Trincomalee",
+      "ugc_order": 15
+    },
+    {
+      "id": "batticaloa",
+      "is_edd": true,
+      "name_en": "Batticaloa",
+      "ugc_order": 16
+    },
+    {
+      "id": "ampara",
+      "is_edd": true,
+      "name_en": "Ampara",
+      "ugc_order": 17
+    },
+    {
+      "id": "puttalam",
+      "is_edd": true,
+      "name_en": "Puttalam",
+      "ugc_order": 18
+    },
+    {
+      "id": "kurunegala",
+      "is_edd": false,
+      "name_en": "Kurunegala",
+      "ugc_order": 19
+    },
+    {
+      "id": "anuradhapura",
+      "is_edd": true,
+      "name_en": "Anuradhapura",
+      "ugc_order": 20
+    },
+    {
+      "id": "polonnaruwa",
+      "is_edd": true,
+      "name_en": "Polonnaruwa",
+      "ugc_order": 21
+    },
+    {
+      "id": "badulla",
+      "is_edd": true,
+      "name_en": "Badulla",
+      "ugc_order": 22
+    },
+    {
+      "id": "monaragala",
+      "is_edd": true,
+      "name_en": "Monaragala",
+      "ugc_order": 23
+    },
+    {
+      "id": "kegalle",
+      "is_edd": false,
+      "name_en": "Kegalle",
+      "ugc_order": 24
+    },
+    {
+      "id": "ratnapura",
+      "is_edd": true,
+      "name_en": "Ratnapura",
+      "ugc_order": 25
+    }
+  ],
+  "schema": 1
+}
