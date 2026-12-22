@@ -50,8 +50,47 @@ describe('eligibility by stream (course_stream + stream_quota_series)', () => {
     }
   })
 
-  it('students choose one of the six A/L streams (no "Other" stream)', () => {
-    expect([...STREAMS]).toEqual(['ARTS', 'COMMERCE', 'BIO', 'PHYS', 'ET', 'BST'])
+  it('students choose one of the six A/L streams or "other subject combination" (§2.2.8.2)', () => {
+    expect([...STREAMS]).toEqual(['ARTS', 'COMMERCE', 'BIO', 'PHYS', 'ET', 'BST', 'OTHER'])
+  })
+
+  it('an Arts student never sees 107 (Food Business Management, §2.2.8.30)', () => {
+    expect(eligibility(course('107L'), 'ARTS').shown).toBe(false)
+    expect(predictCourse(engine, course('107L'), student('ARTS')).status).toBe('not_eligible')
+  })
+
+  it('a Commerce student sees 022 (Management Studies (TV))', () => {
+    expect(eligibility(course('022R'), 'COMMERCE').shown).toBe(true)
+    expect(predictCourse(engine, course('022R'), student('COMMERCE')).status).toBe('scored')
+  })
+
+  it('a 2.2.8 course that names streams is shown only to those streams', () => {
+    // §2.2.8.15: "any three subjects in the Commerce Stream or Biological Science Stream or
+    // Physical Science Stream"
+    const shown = STREAMS.filter((s) => eligibility(course('066U'), s).shown)
+    expect(shown).toEqual(['COMMERCE', 'BIO', 'PHYS', 'OTHER'])
+    expect(predictCourse(engine, course('066U'), student('ARTS')).status).toBe('not_eligible')
+    const gis = STREAMS.filter((s) => eligibility(course('142F'), s).shown)
+    expect(gis).toEqual(['ARTS', 'BIO', 'PHYS', 'OTHER'])
+  })
+
+  it('an "other subject combination" student sees only courses that allow OTHER', () => {
+    for (const code of ['026G', '025A', '066U', '029W', '027D']) {
+      expect(eligibility(course(code), 'OTHER').shown).toBe(true)
+    }
+    for (const code of ['001A', '012T', '019A', '118D', '107L']) {
+      expect(eligibility(course(code), 'OTHER').shown).toBe(false)
+    }
+    // MIT: "the remaining will be selected from other relevant subject combinations"
+    expect(predictCourse(engine, course('027D'), student('OTHER')).seriesUsed).toBe('OTHER')
+  })
+
+  it('a 2.2.8 course that names no stream (any three subjects) shows to all, no subject note', () => {
+    for (const s of STREAMS) {
+      expect(eligibility(course('081E'), s).shown).toBe(true)
+      const p = predictCourse(engine, course('081E'), student(s))
+      expect(p.notes.map((n) => n.key)).not.toContain('subjectPrerequisite')
+    }
   })
 
   it('Handbook 2.2.8 courses (e.g. IT, Law) show for every stream with the subject note', () => {
