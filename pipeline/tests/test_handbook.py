@@ -235,3 +235,31 @@ def test_prerequisite_passage_stops_at_the_programme_description() -> None:
     )
     rows, _ = course_streams([social_work, tv], "2099/2100")
     assert {r.has_subject_prerequisite for r in rows} == {False}
+
+
+def test_a_pointer_to_another_clause_counts_as_a_subject_prerequisite() -> None:
+    # Approved in PR #3: 2025/26 §2.2.1.2 (112) and §2.2.8.43 (142) take their Arts
+    # subjects "according to the conditions specified in the Section 2.2.1.1".
+    gis = _clause(
+        "2.2.8.43",
+        ["142"],
+        [
+            "Minimum eligibility requirements for admission :",
+            "At least 'S' grades in any three subjects in the Arts Stream selected",
+            "according to the conditions specified in the Section 2.2.1.1 of this",
+            "handbook, Biological Science Stream or Physical Science Stream.",
+        ],
+    )
+    rows, _ = course_streams([gis], "2099/2100")
+    assert {r.has_subject_prerequisite for r in rows} == {True}
+    assert {r.rule_note for r in rows} == {"§2.2.8.43, PDF p.9; see §2.2.1.1"}
+
+
+def test_a_clause_naming_its_own_number_is_not_a_pointer() -> None:
+    clause = _clause(
+        "2.2.1.1",
+        ["019"],
+        ["Candidates having offered any three subjects (see Section 2.2.1.1) are eligible."],
+    )
+    rows, _ = course_streams([clause], "2099/2100")
+    assert {r.has_subject_prerequisite for r in rows} == {False}
