@@ -120,6 +120,16 @@ def _coverage_notes(cutoffs: pd.DataFrame, overrides: pd.DataFrame, raw_dir: Pat
         tried = [n for n in sources.get("not_found", []) if n.get("academic_year") == "2017/2018"]
         detail = f" (tried {tried[0]['url_tried']}: {tried[0]['result']})" if tried else ""
         notes.append(f"2017/2018 is missing: no official PDF in data/raw/2017_2018/ yet{detail}.")
+    sources = json.loads(SOURCES_JSON.read_text("utf-8")) if SOURCES_JSON.exists() else {}
+    ours = cutoffs[cutoffs["source"].str.startswith("ugc-pdf:")]
+    for entry in sources.get("sources", []):
+        if entry["academic_year"] in set(ours["academic_year"]):
+            notes.append(
+                f"{entry['academic_year']} comes from our extraction of "
+                f"`{Path(entry['path']).name}` (origin: {entry['origin']}; sha256 "
+                f"`{entry['sha256'][:12]}...`; every cell cross-checked with camelot, see "
+                f"crosscheck_{entry['academic_year'].replace('/', '_')}.md)."
+            )
     old_dir = raw_dir / "2020_2021_old"
     if not old_dir.is_dir() or not any(old_dir.glob("*.pdf")):
         notes.append(
