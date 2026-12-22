@@ -254,3 +254,12 @@ def test_handbook_years_without_a_uni_code_are_only_the_known_open_columns(
         ("2019/2020", "MANAGEMENT (PUBLIC) SPECIAL"),
         ("2019/2020", "AGRICULTURAL RESOURCE MANAGEMENT & TECHNOLOGY"),
     }
+
+
+def test_split_course_streams_equal_the_union_of_their_series(streams: pd.DataFrame) -> None:
+    # A split course admits exactly the streams its stream_quota series admit (PR #3).
+    series = pd.read_csv(REFERENCE / "stream_quota_series.csv", dtype=str)
+    assert not series.empty
+    for code, group in series.groupby("course_code"):
+        eligible = set(streams.loc[streams["course_code"] == code, "stream"])
+        assert eligible == set(group["stream"]), code
