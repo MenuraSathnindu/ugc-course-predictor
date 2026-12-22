@@ -633,6 +633,7 @@ dependencies = [
     { name = "pandera" },
     { name = "pdfplumber" },
     { name = "pyarrow" },
+    { name = "pypdfium2" },
 ]
 
 [package.dev-dependencies]
@@ -650,6 +651,7 @@ requires-dist = [
     { name = "pandera", specifier = ">=0.37.1" },
     { name = "pdfplumber", specifier = ">=0.11.11" },
     { name = "pyarrow", specifier = ">=27.0.0" },
+    { name = "pypdfium2", specifier = ">=5.16.0" },
 ]
 
 [package.metadata.requires-dev]
