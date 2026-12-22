@@ -1,0 +1,66 @@
+---
+name: prediction-engine
+description: Use when writing, changing or debugging the course prediction engine — cut-off estimates, selection probabilities, Safe/Likely/Borderline/Reach/Unlikely labels, the preference-list walk, or web/public/data/params.json.
+---
+
+# Prediction engine
+
+## Shape
+
+- **Pure functions only.** No fetch, no React, no Zustand, no `Date.now()`, no
+  randomness. Inputs in, outputs out. That keeps the engine deterministic and easy to
+  test. Suggested home: `web/src/engine/`.
+- All tunable numbers come from **`web/public/data/params.json`** (produced by the
+  pipeline). Pass the parsed params into the functions; never hard-code them in engine
+  code.
+- Use the domain rules in CLAUDE.md: NQC is null and never 0, `*` courses ignore the
+  district, and 2019/20 old and new syllabus series stay separate.
+
+## Probability of clearing one course
+
+1. `estimate` = the predicted cut-off for the target year, from that course and
+   district's history, using the method in params.
+2. `residuals` = historical (actual − predicted) errors for the method, from params.
+3. The probability that the student clears the cut-off is the **empirical CDF of the
+   residuals at `z − estimate`**:
+
+   ```
+   p = (# residuals r with r ≤ z − estimate) / residuals.length
+   ```
+
+   Clamp p to [0, 1]. If there are no residuals or no estimate (for example, every year
+   was NQC or NOT_OFFERED), return `null` with a reason. Never return 0 as a stand-in.
+
+## Labels
+
+| p         | label        |
+| --------- | ------------ |
+| ≥ 0.9     | `Safe`       |
+| ≥ 0.7     | `Likely`     |
+| ≥ 0.3     | `Borderline` |
+| ≥ 0.1     | `Reach`      |
+| otherwise | `Unlikely`   |
+
+The thresholds are inclusive at each lower bound. Show labels through i18n keys.
+
+## Preference walk
+
+The student gives an ordered list of courses 1..n. Selection goes to the highest
+preference whose cut-off they clear. Treating each course as independent:
+
+```
+P(k) = p_k · Π_{j<k} (1 − p_j)
+P(none) = Π_j (1 − p_j)
+```
+
+Σ P(k) + P(none) = 1 (assert this in tests with a tolerance of 1e-9). A course with
+p = null is skipped in the product and flagged in the output.
+
+## Testing
+
+- **Every bug fix starts with a failing test** that reproduces it.
+- Table-driven tests: label boundaries (0.1, 0.3, 0.7, 0.9 exactly), ECDF ties,
+  empty residuals, NQC histories, `*` courses that ignore the district, and
+  preference walks where p = 1 early (later P(k) must be 0).
+- Every results view renders `<EstimateNotice/>`. Add a component test whenever you
+  add a view.

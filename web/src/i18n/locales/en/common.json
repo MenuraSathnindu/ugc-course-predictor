@@ -1,0 +1,11 @@
+{
+  "app": {
+    "title": "UGC Course Predictor",
+    "tagline": "Estimate the state-university course you may be selected for, from your district, A/L stream and Z-score."
+  },
+  "estimateNotice": {
+    "title": "Unofficial estimate",
+    "body": "This tool estimates your chances from past minimum Z-score cut-offs. It is not affiliated with or endorsed by the University Grants Commission (UGC), and past cut-offs do not guarantee future selection. Only the UGC makes selections.",
+    "linkPrefix": "Check official information at"
+  }
+}

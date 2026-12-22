@@ -1,0 +1,64 @@
+name: Data error
+description: A cut-off shown in the app doesn't match the official UGC PDF.
+title: 'data: '
+labels: ['data']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking our data against the source. Please copy the value exactly as printed in the UGC PDF (keep all 4 decimals, or write `NQC`).
+  - type: input
+    id: academic-year
+    attributes:
+      label: Academic year
+      placeholder: e.g. 2023/2024
+    validations:
+      required: true
+  - type: input
+    id: course
+    attributes:
+      label: Course (name and Uni-Code)
+      placeholder: e.g. Medicine (001)
+    validations:
+      required: true
+  - type: input
+    id: university
+    attributes:
+      label: University
+      placeholder: e.g. University of Colombo
+    validations:
+      required: true
+  - type: input
+    id: district
+    attributes:
+      label: District
+      placeholder: e.g. Kandy
+    validations:
+      required: true
+  - type: input
+    id: value-in-app
+    attributes:
+      label: Value shown in app
+      placeholder: e.g. 1.8123
+    validations:
+      required: true
+  - type: input
+    id: value-in-pdf
+    attributes:
+      label: Value in UGC PDF
+      placeholder: e.g. 1.8213 or NQC
+    validations:
+      required: true
+  - type: input
+    id: pdf-page
+    attributes:
+      label: PDF page
+      description: The PDF file name or link, and the page number.
+      placeholder: e.g. cutoff_2023_2024.pdf, page 14
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Screenshot of the PDF row, syllabus (old/new for 2019/20), markers like * or #.

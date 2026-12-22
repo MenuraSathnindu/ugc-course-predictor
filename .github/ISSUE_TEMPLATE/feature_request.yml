@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an idea or improvement.
+title: 'feat: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Who is it for (student, parent, teacher, contributor)?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: estimate
+    attributes:
+      label: Estimate-only rule
+      options:
+        - label: This feature does not present results as official UGC selections.
+          required: true

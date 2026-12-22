@@ -1,0 +1,56 @@
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# ---------- Environment / secrets ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Node / pnpm ----------
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+.eslintcache
+.vite/
+
+# ---------- Build / test output ----------
+dist/
+dist-ssr/
+build/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# ---------- Python / uv ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---------- Data ----------
+# Source PDFs are large and redistributable only from ugc.ac.lk; keep them local.
+data/raw/**/*.pdf
+
+# ---------- Claude Code (personal) ----------
+.claude/settings.local.json

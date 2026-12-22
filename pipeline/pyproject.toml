@@ -1,0 +1,47 @@
+[project]
+name = "ugc-pipeline"
+version = "0.1.0"
+description = "Extract and validate UGC Sri Lanka minimum Z-score cut-offs (unofficial)."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Menura Sathnindu Gunasiri" }]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "camelot-py>=2.3.0",
+    "opencv-python-headless>=5.1.0.95",
+    "pandas>=3.1.2",
+    "pandera>=0.37.1",
+    "pdfplumber>=0.11.11",
+    "pyarrow>=27.0.0",
+]
+
+[project.scripts]
+ugc-pipeline = "ugc_pipeline.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]
+markers = [
+    "needs_pdf: requires a UGC PDF in data/raw (skipped when absent)",
+    "needs_ghostscript: requires Ghostscript for camelot lattice mode",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "N"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
