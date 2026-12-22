@@ -83,7 +83,7 @@ def find_cell(
     Course and university are matched ignoring case, spaces and `*`/`#` markers.
     """
     grid = read_page_grid(pdf_path, page)
-    wanted_course = _normalise(course)
+    wanted_course = _normalise(course.replace("*", "").replace("#", ""))
     wanted_university = _normalise(university)
     column = next(
         (
