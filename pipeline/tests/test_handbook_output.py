@@ -241,3 +241,16 @@ def test_mit_series_cover_its_eligible_streams_without_overlap(streams: pd.DataF
     assert by_quota["BIO"].isdisjoint(by_quota["OTHER"])
     eligible = set(streams.loc[streams["course_code"] == "027", "stream"])
     assert by_quota["BIO"] | by_quota["OTHER"] == eligible
+
+
+def test_handbook_years_without_a_uni_code_are_only_the_known_open_columns(
+    cutoffs: pd.DataFrame,
+) -> None:
+    # Ayurvedic Medicine & Surgery 2019/20-2023/24 joins via approved spelling aliases
+    # (PR #3); these two remain open questions in handbook_todo.md.
+    years = {"2019/2020", "2020/2021", "2022/2023", "2023/2024", "2024/2025", "2025/2026"}
+    open_cols = cutoffs[cutoffs["academic_year"].isin(years) & cutoffs["uni_code"].isna()]
+    assert set(zip(open_cols["academic_year"], open_cols["course"], strict=True)) == {
+        ("2019/2020", "MANAGEMENT (PUBLIC) SPECIAL"),
+        ("2019/2020", "AGRICULTURAL RESOURCE MANAGEMENT & TECHNOLOGY"),
+    }
