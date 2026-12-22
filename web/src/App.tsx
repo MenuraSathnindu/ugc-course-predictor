@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer'
 import { HomeView } from '@/components/HomeView'
 import { ResultsView } from '@/components/ResultsView'
 import { HREF, useHashRoute, type Route } from '@/lib/route'
+import { cn } from '@/lib/utils'
 
 const PreferenceBuilder = lazy(() =>
   import('@/components/PreferenceBuilder').then((m) => ({ default: m.PreferenceBuilder })),
@@ -48,7 +49,7 @@ export default function App() {
   const route = useHashRoute()
   useRouteFocus(route)
   return (
-    <div className="flex min-h-dvh flex-col bg-page text-ink">
+    <div className={cn('flex min-h-dvh flex-col bg-page text-ink', route === 'results' && 'pb-20')}>
       <a
         href="#main"
         onClick={(e) => {

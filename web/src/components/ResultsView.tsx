@@ -78,7 +78,7 @@ export function ResultsView() {
   const nothing = shownCount(shown) === 0
 
   return (
-    <div className="space-y-4 pb-24">
+    <div className="space-y-4">
       <div>
         <a
           href={HREF.home}
