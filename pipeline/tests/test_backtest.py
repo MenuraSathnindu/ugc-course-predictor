@@ -421,6 +421,10 @@ def test_backtest_report_exists() -> None:
     text = BACKTEST_MD.read_text(encoding="utf-8")
     assert "Held-out 2025/26" in text
     assert "Safe" in text
+    assert (
+        "Engineering Technology cut-offs rose ~0.15 in each of 2024/25 and 2025/26; "
+        "ET estimates may run low while this trend continues."
+    ) in text
 
 
 # --- stream-wide year shift ---------------------------------------------------------------
