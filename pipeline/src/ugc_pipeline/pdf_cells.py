@@ -31,6 +31,22 @@ class PageGrid:
     """District label as printed -> cell text per header ('' when blank)."""
 
 
+@dataclass(frozen=True)
+class TableRow:
+    label: str
+    """Text of the first cell, whitespace collapsed ('' if missing)."""
+    cells: list[str | None]
+    """Text per header column; None where the grid has no cell (merged footer rows)."""
+
+
+@dataclass(frozen=True)
+class PageTable:
+    page: int
+    headers: list[str]
+    rows: list[TableRow]
+    """Every grid row under the header row, top to bottom (districts, then footer rows)."""
+
+
 def _normalise(text: str) -> str:
     return "".join(text.split()).casefold()
 
@@ -53,26 +69,40 @@ def _rotated_text(page: Page, bbox: tuple[float, float, float, float]) -> str:
     return " ".join(" ".join(parts).split())
 
 
-def read_page_grid(pdf_path: Path | str, page: int) -> PageGrid:
-    """Return headers and district rows of the cut-off table on a 1-based page."""
-    with pdfplumber.open(pdf_path) as pdf:
-        pdf_page = pdf.pages[page - 1]
-        tables = pdf_page.find_tables()
-        if not tables:
-            raise ValueError(f"no ruled table on page {page} of {pdf_path}")
-        grid_rows = tables[0].rows
+def _cell_text(page: Page, bbox: tuple[float, float, float, float] | None) -> str | None:
+    if bbox is None:
+        return None
+    return " ".join((page.crop(bbox).extract_text() or "").split())
 
-        headers = [_rotated_text(pdf_page, cell) if cell else "" for cell in grid_rows[0].cells[1:]]
-        rows: dict[str, list[str]] = {}
-        for row in grid_rows[1:]:
-            cells = [
-                (pdf_page.crop(cell).extract_text() or "").strip() if cell else ""
-                for cell in row.cells
-            ]
-            label = " ".join(cells[0].split())
-            if label:
-                rows[label] = cells[1:]
-    return PageGrid(headers=headers, rows=rows)
+
+def read_page_table(page: Page, page_no: int) -> PageTable | None:
+    """Read the cut-off table on a pdfplumber page, or None if the page has no table.
+
+    A page can hold several ruled tables (the cut-off table plus 1-column legend boxes,
+    in any order), so the table with the most cells and more than one column is used.
+    """
+    tables = [t for t in page.find_tables() if t.rows and len(t.rows[0].cells) > 1]
+    if not tables:
+        return None
+    table = max(tables, key=lambda t: sum(len(r.cells) for r in t.rows))
+    header_row, *body = table.rows
+    headers = [_rotated_text(page, cell) if cell else "" for cell in header_row.cells[1:]]
+    rows = []
+    for row in body:
+        label = _cell_text(page, row.cells[0]) or ""
+        cells = [_cell_text(page, cell) for cell in row.cells[1:]]
+        rows.append(TableRow(label=label, cells=cells))
+    return PageTable(page=page_no, headers=headers, rows=rows)
+
+
+def read_page_grid(pdf_path: Path | str, page: int) -> PageGrid:
+    """Return headers and labelled rows of the cut-off table on a 1-based page."""
+    with pdfplumber.open(pdf_path) as pdf:
+        table = read_page_table(pdf.pages[page - 1], page)
+    if table is None:
+        raise ValueError(f"no ruled table on page {page} of {pdf_path}")
+    rows = {row.label: [c or "" for c in row.cells] for row in table.rows if row.label}
+    return PageGrid(headers=table.headers, rows=rows)
 
 
 def find_cell(
