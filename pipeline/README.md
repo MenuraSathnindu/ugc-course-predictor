@@ -57,6 +57,31 @@ uv run python -m ugc_pipeline.build_dataset      # data/processed/cutoffs.parque
 - `build_dataset` merges reference rows, our extra years and overrides into
   `cutoffs.parquet`, and writes `coverage.md`.
 
+## UGC Student Handbooks (Uni-Codes, streams, EDDs)
+
+Download the English Handbook from ugc.ac.lk into `data/raw/handbooks/<yyyy_yyyy>/`,
+record it in `data/sources.json` (`kind: "handbook"`, URL, sha256, `text_layer`), then:
+
+```bash
+uv run python -m ugc_pipeline.handbook --year 2026_2027   # one Handbook, then rebuild
+uv run python -m ugc_pipeline.handbook --all              # every Handbook with text
+```
+
+This reads the PDF (`data/processed/handbook_<year>.json`, derived fields only), then
+writes `data/reference/unicodes.csv`, `data/reference/course_stream.csv` (from the
+newest Handbook), `course_id` / `university_id` in `mappings/`, and
+`data/reports/handbook_todo.md`, `rename_candidates.md`, `edd_check.md`, and rebuilds
+`cutoffs.parquet`. Handbook PDFs are never committed (UGC copyright).
+
+- `course_proposed_intake` is the **course-level** total printed in section 2.2 for the
+  course code, repeated on every Uni-Code of that course. It is **not** the intake of
+  one university. It is empty where a code has no single printed total (e.g. Music 068,
+  listed per institute); `intake_source` gives the clause and PDF page.
+- `media` is filled only from an explicit course-level statement (`media_source`).
+- `has_history` is true when the course has a cut-off at that university in an earlier
+  year than the Handbook's; empty when the Handbook names are not in the alias tables.
+- Image-only Handbooks (2016/17, 2017/18, 2018/19, 2021/22) are recorded but not read.
+
 Check one cell with all three readers:
 
 ```bash

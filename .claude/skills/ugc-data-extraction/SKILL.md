@@ -17,8 +17,10 @@ course_name_raw, university_raw`. The pandera schema is `CUTOFF_SCHEMA` in
 `ugc_pipeline/ingest_reference.py`; reuse it rather than writing a second one.
 
 - **`uni_code`** is the column name for the UGC Uni-Code everywhere (never `unicode`).
-  It stays **null** until it's filled from the Handbook Uni-Code list (eligibility
-  phase). Until then, rows are keyed on **(course, university)**.
+  Extraction leaves it null; `build_dataset` fills it from `data/reference/unicodes.csv`
+  (the Handbook Uni-Code list, `ugc_pipeline.handbook`) on (academic_year, course_id,
+  university_id), and adds `course_id`, `university_id` and `stream_quota`. Extracted
+  rows stay keyed on **(course, university)**.
 - `z` is a float rounded to 4 decimals and parsed from the printed text; `district_id`
   is the slug from districts.csv.
 - `data/processed/cutoffs_reference.parquet` is imported from a third-party dataset
@@ -86,6 +88,23 @@ course_name_raw, university_raw`. The pandera schema is `CUTOFF_SCHEMA` in
 | `-`, blank, `N/A`, course not offered in that district | `NOT_OFFERED` | `null`           |
 
 Anything else: raise and list it in `data/reports/`.
+
+## UGC Student Handbook (`ugc_pipeline.handbook`)
+
+- Never commit Handbook PDFs, page crops or long passages (UGC copyright); commit only
+  derived tables with year and page. PDFs live in `data/raw/handbooks/<yyyy_yyyy>/`
+  (CI fetches 2025/26 into `data/external/ugc-handbooks/`).
+- The Uni-Code list is the 4-column table headed COURSE OF STUDY | UNIVERSITY |
+  UNI - CODE; its count must equal "In total, there are N Uni-Codes" (section 3.1).
+  Other tables with codes (O/L requirements, special provisions, examples) are ignored.
+- Section 2.2 gives course codes, proposed intakes, medium statements and eligibility.
+  Only explicit, course-level statements are used; anything per-university, per-subject
+  or ambiguous goes to `handbook_todo.md`.
+- Handbook names reach cut-off names only through the alias tables (case, spaces and
+  punctuation ignored; `&` ≠ `AND`). Course renames: `course_identity.py` rules (a)/(b);
+  never merge on name similarity alone.
+- `stream_quota` for stream-split columns comes from `mappings/stream_quota.csv`, which
+  cites the cut-off PDF header and the Handbook clause for each letter (A/B).
 
 ## Course name → canonical course (→ `uni_code`)
 

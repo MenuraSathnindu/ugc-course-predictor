@@ -60,8 +60,18 @@ A PostToolUse hook formats edited files automatically (Prettier / ruff format).
 - Never modify `data/raw/`; nothing in it is ever written by code. Record every PDF
   added there in `data/sources.json`.
 - Cell statuses: `VALUE`, `NQC`, `NOT_OFFERED`.
-- The Uni-Code column is always named `uni_code` (never `unicode`). It is null until the
-  Handbook Uni-Code list is imported; until then key courses on `(course, university)`.
+- The Uni-Code column is always named `uni_code` (never `unicode`). It is filled from
+  `data/reference/unicodes.csv` for years with a readable Handbook (2019/20, 2020/21,
+  2022/23–2025/26) and null otherwise. Key a cut-off series on
+  `(uni_code, stream_quota, district)` (plus syllabus); where `uni_code` is null use
+  `(course_id, university_id)`. `stream_quota` is set only on stream-split columns
+  (e.g. ARTS (SAB) - A/B, see `mappings/stream_quota.csv`).
+- UGC Student Handbooks: the UGC holds sole publishing rights. Never commit Handbook
+  PDFs, page renders/crops or long passages; commit only derived tables with year and
+  page. New Handbook: record it in `data/sources.json`, then
+  `uv run python -m ugc_pipeline.handbook --year <yyyy_yyyy>`. Open questions go to
+  `data/reports/handbook_todo.md`; course renames are merged only with evidence
+  (`data/reports/rename_candidates.md`, approvals in `mappings/course_merges.csv`).
 - Cutoffs schema: `CUTOFF_SCHEMA` in `pipeline/src/ugc_pipeline/ingest_reference.py`.
   Reference data (2016/17–2025/26, no 2017/18; 2020/21 new syllabus only) is in
   `data/processed/cutoffs_reference.parquet`; credit is in DATA_NOTICE.md.
