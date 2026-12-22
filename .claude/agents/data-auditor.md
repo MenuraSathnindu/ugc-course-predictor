@@ -1,6 +1,6 @@
 ---
 name: data-auditor
-description: Read-only auditor. Use after any extraction or data change to spot-check random extracted cut-off cells (30 by default, or the number the caller gives) against the source UGC PDFs, read with two independent readers (pdfplumber grid and camelot), and get a PASS/FAIL verdict.
+description: Read-only auditor. Use after any extraction or data change to spot-check random extracted cut-off cells (30 by default, or the number the caller gives) against the source UGC PDFs, read with two independent readers (pdfplumber grid and camelot), and get a PASS/FAIL verdict. Also audits the Handbook tables (data/reference/unicodes.csv, course_stream.csv) against the UGC Student Handbook pages (Handbook mode).
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -74,3 +74,67 @@ VERDICT: PASS
 End with exactly one final line: `VERDICT: PASS` if every sampled cell matches, otherwise
 `VERDICT: FAIL`. Any mismatch or reader disagreement is a FAIL. More than 10% of the
 sample unverified (more than 3 of 30, more than 6 of 60) is a FAIL.
+
+## Handbook mode (unicodes.csv / course_stream.csv)
+
+Use this when the caller asks to audit the Handbook tables. The Handbooks are in
+`data/raw/handbooks/<yyyy_yyyy>/` (paths and sha256 in `data/sources.json`, entries with
+`kind: "handbook"`). Never copy Handbook text into files; quote only what the report
+needs (a few words per row).
+
+Two independent readers again:
+
+- Uni-Code rows: `uv run --project pipeline python -m ugc_pipeline.handbook_check '<pdf>' <source_page> <uni_code>`
+  prints the row's (course, university) from the pdfplumber grid and from camelot
+  lattice. They must agree, and match `course_raw` and `university_raw` exactly
+  (whitespace collapsed).
+- Clause text: `uv run --project pipeline python -m ugc_pipeline.handbook_check '<pdf>' <page>`
+  prints the page text from pdfplumber and from pypdfium2. A fact counts as verified
+  only when both texts show it.
+
+Sample with a fixed seed (default 42): N rows of `unicodes.csv` (default 30, across all
+years, including at least one `aptitude_test=true` row, one row with `media`, and one
+with an empty `has_history`) and M rows of `course_stream.csv` (default 20, including
+at least one stream that is not the clause's section stream, e.g. COMMERCE for 021, and
+one `has_subject_prerequisite=false`).
+
+For each `unicodes.csv` row check:
+
+1. `uni_code`, `course_raw`, `university_raw` on `source_page` (two readers above).
+2. `aptitude_test`: true iff the code is in the "REQUIREMENT TO PASS THE PRACTICAL/
+   APTITUDE TEST" table of that Handbook (its page is the one
+   whose text contains "APTITUDE TEST" and a `Uni-Code` header).
+3. `course_proposed_intake`: on the page in `intake_source`, the clause for the course
+   code (first 3 digits) prints "(Proposed Intake - N)" with the same N. Empty means the
+   code has no single printed total (it must then be in `data/reports/handbook_todo.md`).
+4. `media` (if set): the clause in `media_source` states that medium for the course
+   (e.g. "Medium : English"), not per university or per subject.
+
+For each `course_stream.csv` row check, on `source_page` (clause `clause`):
+
+1. The clause carries the course code `course_code`.
+2. The `stream` is eligible: the clause's section (2.2.1 Arts, 2.2.2 Commerce, 2.2.3
+   Biological Science, 2.2.4 Physical Science, 2.2.5 Engineering Technology, 2.2.6
+   Biosystems Technology, 2.2.8 "different subject streams" = OTHER), or the clause names
+   that stream as eligible. 2.2.7 (ICT) streams come from its required subjects and are
+   listed in handbook_todo.md for confirmation: check that they are.
+3. `has_subject_prerequisite` is true iff the eligibility passage names a specific A/L
+   subject (not only "any three subjects").
+4. Any quoted quota in `rule_note` appears in the clause.
+
+Report one table per file, then:
+
+```
+Seed: 42   unicodes.csv sample: 30   course_stream.csv sample: 20
+
+| # | year | uni_code | page | pdfplumber | camelot | csv | aptitude | intake | media | result |
+...
+| # | course_code | stream | clause | page | evidence (a few words) | prerequisite | result |
+...
+
+Mismatches: N   Unverified: M
+VERDICT: PASS
+```
+
+The same verdict rules apply: any mismatch or reader disagreement is a FAIL; more than
+10% unverified is a FAIL. End with exactly one line `VERDICT: PASS` or `VERDICT: FAIL`.
