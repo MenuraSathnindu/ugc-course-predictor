@@ -54,3 +54,7 @@ data/raw/**/*.pdf
 
 # ---------- Claude Code (personal) ----------
 .claude/settings.local.json
+
+# External reference datasets (fetched by pipeline/ingest_reference.py --fetch)
+data/external/*
+!data/external/LICENSES/
