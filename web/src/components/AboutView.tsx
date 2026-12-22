@@ -20,7 +20,8 @@ export function AboutView() {
   const { t } = useTranslation()
   const params = useDataStore((s) => s.params)
   const acc = params?.accuracy
-  const year = acc ? shortYear(acc.held_out_year) : ''
+  // Until params.json arrives the sections show '—', so nothing below them moves (no CLS).
+  const year = acc ? shortYear(acc.held_out_year) : '—'
   const et = acc ? Object.entries(acc.et_shift).sort(([a], [b]) => a.localeCompare(b)) : []
   const [a, b] = et
   return (
@@ -34,34 +35,34 @@ export function AboutView() {
         <p>{t('about.how2')}</p>
         <p>{t('about.how3')}</p>
       </Section>
-      {acc && (
+      <div aria-busy={!acc}>
         <Section title={t('about.accuracyTitle')}>
           <p>{t('about.accuracyIntro', { year })}</p>
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
               {t('about.safe', {
-                n: per100(acc.safe_admitted_held_out),
-                tuning: per100(acc.safe_admitted_tuning),
+                n: per100(acc?.safe_admitted_held_out),
+                tuning: per100(acc?.safe_admitted_tuning),
               })}
             </li>
-            <li>{t('about.unlikely', { n: per100(acc.unlikely_admitted_held_out) })}</li>
-            <li>{t('about.coverage', { year, n: per100(acc.cov80_held_out) })}</li>
-            <li>{t('about.miss', { mae: acc.mae_held_out.toFixed(2) })}</li>
+            <li>{t('about.unlikely', { n: per100(acc?.unlikely_admitted_held_out) })}</li>
+            <li>{t('about.coverage', { year, n: per100(acc?.cov80_held_out) })}</li>
+            <li>{t('about.miss', { mae: acc ? acc.mae_held_out.toFixed(2) : '—' })}</li>
           </ul>
         </Section>
-      )}
-      {a && b && a[1] !== null && b[1] !== null && (
+      </div>
+      <div aria-busy={!acc}>
         <Section title={t('about.etTitle')}>
           <p>
             {t('about.et', {
-              a: a[1].toFixed(2),
-              yearA: shortYear(a[0]),
-              b: b[1].toFixed(2),
-              yearB: shortYear(b[0]),
+              a: a?.[1] != null ? a[1].toFixed(2) : '—',
+              yearA: a ? shortYear(a[0]) : '—',
+              b: b?.[1] != null ? b[1].toFixed(2) : '—',
+              yearB: b ? shortYear(b[0]) : '—',
             })}
           </p>
         </Section>
-      )}
+      </div>
       <Section title={t('about.limitsTitle')}>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>{t('about.limit1')}</li>

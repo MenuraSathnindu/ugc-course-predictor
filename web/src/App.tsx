@@ -70,7 +70,7 @@ export default function App() {
       </header>
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-4 py-5">
         <div className={route === 'results' ? '' : 'mx-auto max-w-xl'}>
-          <Suspense fallback={null}>
+          <Suspense fallback={<div className="min-h-dvh" />}>
             <View route={route} />
           </Suspense>
         </div>
