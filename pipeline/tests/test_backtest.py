@@ -476,8 +476,14 @@ def test_mixture_quantile_inverts_the_mixture_cdf() -> None:
     for k in (10, 25, 75, 90):
         assert mixture_quantile(k / 100, q, 0.0) == q[k - 1]
         x = mixture_quantile(k / 100, q, 0.2)
-        assert mixture_cdf(x, q, 0.2) == pytest.approx(k / 100, abs=1e-6)
+        # generalized inverse: the CDF jumps where quantiles tie, so test both sides
+        assert mixture_cdf(x, q, 0.2) >= k / 100 - 1e-12
+        assert mixture_cdf(x - 1e-7, q, 0.2) <= k / 100
         assert mixture_quantile(k / 100, q, 0.2) == x  # deterministic
+    smooth = [i / 100 - 0.5 for i in range(1, 100)]  # no ties: the CDF is continuous
+    for k in (10, 25, 75, 90):
+        x = mixture_quantile(k / 100, smooth, 0.2)
+        assert mixture_cdf(x, smooth, 0.2) == pytest.approx(k / 100, abs=1e-9)
 
 
 def test_mixture_widens_the_interval() -> None:
