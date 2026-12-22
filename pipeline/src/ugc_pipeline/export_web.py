@@ -63,13 +63,14 @@ MISSING = "-"
 ESTIMATE_SAMPLE = 300
 WALK_DECIMALS = 9
 
-# course_stream.csv uses the Handbook's sections: OTHER marks a 2.2.8 course ("courses of
-# study for which students from different subject streams are eligible"), not a student
-# stream. Students pick one of the six A/L streams; a 2.2.8 course is shown to all six
-# (eligibility is decided by subjects: the app shows the subject-requirements note).
-HANDBOOK_STREAMS = ("ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST", "OTHER")
-STUDENT_STREAMS = ("ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST")
-OPEN_TO_ALL = "OTHER"
+# Which streams see a course: exactly the streams course_stream.csv allows (split courses:
+# stream_quota_series.csv). OTHER is the "other relevant subject combinations" of Handbook
+# 2025/26 §2.2.8.2 (PDF p.90): a student whose A/L subjects fit none of the six streams.
+# One exception, from the Handbook: a §2.2.8 entry that names no stream ("courses of study for
+# which students from different subject streams are eligible", eligibility by subjects only)
+# is OTHER-only in course_stream.csv and is shown to every stream (`open_to_all_streams`).
+STUDENT_STREAMS = ("ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST", "OTHER")
+OTHER = "OTHER"
 STREAM_NAMES = {
     "ARTS": "Arts",
     "COMMERCE": "Commerce",
@@ -77,6 +78,7 @@ STREAM_NAMES = {
     "PHYS": "Physical Science",
     "ET": "Engineering Technology",
     "BST": "Biosystems Technology",
+    "OTHER": "Other subject combination",
 }
 SERIES_COLUMNS = [
     "course_id",
@@ -117,16 +119,10 @@ WALK_STUDENTS: tuple[dict[str, object], ...] = (
 
 
 def _ordered(streams: Sequence[str]) -> list[str]:
-    unknown = set(streams) - set(HANDBOOK_STREAMS)
+    unknown = set(streams) - set(STUDENT_STREAMS)
     if unknown:
         raise ValueError(f"unknown streams {sorted(unknown)}")
-    return sorted(set(streams), key=HANDBOOK_STREAMS.index)
-
-
-def _student_streams(streams: Sequence[str]) -> list[str]:
-    """Handbook streams of a series as student streams: OTHER is dropped (in a split
-    course it only completes the *REST* rule, e.g. MIT's OTHER series = PHYS)."""
-    return [s for s in _ordered(streams) if s != OPEN_TO_ALL]
+    return sorted(set(streams), key=STUDENT_STREAMS.index)
 
 
 def _quota(value: object) -> str | None:
@@ -196,13 +192,14 @@ def courses_document(
         if quotas == [None]:
             if not qs.empty:
                 raise ValueError(f"{r.uni_code}: split in the Handbook but not in the cut-offs")
-            open_to_all = OPEN_TO_ALL in set(cs["stream"])
+            allowed = _ordered(cs["stream"])
+            open_to_all = allowed == [OTHER]  # a §2.2.8 entry that names no stream
+            if open_to_all and not all(str(c).startswith("2.2.8.") for c in cs["clause"]):
+                raise ValueError(f"{r.uni_code}: OTHER-only outside §2.2.8")
             series = [
                 {
                     "stream_quota": None,
-                    "streams": (
-                        list(STUDENT_STREAMS) if open_to_all else _student_streams(cs["stream"])
-                    ),
+                    "streams": list(STUDENT_STREAMS) if open_to_all else allowed,
                     "stream_group": groups.get((r.course_id, None), "UNKNOWN"),
                 }
             ]
@@ -212,7 +209,7 @@ def courses_document(
             series = [
                 {
                     "stream_quota": q,
-                    "streams": _student_streams(qs.loc[qs["stream_quota"] == q, "stream"]),
+                    "streams": _ordered(qs.loc[qs["stream_quota"] == q, "stream"]),
                     "stream_group": groups.get((r.course_id, q), "UNKNOWN"),
                 }
                 for q in quotas

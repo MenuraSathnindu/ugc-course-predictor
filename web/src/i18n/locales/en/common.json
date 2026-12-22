@@ -22,6 +22,7 @@
     "districtHelp": "How is my district decided?",
     "stream": "A/L stream",
     "streamPlaceholder": "Select your stream",
+    "otherHint": "For A/L subjects that fit none of the streams above: the UGC selects some places from “other relevant subject combinations” (Handbook 2025/26, §2.2.8.2). You will see only the courses open to them.",
     "zScore": "Z-score",
     "zHint": "From -3.0000 to 3.0000, up to 4 decimal places",
     "medium": "Medium (optional)",
@@ -50,7 +51,8 @@
     "BIO": "Biological Science",
     "PHYS": "Physical Science",
     "ET": "Engineering Technology",
-    "BST": "Biosystems Technology"
+    "BST": "Biosystems Technology",
+    "OTHER": "Other subject combination"
   },
   "media": {
     "Sinhala": "Sinhala",

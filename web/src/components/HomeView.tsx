@@ -90,6 +90,7 @@ export function HomeView() {
     districtErr: `${id}-de`,
     stream: `${id}-s`,
     streamErr: `${id}-se`,
+    otherHint: `${id}-oh`,
     z: `${id}-z`,
     zHint: `${id}-zh`,
     zErr: `${id}-ze`,
@@ -153,7 +154,11 @@ export function HomeView() {
             id={ids.stream}
             value={stream}
             aria-invalid={errors.stream ? true : undefined}
-            aria-describedby={errors.stream ? ids.streamErr : undefined}
+            aria-describedby={
+              [stream === 'OTHER' && ids.otherHint, errors.stream && ids.streamErr]
+                .filter(Boolean)
+                .join(' ') || undefined
+            }
             onChange={(e) => {
               setStream(e.target.value)
               revalidate({ stream: e.target.value })
@@ -167,6 +172,11 @@ export function HomeView() {
               </option>
             ))}
           </select>
+          {stream === 'OTHER' && (
+            <p id={ids.otherHint} className="mt-1.5 text-sm text-ink-2">
+              {t('home.otherHint')}
+            </p>
+          )}
           {errors.stream && <FieldError id={ids.streamErr}>{t('home.errors.stream')}</FieldError>}
         </div>
 
