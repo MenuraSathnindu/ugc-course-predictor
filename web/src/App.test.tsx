@@ -1,8 +1,14 @@
 import { act, render, screen } from '@testing-library/react'
-import { beforeEach } from 'vitest'
+import { beforeAll, beforeEach } from 'vitest'
 
 import App from '@/App'
 import { loadTestData, resetStores, setStudent } from '@/test/appData'
+
+// The builder and About are lazy chunks: import them once up front, so the hash switch below
+// tests routing, not how fast the test runner transforms a module.
+beforeAll(async () => {
+  await Promise.all([import('@/components/AboutView'), import('@/components/PreferenceBuilder')])
+})
 
 beforeEach(() => {
   resetStores()
@@ -38,8 +44,7 @@ describe('<App />', () => {
       window.dispatchEvent(new HashChangeEvent('hashchange'))
     })
     expect(
-      // lazy-loaded chunk: allow for a slow first import under a busy test run
-      await screen.findByRole('heading', { level: 1, name: 'About & accuracy' }, { timeout: 5000 }),
+      await screen.findByRole('heading', { level: 1, name: 'About & accuracy' }),
     ).toBeInTheDocument()
   })
 })

@@ -18,6 +18,8 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     css: false,
+    // View tests render the full real result list (~100 cards) in jsdom: slow on CI runners.
+    testTimeout: 20_000,
     coverage: {
       provider: 'v8',
       include: ['src/engine/**/*.ts'],

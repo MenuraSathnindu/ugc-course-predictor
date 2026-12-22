@@ -74,14 +74,20 @@ describe('<ResultsView />', () => {
     const total = r.scored.length + r.unlikely.length + r.noHistory.length
     expect(screen.getByText(`Showing ${total} of ${total} courses`)).toBeInTheDocument()
     const likelyCount = r.scored.filter((x) => x.prediction.label === 'Likely').length
-    const likely = screen.getByRole('button', { name: `Likely (${likelyCount})` })
+    // Role queries scoped to the filter controls: a role query over ~100 cards is slow in jsdom.
+    const labels = within(screen.getByRole('group', { name: 'Label' }))
+    const likely = labels.getByRole('button', { name: `Likely (${likelyCount})` })
     await user.click(likely)
     expect(likely).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByText(`Showing ${likelyCount} of ${total} courses`)).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Clear filters' }))
-    await user.type(screen.getByLabelText('Search courses or universities'), 'zzzz-nothing')
-    expect(screen.getByText('No courses match these filters.')).toBeInTheDocument()
-  })
+    expect(
+      await screen.findByText(`Showing ${likelyCount} of ${total} courses`),
+    ).toBeInTheDocument()
+    await user.click(screen.getByText('Clear filters'))
+    // one change event (typing would re-render ~100 cards per keystroke in jsdom)
+    await user.click(screen.getByLabelText('Search courses or universities'))
+    await user.paste('zzzz-nothing')
+    expect(await screen.findByText('No courses match these filters.')).toBeInTheDocument()
+  }, 60_000) // renders the full real list three times; slow under coverage in jsdom
 
   it('shows courses without past cut-offs in their own section, not scored', async () => {
     const fake = {
