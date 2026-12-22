@@ -29,3 +29,39 @@ uv run python -m ugc_pipeline.pdf_cells <pdf> <page> [district]
 ```
 
 Prints a PDF page's course headers and district rows read from the table grid.
+
+## Official PDF extraction (2017/18 onwards, and every future year)
+
+Put the official PDF in `data/raw/<start>_<end>/` (for example `data/raw/2026_2027/`;
+use `2020_2021_old` / `_new` for split syllabus years) and record it in
+`data/sources.json` (URL or origin, sha256, download date). Code never writes to
+`data/raw/`.
+
+```bash
+uv run python extract_pdf.py --year 2025_2026   # or --all
+uv run python reconcile.py                      # 2023/24-2025/26 vs the reference
+uv run python -m ugc_pipeline.aptitude_check     # # markers per year, read from headers
+uv run python -m ugc_pipeline.build_dataset      # data/processed/cutoffs.parquet
+```
+
+- `extract_pdf` reads each page with the `pdf_cells` grid. A broken grid falls back to
+  camelot lattice (pdfium backend, no Ghostscript), logged in `extraction_<year>.md`.
+  The run fails on wrong district order, a cell that isn't a 4-decimal number / NQC /
+  blank, values in footer rows, a value in a header-less column, or any course or
+  university name missing from `mappings/` (listed in `unmapped_<year>.md`).
+- Every cell is then re-read independently (`ugc_pipeline.crosscheck`): camelot, or raw
+  word coordinates on pages the extractor read with camelot. Any disagreement fails the
+  run (`crosscheck_<year>.md`); cells it can't place go to `manual_review_<year>.md`.
+- `reconcile` compares with the reference cell by cell. A mismatch becomes an override
+  only when the independent reading confirms our value (`overrides.md`).
+- `build_dataset` merges reference rows, our extra years and overrides into
+  `cutoffs.parquet`, and writes `coverage.md`.
+
+Check one cell with all three readers:
+
+```bash
+uv run python -m ugc_pipeline.crosscheck <pdf> <page> "<course as printed>" "<university>" "<district>"
+```
+
+Test fixtures are synthetic PDFs: regenerate them with
+`uv run python tests/fixtures/make_fixtures.py`.

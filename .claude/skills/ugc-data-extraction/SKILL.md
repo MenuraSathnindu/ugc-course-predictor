@@ -26,7 +26,8 @@ course_name_raw, university_raw`. The pandera schema is `CUTOFF_SCHEMA` in
 
 ## Hard rules
 
-- **Never edit `data/raw/`.** Fix problems in code or in `mappings/`.
+- **Never modify `data/raw/`**; code never writes there. Fix problems in code or in
+  `mappings/`. Record every PDF in `data/sources.json` (URL or origin, sha256, date).
 - **Never invent or hand-type a number.** If a cell can't be read, fail validation and
   report it; do not guess.
 - Every output row carries `source_pdf` (file name) and `page` (1-based PDF page).
@@ -42,25 +43,37 @@ course_name_raw, university_raw`. The pandera schema is `CUTOFF_SCHEMA` in
   from real PDFs by `pipeline/tests/test_district_order.py`; never hand-edit it. (It
   starts Colombo, Gampaha, Kalutara, **Matale, Kandy**: not alphabetical, not by province.)
 - Column header = course name + university, sometimes with the Uni-Code, plus markers:
-  - `*` → 100% all-island merit. Store `merit_basis = 'ALL_ISLAND'`; the district is
+  - `*` → 100% all-island merit. Store `all_island_merit = true`; the district is
     ignored when predicting (all 25 cells normally repeat one value).
-  - `#` → aptitude/practical test required. Store `requires_aptitude = true`.
+  - `#` → aptitude/practical test required. Store `aptitude_test = true`.
   - Strip markers from the name _after_ recording them.
 - **Multi-page blocks:** wide tables continue across pages. Header columns on page N+1
   continue the block from page N. Track page per cell, not per block.
 - 2019/20 has separate **old** and **new** syllabus tables. Set `syllabus` to
-  `'old'`/`'new'` (otherwise `null`) and never merge them.
+  `'old'`/`'new'` (otherwise `'combined'`) and never merge them. The year folder name
+  says which: `data/raw/2019_2020_old/`.
+- Below the 25 district rows come merged footer rows (legend text); separate 1-column
+  legend boxes can sit above or below the table. Some pages are notices with no table.
+- Older PDFs (2016/17 and probably 2017/18) are stored portrait with `/Rotate 90`;
+  pdfplumber and camelot both normalise them to an upright landscape page.
+- Header text is `COURSE [*] [#] (University)`: split at the last `(...)` group.
 
-## Extraction strategy
+## Extraction strategy (`ugc_pipeline.extract_pdf`)
 
-1. **pdfplumber first:** `page.extract_tables()` with explicit
-   `table_settings` (`vertical_strategy="lines"`, `horizontal_strategy="lines"`).
-   Check that you got 25 district rows plus the header row.
-2. **camelot lattice fallback** when pdfplumber gives merged or missing cells:
-   `camelot.read_pdf(path, pages=str(n), flavor="lattice")`. Lattice needs
-   Ghostscript. Mark tests that need it with `@pytest.mark.needs_ghostscript` and those
-   that need real PDFs with `@pytest.mark.needs_pdf` (skipped when the file is absent).
-3. Record which extractor produced each page (`extractor` column) for the report.
+1. **pdfplumber first**, via `ugc_pipeline.pdf_cells.read_page_table` (the table with
+   the most cells, so legend boxes are skipped). It must give 25 district rows in
+   districts.csv order (else `DistrictOrderError`) with one cell per header.
+2. **camelot lattice fallback** for pages where the grid is broken:
+   `camelot.read_pdf(path, pages=str(n), flavor="lattice", backend="pdfium")`. The
+   pdfium backend needs no Ghostscript. Each fallback page is logged in
+   `data/reports/extraction_<year>.md` and `.json`.
+3. **Independent cross-check** of every cell (`ugc_pipeline.crosscheck`): camelot, or
+   raw word coordinates (no grid) on pages the extractor read with camelot. A
+   disagreement fails the run; unplaceable cells go to `manual_review_<year>.md`.
+   Find rotated glyphs by their text matrix: pdfminer's `upright` flag is wrong for the
+   UGC headers (float noise in the matrix).
+4. Mark tests that need real PDFs with `@pytest.mark.needs_pdf` (skipped when absent).
+   Unit tests use the synthetic PDFs from `tests/fixtures/make_fixtures.py`.
 
 ## Cell values → status
 
@@ -99,9 +112,16 @@ lookup. **An unmapped alias is an error**: add a row to the CSV (with the PDF pa
 Never trust `pdftotext -layout` for cell positions: it misplaces rows in 2016/17 and
 can't read the rotated headers. Use `ugc_pipeline.pdf_cells` (pdfplumber table grid):
 `uv run python -m ugc_pipeline.pdf_cells <pdf> <page> [district]`.
+To read one cell with all three readers (grid, camelot, words):
+`uv run python -m ugc_pipeline.crosscheck <pdf> <page> "<course as printed>" "<university>" "<district>"`.
 
 ## After extracting
 
-Write `data/processed/cutoffs_<year>.parquet` and a summary report in `data/reports/`,
-then run the **data-auditor** agent (30 random cells read from the PDF grid) and paste
-its PASS/FAIL into the PR.
+`uv run python extract_pdf.py --year <yyyy_yyyy>` writes
+`data/processed/cutoffs_extracted_<year>.parquet` and the reports. For years the
+reference also covers, run `reconcile.py` (mismatch must stay below 0.5%; overrides
+only when the second reader confirms our value). Then `python -m
+ugc_pipeline.build_dataset` rebuilds `cutoffs.parquet` and `coverage.md`. Finally run
+the **data-auditor** agent (random cells read with pdfplumber and camelot) and paste its
+PASS/FAIL into the PR. New course names (renames like "&" vs "AND") are listed in the
+PR, not merged, until the uni_code phase.
