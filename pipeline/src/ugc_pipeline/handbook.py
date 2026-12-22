@@ -391,7 +391,16 @@ def course_intakes(
 
 
 def intake_sources(clauses: list[Clause]) -> dict[str, str]:
-    return {code: c.ref for c in clauses for code in c.codes}
+    """Every clause that carries the code, in order (some codes are printed per institute)."""
+    return _sources(clauses)
+
+
+def _sources(clauses: list[Clause]) -> dict[str, str]:
+    refs: dict[str, list[str]] = defaultdict(list)
+    for c in clauses:
+        for code in c.codes:
+            refs[code].append(c.ref)
+    return {code: "; ".join(dict.fromkeys(r)) for code, r in refs.items()}
 
 
 def _key(text: str) -> str:
@@ -479,7 +488,8 @@ def course_media(clauses: list[Clause], academic_year: str) -> tuple[dict[str, s
 
 
 def media_sources(clauses: list[Clause]) -> dict[str, str]:
-    return {code: c.ref for c in clauses for code in c.codes}
+    """Every clause that carries the code, in order (some codes are printed per institute)."""
+    return _sources(clauses)
 
 
 def _stream_mentions(sentence: str) -> set[str]:
@@ -496,7 +506,9 @@ def _sentences(text: str) -> list[str]:
 
 
 REQUIREMENT_END = re.compile(
-    r"Degree Programme|Available Universit|Duration\s*:|Medium\s*:|main subjects offered", re.I
+    r"Degree Programmes?\s*:|Available Universit(?:y|ies)\s*:|Duration\s*:|Medium\s*:|"
+    r"[Mm]ain subjects offered|Duration of|[Mm]ediums? of [Ii]nstructions?|"
+    r"Names of the universit|Bachelor of"
 )
 
 
