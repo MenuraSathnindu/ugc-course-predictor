@@ -53,18 +53,38 @@ description: Use when writing, changing or debugging the course prediction engin
 
 ## Probability of clearing one course
 
-1. `estimate` = the predicted cut-off for the target year, from that course and
-   district's history, using the method in params.
-2. `residuals` = historical (actual − predicted) errors for the method, from params.
-3. The probability that the student clears the cut-off is the **empirical CDF of the
-   residuals at `z − estimate`**:
+All numbers come from `web/public/data/params.json` (written by
+`uv run python -m ugc_pipeline.backtest`; see `data/reports/backtest.md`).
 
-   ```
-   p = (# residuals r with r ≤ z − estimate) / residuals.length
-   ```
-
-   Clamp p to [0, 1]. If there are no residuals or no estimate (for example, every year
-   was NQC or NOT_OFFERED), return `null` with a reason. Never return 0 as a stand-in.
+1. **History:** the series' published values (status `VALUE`) from years before the
+   target year, oldest first; 2019/20 uses the new-syllabus row; NQC is never a value.
+2. **Estimate** with `params.estimator` (`naive` = last value; `ewm` = weighted mean of
+   the last 3, newest first, weights renormalised when fewer; `median3`; `ewm_trend` =
+   ewm + `damping` × least-squares slope of the last 3 against the exam start year).
+   Confidence: `high` with ≥ 3 own values, `medium` with 1–2.
+3. **No own value** (new offering, or an NQC-only series): fallback, confidence `low`:
+   - f1: median over all districts of the same course, university and stream_quota in
+     their latest year;
+   - f2: median of the other universities' values for the same course, stream_quota and
+     district in their latest year, plus `params.university_offsets[university_id]`
+     (0 if absent);
+   - f3: median of the course over all universities and districts in its latest year;
+   - none: return `null` with a reason. Never return 0 as a stand-in.
+4. **Residual pool:** try `"{stream_group}|{apt|noapt}|{confidence}"`, then
+   `"*|{apt|noapt}|{confidence}"`, `"*|*|{confidence}"`, `"*|*|*"`; use the first key
+   present in `params.pools` (pools under `min_pool_size` residuals are not stored).
+   Stream group = the course's single stream in `course_stream.csv` (for a
+   stream_quota series, in `stream_quota_series.csv`), else `MULTI`; `UNKNOWN` when the
+   course has no Handbook stream.
+5. **P(admit)** = F(x) at x = z − estimate, with q1..q99 from the pool:
+   - x < q1 → 0.005; x > q99 → 0.995;
+   - otherwise i = number of quantiles ≤ x; p = i/100 + (x − q_i)/(q_{i+1} − q_i)/100
+     (p = 0.99 at x = q99); clamp to `params.p_clamp` = [0.005, 0.995].
+   - p is never exactly 0 or 1. **The UI shows "<1%" and ">99%" at the clamps, never
+     "0%" or "100%"**: past cut-offs have moved by more than 1.0 in a year.
+6. `web/src/engine/__fixtures__/golden.json` holds 20 cases (normal, `*`, `#`,
+   stream_quota, fallback, NQC-only, EDD) with inputs, estimate, quantiles and p at
+   several z. The TS engine must reproduce them (estimate and p to 1e-6).
 
 ## Labels
 

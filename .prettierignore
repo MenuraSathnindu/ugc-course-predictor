@@ -14,6 +14,7 @@ pipeline/
 data/
 mappings/
 web/public/data/
+web/src/engine/__fixtures__/
 
 # Verbatim third-party texts
 LICENSE
