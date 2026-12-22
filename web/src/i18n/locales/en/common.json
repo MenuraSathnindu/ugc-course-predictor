@@ -7,5 +7,14 @@
     "title": "Unofficial estimate",
     "body": "This tool estimates your chances from past minimum Z-score cut-offs. It is not affiliated with or endorsed by the University Grants Commission (UGC), and past cut-offs do not guarantee future selection. Only the UGC makes selections.",
     "linkPrefix": "Check official information at"
+  },
+  "notes": {
+    "aptitudeTest": "Aptitude or practical test required",
+    "subjectPrerequisite": "Check the subject requirements in the UGC Handbook",
+    "allIslandMerit": "Selected on all-island merit",
+    "lowConfidence": "Low confidence: estimated from related courses, not this course's own cut-offs",
+    "eligibilityUncertain": "Check eligibility in the UGC Handbook",
+    "etTrend": "ET cut-offs have risen two years running; this estimate may be low",
+    "medium": "Taught in {{medium}}; check the UGC Handbook"
   }
 }
