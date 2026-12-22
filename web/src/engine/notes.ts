@@ -36,9 +36,7 @@ export function notesFor(
 ): Note[] {
   const out: Note[] = []
   if (course.aptitude_test) out.push(note('aptitudeTest'))
-  if (course.has_subject_prerequisite || course.open_to_all_streams) {
-    out.push(note('subjectPrerequisite'))
-  }
+  if (course.has_subject_prerequisite) out.push(note('subjectPrerequisite'))
   if (course.all_island_merit) out.push(note('allIslandMerit'))
   if (prediction.confidence === 'low') out.push(note('lowConfidence'))
   if (course.eligibility_uncertain) out.push(note('eligibilityUncertain'))

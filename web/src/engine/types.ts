@@ -1,9 +1,12 @@
 // Types for the prediction engine and the data it reads (web/public/data, written by
 // `uv run python -m ugc_pipeline.export_web` and `ugc_pipeline.backtest`).
 
-/** The six A/L streams a student can choose. (The Handbook's 2.2.8 group, OTHER in the
- * pipeline, is a set of courses open to every stream, not a stream.) */
-export const STREAMS = ['ARTS', 'COMMERCE', 'BIO', 'PHYS', 'ET', 'BST'] as const
+/**
+ * The six A/L streams, and OTHER: "other relevant subject combinations" (Handbook 2025/26
+ * §2.2.8.2), a student whose subjects fit none of the six. A course is shown to a stream only
+ * if course_stream.csv allows it (see export_web.py for the one §2.2.8 exception).
+ */
+export const STREAMS = ['ARTS', 'COMMERCE', 'BIO', 'PHYS', 'ET', 'BST', 'OTHER'] as const
 export type Stream = (typeof STREAMS)[number]
 
 export type Medium = 'Sinhala' | 'Tamil' | 'English'
@@ -53,7 +56,7 @@ export interface Course {
   media: string[]
   proposed_intake: number | null
   has_history: boolean
-  /** Handbook 2.2.8 course: open to every stream, eligibility decided by A/L subjects. */
+  /** A §2.2.8 entry that names no stream: open to every stream, eligibility by A/L subjects. */
   open_to_all_streams: boolean
   source: { academic_year: string; page: number }
 }

@@ -35,7 +35,7 @@ describe('<HomeView /> input', () => {
     expect(screen.getByLabelText('Z-score')).toHaveAttribute('inputmode', 'decimal')
   })
 
-  it('lists districts in UGC order and the six streams', () => {
+  it('lists districts in UGC order and the seven stream options', () => {
     render(<HomeView />)
     const districts = within(screen.getByLabelText('District')).getAllByRole('option')
     expect(districts.slice(1, 4).map((o) => o.textContent)).toEqual([
@@ -52,7 +52,19 @@ describe('<HomeView /> input', () => {
       'Physical Science',
       'Engineering Technology',
       'Biosystems Technology',
+      'Other subject combination',
     ])
+  })
+
+  it('explains "Other subject combination" from the Handbook when it is chosen', async () => {
+    const user = userEvent.setup()
+    render(<HomeView />)
+    const select = screen.getByLabelText('A/L stream')
+    expect(screen.queryByText(/other relevant subject combinations/)).not.toBeInTheDocument()
+    await user.selectOptions(select, 'OTHER')
+    const hint = screen.getByText(/other relevant subject combinations/)
+    expect(hint).toHaveTextContent(/Handbook 2025\/26, §2\.2\.8/)
+    expect(select).toHaveAccessibleDescription(expect.stringContaining('subject combination'))
   })
 
   it.each([

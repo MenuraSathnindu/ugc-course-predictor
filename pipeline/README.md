@@ -133,10 +133,11 @@ Run it after the back-test. Writes, stamped with params.json's `data_version`:
   names, eligible streams and the cut-off series of split courses (resolved from
   `course_stream.csv` and `stream_quota_series.csv`), prerequisites, rule note,
   aptitude test, all-island merit, media, proposed intake, `has_history` and the
-  Handbook year and page. Students pick one of six A/L streams: a Handbook §2.2.8 course
-  (`OTHER` in `course_stream.csv`, open to students from different streams) is listed for
-  all six with `open_to_all_streams: true`, and `OTHER` is dropped from split series
-  (MIT's `OTHER` series serves Physical Science);
+  Handbook year and page. A course lists exactly the streams `course_stream.csv` allows
+  (split courses: `stream_quota_series.csv`); `OTHER` = "other relevant subject
+  combinations" (§2.2.8.2) and is a choice on the form. Exception: a §2.2.8 entry that names
+  no stream (`OTHER`-only in `course_stream.csv`) is listed for every stream with
+  `open_to_all_streams: true`;
 - `web/public/data/series.json`: every cut-off series (old-syllabus 2019/20 dropped),
   one row per line; z per year is a number, `null` (NQC) or `"-"` (not published);
 - `web/public/data/{districts,universities,streams}.json`;

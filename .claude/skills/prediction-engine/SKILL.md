@@ -33,7 +33,7 @@ description: Use when writing, changing or debugging the course prediction engin
   (built from `stream_quota_members.csv`) lists the streams each series admits, per
   course: `ANY` = all streams, `BIO+PHYS` = BIO and PHYS, and `OTHER` is the rule
   `*REST*` = every stream the course admits in `course_stream.csv` except those of its
-  other series (MIT 027: `BIO` → BIO, `OTHER` → PHYS; Handbook §2.2.8.2 "the
+  other series (MIT 027: `BIO` → BIO, `OTHER` → PHYS and OTHER; Handbook §2.2.8.2 "the
   remaining will be selected from other relevant subject combinations"). Read the
   resolved table; never re-derive `*REST*` in the engine. A student is eligible for
   **every** series whose members include their stream. If more than one matches (e.g. a Commerce student
@@ -51,17 +51,16 @@ description: Use when writing, changing or debugging the course prediction engin
   course code (first 3 digits of the Uni-Code). `has_subject_prerequisite = true` means
   the Handbook names specific A/L subjects: show a "check subject requirements" badge
   (i18n key) rather than deciding eligibility from the stream alone.
-- **Students choose one of six streams** (ARTS, COMMERCE, BIO, PHYS, ET, BST); there is no
-  "Other" stream in the Handbook. `OTHER` in `course_stream.csv` marks a §2.2.8 course
-  ("courses of study for which students from different subject streams are eligible").
-  The web export (`export_web.py`) shows every such course to **all six** streams with
-  `open_to_all_streams = true`, which always adds the subject-requirements note; in a
-  split course `OTHER` is dropped from the series' streams (MIT's `OTHER` series serves
-  PHYS). `course_stream.csv` keeps `OTHER`; stream groups and pools are unchanged.
-- **Uncertain eligibility:** rows with `eligibility_uncertain = true` (codes listed in
-  `mappings/eligibility_uncertain.csv`) have streams the maintainer has not settled. Show these courses to **every** stream with a "check
-  eligibility in the UGC Handbook" warning (i18n key); never hide them silently and
-  never drop them from the preference walk.
+- **Who sees a course:** a course is shown to a stream only if `course_stream.csv` (split
+  courses: `stream_quota_series.csv`) allows that stream. Students choose one of the six
+  A/L streams or **Other subject combination** (`OTHER`): the "other relevant subject
+  combinations" of Handbook 2025/26 §2.2.8.2 (PDF p.90), subjects that fit none of the six;
+  they see only courses that allow `OTHER`. One exception, from the Handbook: a §2.2.8
+  entry that names no stream (eligibility by A/L subjects only; `OTHER`-only in
+  `course_stream.csv`, 34 course codes) is shown to every stream, with
+  `open_to_all_streams = true`. The §2.2.8 entries that name streams (066, 090, 092, 109,
+  111, 131, 142) keep exactly those streams. Eligibility-uncertain courses show to all
+  streams with the warning; the subject note comes only from `has_subject_prerequisite`.
 
 ## Probability of clearing one course
 

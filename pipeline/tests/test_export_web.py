@@ -127,9 +127,10 @@ def test_course_records_carry_the_handbook_fields(courses: dict[str, dict]) -> N
 
 def test_split_courses_list_one_series_per_stream_quota(courses: dict[str, dict]) -> None:
     tv = {s["stream_quota"]: s["streams"] for s in courses["022R"]["series"]}
-    assert tv == {"ANY": list(STUDENT_STREAMS), "COMMERCE": ["COMMERCE"]}
+    assert tv == {"ANY": list(STUDENT_STREAMS), "COMMERCE": ["COMMERCE"]}  # Commerce sees 022
     mit = {s["stream_quota"]: s["streams"] for s in courses["027D"]["series"]}
-    assert mit == {"BIO": ["BIO"], "OTHER": ["PHYS"]}  # OTHER is not a student stream
+    # §2.2.8.2: 40% from Bio, "the remaining ... from other relevant subject combinations"
+    assert mit == {"BIO": ["BIO"], "OTHER": ["PHYS", "OTHER"]}
     fbm = {s["stream_quota"]: s["streams"] for s in courses["107L"]["series"]}
     assert fbm == {"BIO+PHYS": ["BIO", "PHYS"], "COMMERCE": ["COMMERCE"]}
     plain = courses["001A"]["series"]
@@ -255,24 +256,93 @@ def test_estimates_fixture_covers_every_fallback_method() -> None:
     assert sum(r["method"] == "own" for r in doc["estimates"]) == 300
 
 
-# --- Handbook section 2.2.8: courses open to students from different streams -----------------
+# --- Which streams see a course (Handbook 2025/26 §1.1, §2.2.8) -----------------------------
+
+# The §2.2.8 entries that name no stream: eligibility is by A/L subjects only ("courses of
+# study for which students from different subject streams are eligible"). Hand-checked against
+# Handbook 2025/26 PDF pp. 90-116; in course_stream.csv they are exactly the OTHER-only codes.
+SUBJECT_ONLY_2_2_8 = {
+    "011", "014", "023", "024", "025", "026", "030", "034", "038", "056", "064", "065",
+    "075", "076", "079", "081", "082", "091", "096", "097", "098", "099", "100", "101",
+    "106", "110", "113", "114", "132", "134", "135", "137", "139", "141",
+}  # fmt: skip
 
 
-def test_students_choose_one_of_six_streams() -> None:
-    assert STUDENT_STREAMS == ("ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST")
-    streams = _load("streams.json")["streams"]
-    assert [s["id"] for s in streams] == list(STUDENT_STREAMS)
+def _csv_streams() -> dict[str, list[str]]:
+    rows = pd.read_csv(REPO_ROOT / "data/reference/course_stream.csv", dtype=str)
+    out: dict[str, list[str]] = {}
+    for code, g in rows.groupby("course_code"):
+        out[str(code)] = sorted(set(g["stream"]), key=STUDENT_STREAMS.index)
+    return out
 
 
-def test_section_2_2_8_courses_are_shown_to_every_stream(courses: dict[str, dict]) -> None:
-    """OTHER in course_stream marks a 2.2.8 course (eligibility by subjects, not stream):
-    the course is shown to all six streams, flagged so the app shows the subject badge."""
-    for code in ("026G", "011G", "025A", "066U", "131C", "029W", "141D"):
-        assert courses[code]["streams"] == list(STUDENT_STREAMS), code
-        assert courses[code]["open_to_all_streams"] is True, code
-    for code in ("001A", "118D", "012T", "022R", "027D", "107L"):
-        assert courses[code]["open_to_all_streams"] is False, code
-    assert courses["118D"]["streams"] == ["BIO", "PHYS"]
+def test_students_choose_six_streams_or_other_subject_combination() -> None:
+    assert STUDENT_STREAMS == ("ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST", "OTHER")
+    streams = {s["id"]: s["name_en"] for s in _load("streams.json")["streams"]}
+    assert list(streams) == list(STUDENT_STREAMS)
+    assert streams["OTHER"] == "Other subject combination"
+
+
+def test_a_course_is_shown_only_to_the_streams_course_stream_allows(
+    courses: dict[str, dict],
+) -> None:
+    """Rule: shown streams = course_stream.csv (split courses: stream_quota_series.csv).
+    Only exception: a §2.2.8 entry that names no stream (OTHER-only) is open to every stream."""
+    csv_streams = _csv_streams()
+    quota = pd.read_csv(REPO_ROOT / "data/reference/stream_quota_series.csv", dtype=str)
     for c in courses.values():
-        assert "OTHER" not in c["streams"], c["uni_code"]
-        assert all("OTHER" not in se["streams"] for se in c["series"]), c["uni_code"]
+        allowed = csv_streams[c["course_code"]]
+        if len(c["series"]) > 1:
+            for se in c["series"]:
+                members = quota[
+                    (quota["course_code"] == c["course_code"])
+                    & (quota["stream_quota"] == se["stream_quota"])
+                ]["stream"]
+                assert se["streams"] == sorted(set(members), key=STUDENT_STREAMS.index)
+            assert c["open_to_all_streams"] is False
+        elif allowed == ["OTHER"]:
+            assert c["course_code"] in SUBJECT_ONLY_2_2_8, c["uni_code"]
+            assert c["streams"] == list(STUDENT_STREAMS), c["uni_code"]
+            assert c["open_to_all_streams"] is True, c["uni_code"]
+        else:
+            assert c["streams"] == allowed, c["uni_code"]
+            assert c["open_to_all_streams"] is False, c["uni_code"]
+
+
+def test_open_to_all_streams_only_for_2_2_8_entries_naming_no_stream(
+    courses: dict[str, dict],
+) -> None:
+    assert {k for k, v in _csv_streams().items() if v == ["OTHER"]} == SUBJECT_ONLY_2_2_8
+    rows = pd.read_csv(REPO_ROOT / "data/reference/course_stream.csv", dtype=str)
+    clauses = rows[rows["course_code"].isin(SUBJECT_ONLY_2_2_8)]["clause"]
+    assert clauses.str.startswith("2.2.8.").all()
+    opened = {c["course_code"] for c in courses.values() if c["open_to_all_streams"]}
+    assert opened == SUBJECT_ONLY_2_2_8 & {c["course_code"] for c in courses.values()}
+
+
+def test_2_2_8_entries_that_name_streams_are_not_shown_to_other_streams(
+    courses: dict[str, dict],
+) -> None:
+    """The §2.2.8 entries that name streams (PDF pp. 101-116) keep exactly those streams."""
+    expected = {
+        "066U": ["COMMERCE", "BIO", "PHYS", "OTHER"],  # §2.2.8.15
+        "090U": ["COMMERCE", "BIO", "PHYS", "OTHER"],  # §2.2.8.18
+        "092K": ["ARTS", "COMMERCE", "BIO", "PHYS", "OTHER"],  # §2.2.8.23
+        "092L": ["ARTS", "COMMERCE", "BIO", "PHYS", "OTHER"],
+        "109G": ["COMMERCE", "PHYS", "OTHER"],  # §2.2.8.32
+        "111B": ["ARTS", "BIO", "PHYS", "OTHER"],  # §2.2.8.34
+        "131C": ["ARTS", "COMMERCE", "OTHER"],  # §2.2.8.37
+        "142F": ["ARTS", "BIO", "PHYS", "OTHER"],  # §2.2.8.43
+    }
+    for code, streams in expected.items():
+        assert courses[code]["streams"] == streams, code
+        assert courses[code]["open_to_all_streams"] is False, code
+
+
+def test_arts_never_sees_107_commerce_sees_022_and_029_is_for_all(
+    courses: dict[str, dict],
+) -> None:
+    assert "ARTS" not in courses["107L"]["streams"]
+    assert all("ARTS" not in se["streams"] for se in courses["107L"]["series"])
+    assert "COMMERCE" in courses["022R"]["streams"]
+    assert courses["029W"]["streams"] == list(STUDENT_STREAMS)

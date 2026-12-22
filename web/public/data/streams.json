@@ -25,6 +25,10 @@
     {
       "id": "BST",
       "name_en": "Biosystems Technology"
+    },
+    {
+      "id": "OTHER",
+      "name_en": "Other subject combination"
     }
   ]
 }

@@ -34,7 +34,7 @@ describe('useProfileStore', () => {
   })
 
   it('ignores saved values that are not valid', () => {
-    localStorage.setItem(PROFILE_KEY, JSON.stringify({ stream: 'OTHER', zText: 5, medium: 'x' }))
+    localStorage.setItem(PROFILE_KEY, JSON.stringify({ stream: 'MUSIC', zText: 5, medium: 'x' }))
     expect(readSaved()).toEqual({ districtId: null, stream: null, zText: '', medium: null })
     localStorage.setItem(PROFILE_KEY, '{not json')
     expect(readSaved()).toEqual({ districtId: null, stream: null, zText: '', medium: null })

@@ -38,10 +38,8 @@ describe('notes', () => {
       'subjectPrerequisite',
     ])
     expect(keys({ ...plain, all_island_merit: true }, bio, scored)).toEqual(['allIslandMerit'])
-    // a Handbook 2.2.8 course: open to every stream, eligibility decided by subjects
-    expect(keys({ ...plain, open_to_all_streams: true }, bio, scored)).toEqual([
-      'subjectPrerequisite',
-    ])
+    // open to every stream alone adds no note: the subject note is for named prerequisites
+    expect(keys({ ...plain, open_to_all_streams: true }, bio, scored)).toEqual([])
     expect(keys(course('020S'), bio, scored)).toEqual([
       'aptitudeTest',
       'subjectPrerequisite',
