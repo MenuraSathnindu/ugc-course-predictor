@@ -80,3 +80,19 @@ def test_2017_18_comes_from_the_official_pdf(cutoffs: pd.DataFrame) -> None:
     rows = cutoffs[cutoffs["academic_year"] == "2017/2018"]
     assert set(rows["source"]) == {"ugc-pdf:2021_COP_2017_2018-ENGLISH.pdf"}
     assert set(rows["page"]) == set(range(1, 9))
+
+
+def test_star_courses_keep_per_district_values(cutoffs: pd.DataFrame) -> None:
+    """`*` = selection on all-island merit, but the published cut-off can still differ
+    by district (district floor rule): ARTS * did so in 2016/17-2020/21. Every * block
+    must keep its 25 per-district rows, never collapsed to one value."""
+    star = cutoffs[cutoffs["all_island_merit"]]
+    keys = ["academic_year", "syllabus", "course", "university"]
+    assert (star.groupby(keys)["district_id"].nunique() == 25).all()
+
+    early = star[
+        star["academic_year"].isin([f"{y}/{y + 1}" for y in range(2016, 2021)])
+        & (star["status"] == "VALUE")
+    ]
+    distinct = early.groupby(keys)["z"].nunique()
+    assert (distinct > 1).any(), "no * course varies by district in 2016/17-2020/21"
