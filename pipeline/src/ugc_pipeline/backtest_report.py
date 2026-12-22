@@ -13,11 +13,15 @@ from ugc_pipeline.backtest import (
     MIN_POOL,
     P_MAX,
     P_MIN,
+    SHIFT_NOTE,
+    SHIFT_SHRINK,
     STUDENT_OFFSETS,
     TUNING_ORIGINS,
+    EstimatorResult,
     Metrics,
     Run,
     Scored,
+    group_cov80,
 )
 
 
@@ -40,11 +44,11 @@ def _table(header: Sequence[str], rows: Iterable[Sequence[str]]) -> list[str]:
 
 
 def _group(
-    scored: Sequence[tuple[Scored, tuple[float, ...]]], by: Callable[[Scored], str]
+    scored: Sequence[tuple[Scored, tuple[float, ...], float]], by: Callable[[Scored], str]
 ) -> dict[str, Metrics]:
     out: dict[str, Metrics] = defaultdict(Metrics)
-    for s, q in scored:
-        out[by(s)].add(s, q)
+    for s, q, sigma in scored:
+        out[by(s)].add(s, q, sigma)
     return dict(sorted(out.items()))
 
 
@@ -91,15 +95,19 @@ def report_markdown(run: Run) -> str:
         "## Headline",
         "",
     ]
-    head = [(f"**{chosen.cfg.key}** (chosen)", t, h)]
-    if chosen is not naive:
-        head.append(("naive (last value)", nt, nh))
+    head = [(f"**{_version(run, chosen)}** (chosen)", t, h)]
+    if run.shift_kept:
+        head.append((_version(run, run.current), *_sums(run.current)))
+    if chosen.cfg.key != "naive":
+        head.append(("naive (last value), no shift", nt, nh))
     lines += _table(
         [
             "",
             "Tuning MAE",
+            "Tuning Brier",
             "Tuning 80% cov",
             "Held-out 2025/26 MAE",
+            "Held-out Brier",
             "Held-out 80% cov",
             "Held-out Safe admitted",
         ],
@@ -107,15 +115,17 @@ def report_markdown(run: Run) -> str:
             [
                 name,
                 _f(a["mae"]),
+                _f(a["brier"]),
                 _pct(a["cov80"]),
                 _f(b["mae"]),
+                _f(b["brier"]),
                 _pct(b["cov80"]),
                 _pct(b["safe_admitted"]),
             ]
             for name, a, b in head
         ],
     )
-    if chosen is naive:
+    if chosen.cfg.key == "naive":
         best = min(
             (r for r in run.results.values() if r is not naive),
             key=lambda r: float(r.tuning.summary()["mae"]),  # type: ignore[arg-type]
@@ -137,7 +147,9 @@ def report_markdown(run: Run) -> str:
         "",
         *_summary(run),
         "",
-        "## Every estimator",
+        *_shift_section(run),
+        "",
+        "## Every estimator (no stream shift)",
         "",
     ]
     rows = []
@@ -290,7 +302,7 @@ def _summary(run: Run) -> list[str]:
     safe_t, safe_h = c.tuning.labels["Safe"], c.held_out.labels["Safe"]
     unl_h = c.held_out.labels["Unlikely"]
     gain = 100 * (1 - float(t["mae"]) / float(nt["mae"]))  # type: ignore[arg-type]
-    if c is run.naive:
+    if c.cfg.key == "naive":
         versus = "Repeating last year's cut-off beat every smoothed estimator tried."
     else:
         versus = (
@@ -310,6 +322,7 @@ def _summary(run: Run) -> list[str]:
         "admitted in 2025/26.",
         f"- The 80% range held the actual cut-off {_pct(t['cov80'])} of the time in the tuning "
         f"years and {_pct(h['cov80'])} in 2025/26.",
+        *([f"- {SHIFT_NOTE}"] if run.shift_kept else []),
         "",
         "Limits:",
         "",
@@ -322,5 +335,126 @@ def _summary(run: Run) -> list[str]:
         "NQC-only series) use fallback estimates that are much less reliable.",
         "- Each course is scored alone; the preference walk assumes independence between "
         "courses, which is not exactly true.",
+        "- Engineering Technology cut-offs rose ~0.15 in each of 2024/25 and 2025/26; "
+        "ET estimates may run low while this trend continues.",
     ]
     return out
+
+
+def _version(run: Run, result: EstimatorResult) -> str:
+    return (
+        f"{result.cfg.key} + stream shift"
+        if result.shift is not None
+        else (f"{result.cfg.key}, no stream shift")
+    )
+
+
+def _sums(result: EstimatorResult) -> tuple[dict, dict]:
+    return result.tuning.summary(), result.held_out.summary()
+
+
+def _admitted(m: Metrics, label: str) -> str:
+    n, ok = m.labels[label]
+    return _pct(ok / n if n else None)
+
+
+def _shift_section(run: Run) -> list[str]:
+    cur, sh = run.current, run.shifted
+    check_c, check_s = run.shift_check["current"], run.shift_check["stream_shift"]
+    worst = run.worst_group
+    gc: dict[str, float] = check_c["groups"]  # type: ignore[assignment]
+    gs: dict[str, float] = check_s["groups"]  # type: ignore[assignment]
+    decision = "kept" if run.shift_kept else "not kept; params.json uses the version without it"
+    lines = [
+        "## Stream-wide year shift",
+        "",
+        "Cut-offs in one stream often move together in a year. Model: residual = S + e, where "
+        "S is a year shift shared by the stream group and e is course-specific.",
+        "",
+        "- shift[g, t] = mean residual of the high/medium-confidence targets of stream group g "
+        "in tuning year t; residual pools are built from e = residual - shift[g, t].",
+        f"- sigma_g = {SHIFT_SHRINK} * RMS of shift[g, t] over the tuning years + "
+        f"{1 - SHIFT_SHRINK} * RMS over all groups and years (shrunk: only 4 years).",
+        "- P(admit) = E_S[F_e(z - estimate - S)], S ~ Normal(0, sigma_g²), by 9-node "
+        "Gauss-Hermite quadrature; intervals are quantiles of the same mixture.",
+        "- Decision on the tuning years only (leave-one-origin-out): keep it if Brier is not "
+        "worse and 80% coverage moves closer to 80% overall and in the stream group that is "
+        f"worst without it (**{worst}**). 2025/26 was not looked at.",
+        "",
+        f"Decision: **{decision}**. "
+        f"Tuning Brier {_f(check_c['brier'])} → {_f(check_s['brier'])}; 80% coverage "
+        f"{_pct(check_c['cov80'])} → {_pct(check_s['cov80'])}; {worst} "
+        f"{_pct(gc[worst])} → {_pct(gs[worst])}.",
+        "",
+        "Both versions side by side (same estimates, so MAE is unchanged):",
+        "",
+    ]
+    rows = []
+    for name, res in (("no stream shift", cur), ("stream shift", sh)):
+        t, h = res.tuning.summary(), res.held_out.summary()
+        rows.append(
+            [
+                name,
+                _f(t["brier"]),
+                _pct(t["cov50"]),
+                _pct(t["cov80"]),
+                _f(h["brier"]),
+                _pct(h["cov50"]),
+                _pct(h["cov80"]),
+                _admitted(res.held_out, "Safe"),
+                _admitted(res.held_out, "Borderline"),
+                _admitted(res.held_out, "Unlikely"),
+            ]
+        )
+    lines += _table(
+        [
+            "",
+            "Tuning Brier",
+            "Tuning 50% cov",
+            "Tuning 80% cov",
+            "Held-out Brier",
+            "Held-out 50% cov",
+            "Held-out 80% cov",
+            "Held-out Safe admitted",
+            "Held-out Borderline admitted",
+            "Held-out Unlikely admitted",
+        ],
+        rows,
+    )
+    hc, hs = group_cov80(cur.held_out_scored), group_cov80(sh.held_out_scored)
+    assert sh.shift is not None
+    lines += ["", "80% coverage by stream group:", ""]
+    lines += _table(
+        [
+            "Stream group",
+            "sigma",
+            "Tuning, no shift",
+            "Tuning, shift",
+            "Held-out 2025/26, no shift",
+            "Held-out 2025/26, shift",
+        ],
+        [
+            [
+                g,
+                _f(sh.shift.sigma(g)),
+                _pct(gc.get(g)),
+                _pct(gs.get(g)),
+                _pct(hc.get(g)),
+                _pct(hs.get(g)),
+            ]
+            for g in sorted(set(gc) | set(hc))
+        ],
+    )
+    years = [*TUNING_ORIGINS, HELD_OUT]
+    groups = sorted({g for g, _ in sh.shifts})
+    lines += [
+        "",
+        "Year shifts (mean actual - estimate of high/medium-confidence targets; the 2025/26 "
+        "column is reported only, never used):",
+        "",
+    ]
+    lines += _table(
+        ["Stream group", *(_short(y) for y in years)],
+        [[g, *(_f(sh.shifts.get((g, y)), 3) for y in years)] for g in groups],
+    )
+    return lines

@@ -18,11 +18,13 @@ from __future__ import annotations
 import bisect
 import hashlib
 import json
+import math
 import statistics
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
+from functools import lru_cache
 
 import numpy as np
 import pandas as pd
@@ -63,6 +65,16 @@ GOLDEN_COUNTS = {
     "nqc_only": 2,
     "edd": 2,
 }
+SHIFT_SHRINK = 0.5
+SHIFT_CONFIDENCES = ("high", "medium")
+SHIFT_NOTE = (
+    "Cut-offs often rise or fall together across a whole stream in a given year; "
+    "the ranges include this."
+)
+_GH_X, _GH_W = np.polynomial.hermite.hermgauss(9)
+# 9-node Gauss-Hermite rule for E[f(S)], S ~ Normal(0, 1): S_k = sqrt(2) x_k, w_k / sqrt(pi)
+GH_NODES: tuple[float, ...] = tuple(float(v) for v in np.sqrt(2.0) * _GH_X)
+GH_WEIGHTS: tuple[float, ...] = tuple(float(v) for v in _GH_W / np.sqrt(np.pi))
 PROBE_OFFSETS = (-5.0, -0.3, -0.2, -0.1, -0.05, -0.02, 0.0, 0.02, 0.05, 0.1, 0.2, 0.3, 5.0)
 
 
@@ -413,21 +425,64 @@ def resolve_pool(pools: Mapping[str, Pool], key: PoolKey) -> str:
     raise KeyError(f"no pool for {key}")
 
 
+def cdf_raw(x: float, quantiles: Sequence[float]) -> float:
+    """Residual CDF through q1..q99, linear between quantiles: 0 below q1, 1 above q99."""
+    q = quantiles
+    if x < q[0]:
+        return 0.0
+    if x > q[-1]:
+        return 1.0
+    i = bisect.bisect_right(q, x)  # q[i-1] <= x < q[i]
+    if i >= len(q):
+        return len(q) / 100
+    lo, hi = q[i - 1], q[i]
+    return i / 100 + (x - lo) / (hi - lo) / 100
+
+
 def p_admit(x: float, quantiles: Sequence[float]) -> float:
     """P(cut-off <= z) for x = z - estimate: the residual CDF through q1..q99, linear
     between quantiles, clamped to [P_MIN, P_MAX] (never 0 or 1)."""
-    q = quantiles
-    if x < q[0]:
-        return P_MIN
-    if x > q[-1]:
-        return P_MAX
-    i = bisect.bisect_right(q, x)  # q[i-1] <= x < q[i]
-    if i >= len(q):
-        p = len(q) / 100
-    else:
-        lo, hi = q[i - 1], q[i]
-        p = i / 100 + (x - lo) / (hi - lo) / 100
-    return min(max(p, P_MIN), P_MAX)
+    return min(max(cdf_raw(x, quantiles), P_MIN), P_MAX)
+
+
+def mixture_cdf(x: float, quantiles: Sequence[float], sigma: float) -> float:
+    """E_S[F_e(x - S)], S ~ Normal(0, sigma^2), by the fixed 9-node Gauss-Hermite rule."""
+    if sigma == 0:
+        return cdf_raw(x, quantiles)
+    return sum(
+        w * cdf_raw(x - sigma * n, quantiles) for n, w in zip(GH_NODES, GH_WEIGHTS, strict=True)
+    )
+
+
+def p_admit_shift(x: float, quantiles: Sequence[float], sigma: float) -> float:
+    """P(admit) with a stream-wide year shift; sigma = 0 is exactly `p_admit`."""
+    if sigma == 0:
+        return p_admit(x, quantiles)
+    return min(max(mixture_cdf(x, quantiles, sigma), P_MIN), P_MAX)
+
+
+def mixture_quantile(level: float, quantiles: Sequence[float], sigma: float) -> float:
+    """Smallest x with mixture_cdf(x) >= level (bisection, fixed 100 steps). With sigma = 0
+    and level k/100 it is q_k exactly."""
+    return _mixture_quantile(level, tuple(quantiles), sigma)
+
+
+@lru_cache(maxsize=65536)
+def _mixture_quantile(level: float, q: tuple[float, ...], sigma: float) -> float:
+    if sigma == 0:
+        k = round(level * 100)
+        if abs(level * 100 - k) > 1e-9 or not 1 <= k <= len(q):
+            raise ValueError(f"level {level} is not one of the stored quantiles")
+        return q[k - 1]
+    lo = q[0] + sigma * GH_NODES[0] - 1.0
+    hi = q[-1] + sigma * GH_NODES[-1] + 1.0
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        if mixture_cdf(mid, q, sigma) >= level:
+            hi = mid
+        else:
+            lo = mid
+    return hi
 
 
 def label_for(p: float, thresholds: Mapping[str, float] = LABEL_THRESHOLDS) -> str:
@@ -517,18 +572,21 @@ class Metrics:
     bins: list[list[float]] = field(default_factory=lambda: [[0, 0.0, 0.0] for _ in range(10)])
     labels: dict[str, list[int]] = field(default_factory=lambda: {k: [0, 0] for k in LABELS})
 
-    def add(self, s: Scored, quantiles: Sequence[float]) -> None:
+    def add(self, s: Scored, quantiles: Sequence[float], sigma: float = 0.0) -> None:
         r = s.residual
         self.n += 1
         self.abs_errors.append(abs(r))
         self.error_sum += r
-        self.cov50 += quantiles[24] <= r <= quantiles[74]
-        self.cov80 += quantiles[9] <= r <= quantiles[89]
+        lo50, hi50, lo80, hi80 = (
+            mixture_quantile(level, quantiles, sigma) for level in (0.25, 0.75, 0.1, 0.9)
+        )
+        self.cov50 += lo50 <= r <= hi50
+        self.cov80 += lo80 <= r <= hi80
         for d in STUDENT_OFFSETS:
             for sign in (-1, 1):
                 z = s.actual + sign * d
                 admitted = 1 if sign > 0 else 0  # z >= actual
-                p = p_admit(z - s.estimate, quantiles)
+                p = p_admit_shift(z - s.estimate, quantiles, sigma)
                 self.brier_sum += (p - admitted) ** 2
                 self.students += 1
                 b = self.bins[min(int(p * 10), 9)]
@@ -568,9 +626,11 @@ class EstimatorResult:
     per_origin: dict[str, Metrics]
     tuning: Metrics
     held_out: Metrics
-    tuning_scored: list[tuple[Scored, tuple[float, ...]]]  # leave-one-origin-out quantiles
-    held_out_scored: list[tuple[Scored, tuple[float, ...]]]
+    tuning_scored: list[tuple[Scored, tuple[float, ...], float]]  # leave-one-origin-out
+    held_out_scored: list[tuple[Scored, tuple[float, ...], float]]  # (target, quantiles, sigma)
     pools: dict[str, Pool]
+    shift: StreamShift | None = None
+    shifts: dict[tuple[str, str], float] = field(default_factory=dict)
 
 
 def evaluate(
@@ -579,7 +639,7 @@ def evaluate(
     records = {t: [(s.pool_key, s.residual) for s in by_origin[t][cfg]] for t in TUNING_ORIGINS}
     per_origin: dict[str, Metrics] = {}
     tuning = Metrics()
-    tuning_scored: list[tuple[Scored, tuple[float, ...]]] = []
+    tuning_scored: list[tuple[Scored, tuple[float, ...], float]] = []
     for t in TUNING_ORIGINS:
         loo = build_pools(r for o in TUNING_ORIGINS if o != t for r in records[o])
         m = Metrics()
@@ -587,17 +647,150 @@ def evaluate(
             level = resolve_pool(loo, s.pool_key)
             m.add(s, loo[level].quantiles)
             tuning.add(s, loo[level].quantiles)
-            tuning_scored.append((s, loo[level].quantiles))
+            tuning_scored.append((s, loo[level].quantiles, 0.0))
         per_origin[t] = m
     pools = build_pools(r for t in TUNING_ORIGINS for r in records[t])
     held_out = Metrics()
-    held_out_scored: list[tuple[Scored, tuple[float, ...]]] = []
+    held_out_scored: list[tuple[Scored, tuple[float, ...], float]] = []
     for s in by_origin[HELD_OUT][cfg]:
         level = resolve_pool(pools, s.pool_key)
         held_out.add(s, pools[level].quantiles)
-        held_out_scored.append((s, pools[level].quantiles))
+        held_out_scored.append((s, pools[level].quantiles, 0.0))
     per_origin[HELD_OUT] = held_out
     return EstimatorResult(cfg, per_origin, tuning, held_out, tuning_scored, held_out_scored, pools)
+
+
+@dataclass(frozen=True)
+class StreamShift:
+    """Scale of the stream-wide year shift S ~ Normal(0, sigma^2) per stream group."""
+
+    sigmas: dict[str, float]
+    sigma_all: float
+
+    def sigma(self, group: str) -> float:
+        return self.sigmas.get(group, self.sigma_all)
+
+    @classmethod
+    def from_params(cls, params: Mapping[str, object]) -> StreamShift | None:
+        block = params.get("stream_shift")
+        if not isinstance(block, Mapping) or not block.get("enabled"):
+            return None
+        return cls(
+            {str(k): float(v) for k, v in block["sigma"].items()},  # type: ignore[union-attr]
+            float(block["sigma_all"]),  # type: ignore[arg-type]
+        )
+
+    def rounded(self) -> StreamShift:
+        return StreamShift(
+            {g: round(v, GOLDEN_DECIMALS) for g, v in sorted(self.sigmas.items())},
+            round(self.sigma_all, GOLDEN_DECIMALS),
+        )
+
+
+def stream_shifts(scored: Iterable[Scored]) -> dict[tuple[str, str], float]:
+    """Mean residual per (stream group, year) over high/medium-confidence targets."""
+    sums: dict[tuple[str, str], list[float]] = defaultdict(list)
+    for s in scored:
+        if s.confidence in SHIFT_CONFIDENCES:
+            sums[(s.stream_group, s.year)].append(s.residual)
+    return {k: sum(v) / len(v) for k, v in sorted(sums.items())}
+
+
+def _rms(values: Sequence[float]) -> float:
+    return math.sqrt(sum(v * v for v in values) / len(values)) if values else 0.0
+
+
+def shock_sigmas(
+    shifts: Mapping[tuple[str, str], float], shrink: float = SHIFT_SHRINK
+) -> tuple[dict[str, float], float]:
+    """sigma_g = shrink * RMS(shift[g, t] over t) + (1 - shrink) * RMS(all shifts)."""
+    by_group: dict[str, list[float]] = defaultdict(list)
+    for (group, _), v in sorted(shifts.items()):
+        by_group[group].append(v)
+    sigma_all = _rms([v for _, v in sorted(shifts.items())])
+    sigmas = {g: shrink * _rms(v) + (1 - shrink) * sigma_all for g, v in by_group.items()}
+    return sigmas, sigma_all
+
+
+def keep_stream_shift(
+    current: Mapping[str, object], shifted: Mapping[str, object]
+) -> tuple[bool, str]:
+    """Keep the shift model only if tuning Brier is not worse and 80% coverage moves closer
+    to 80% overall and in the stream group worst under the current model."""
+    groups_c: Mapping[str, float] = current["groups"]  # type: ignore[assignment]
+    groups_s: Mapping[str, float] = shifted["groups"]  # type: ignore[assignment]
+    worst = max(sorted(groups_c), key=lambda g: abs(groups_c[g] - 0.8))
+
+    def closer(a: float, b: float) -> bool:
+        return abs(b - 0.8) < abs(a - 0.8)
+
+    keep = (
+        float(shifted["brier"]) <= float(current["brier"])  # type: ignore[arg-type]
+        and closer(float(current["cov80"]), float(shifted["cov80"]))  # type: ignore[arg-type]
+        and closer(groups_c[worst], groups_s[worst])
+    )
+    return keep, worst
+
+
+def evaluate_shift(
+    by_origin: Mapping[str, Mapping[EstimatorConfig, list[Scored]]], cfg: EstimatorConfig
+) -> EstimatorResult:
+    """The same estimator with a stream-wide year shift: pools from idiosyncratic
+    residuals e = r - shift[g, t]; P(admit) and intervals from the Normal mixture.
+    Leave-one-origin-out on the tuning years."""
+    scored = {t: by_origin[t][cfg] for t in (*TUNING_ORIGINS, HELD_OUT)}
+    shifts = {t: stream_shifts(scored[t]) for t in TUNING_ORIGINS}
+    records = {
+        t: [(s.pool_key, s.residual - shifts[t].get((s.stream_group, t), 0.0)) for s in scored[t]]
+        for t in TUNING_ORIGINS
+    }
+    per_origin: dict[str, Metrics] = {}
+    tuning = Metrics()
+    tuning_scored: list[tuple[Scored, tuple[float, ...], float]] = []
+    for t in TUNING_ORIGINS:
+        others = [o for o in TUNING_ORIGINS if o != t]
+        loo = build_pools(r for o in others for r in records[o])
+        shift = StreamShift(*shock_sigmas({k: v for o in others for k, v in shifts[o].items()}))
+        m = Metrics()
+        for s in scored[t]:
+            q = loo[resolve_pool(loo, s.pool_key)].quantiles
+            sigma = shift.sigma(s.stream_group)
+            m.add(s, q, sigma)
+            tuning.add(s, q, sigma)
+            tuning_scored.append((s, q, sigma))
+        per_origin[t] = m
+    pools = build_pools(r for t in TUNING_ORIGINS for r in records[t])
+    final = StreamShift(
+        *shock_sigmas({k: v for t in TUNING_ORIGINS for k, v in shifts[t].items()})
+    ).rounded()
+    held_out = Metrics()
+    held_out_scored: list[tuple[Scored, tuple[float, ...], float]] = []
+    for s in scored[HELD_OUT]:
+        q = pools[resolve_pool(pools, s.pool_key)].quantiles
+        sigma = final.sigma(s.stream_group)
+        held_out.add(s, q, sigma)
+        held_out_scored.append((s, q, sigma))
+    per_origin[HELD_OUT] = held_out
+    all_shifts = {k: v for t in TUNING_ORIGINS for k, v in shifts[t].items()}
+    all_shifts.update(stream_shifts(scored[HELD_OUT]))  # reported only, never used
+    return EstimatorResult(
+        cfg,
+        per_origin,
+        tuning,
+        held_out,
+        tuning_scored,
+        held_out_scored,
+        pools,
+        shift=final,
+        shifts=all_shifts,
+    )
+
+
+def group_cov80(scored: Iterable[tuple[Scored, tuple[float, ...], float]]) -> dict[str, float]:
+    out: dict[str, Metrics] = defaultdict(Metrics)
+    for s, q, sigma in scored:
+        out[s.stream_group].add(s, q, sigma)
+    return {g: float(m.summary()["cov80"]) for g, m in sorted(out.items())}  # type: ignore[arg-type]
 
 
 def nqc_flips(dataset: Dataset) -> dict[str, dict[str, int]]:
@@ -677,6 +870,7 @@ def golden_document(
     pools: Mapping[str, Pool],
     target: str,
     cases: int = 20,
+    shift: StreamShift | None = None,
 ) -> dict[str, object]:
     """Cases for the TS engine: inputs plus the expected estimate, quantiles and P(admit).
     Deterministic: candidates sorted by key, picked at evenly spaced positions."""
@@ -729,11 +923,12 @@ def golden_document(
         pool_key = PoolKey(group, apt, str(pred.confidence))
         level = resolve_pool(pools, pool_key)
         quantiles = pools[level].quantiles
+        sigma = shift.sigma(group) if shift else 0.0
         estimate = float(pred.estimate)  # type: ignore[arg-type]
         probes = []
         for d in PROBE_OFFSETS:
             z = round(estimate + d, 4)
-            p = p_admit(z - estimate, quantiles)
+            p = p_admit_shift(z - estimate, quantiles, sigma)
             probes.append({"z": z, "p": round(p, GOLDEN_DECIMALS), "label": label_for(p)})
         s = ctx.past.series.get(key)
         out.append(
@@ -760,6 +955,7 @@ def golden_document(
                 },
                 "pool": level,
                 "quantiles": list(quantiles),
+                "sigma": sigma,
                 "probes": probes,
             }
         )
@@ -769,6 +965,7 @@ def golden_document(
             "target_year": target,
             "p_clamp": [P_MIN, P_MAX],
             "label_thresholds": dict(LABEL_THRESHOLDS),
+            "stream_shift": shift is not None,
         },
         "cases": out,
     }
@@ -860,12 +1057,26 @@ def next_year(year: str) -> str:
 @dataclass
 class Run:
     results: dict[str, EstimatorResult]
-    chosen: EstimatorResult
+    chosen: EstimatorResult  # the version written to params.json
     naive: EstimatorResult
     met_band: bool
     missing: dict[str, int]
     flips: dict[str, dict[str, int]]
     target: str
+    current: EstimatorResult  # chosen estimator, no stream shift
+    shifted: EstimatorResult  # chosen estimator with the stream shift
+    shift_kept: bool
+    worst_group: str
+    shift_check: dict[str, dict[str, object]]
+
+
+def _shift_summary(result: EstimatorResult) -> dict[str, object]:
+    t = result.tuning.summary()
+    return {
+        "brier": t["brier"],
+        "cov80": t["cov80"],
+        "groups": group_cov80(result.tuning_scored),
+    }
 
 
 def run_backtest(inputs: Inputs) -> Run:
@@ -880,14 +1091,23 @@ def run_backtest(inputs: Inputs) -> Run:
         for k, r in results.items()
     ]
     chosen_key, met = choose_estimator(rows)
+    current = results[chosen_key]
+    shifted = evaluate_shift(by_origin, current.cfg)
+    check = {"current": _shift_summary(current), "stream_shift": _shift_summary(shifted)}
+    kept, worst = keep_stream_shift(check["current"], check["stream_shift"])
     return Run(
         results=results,
-        chosen=results[chosen_key],
+        chosen=shifted if kept else current,
         naive=results["naive"],
         met_band=met,
         missing=missing,
         flips=nqc_flips(ds),
         target=next_year(ds.years[-1]),
+        current=current,
+        shifted=shifted,
+        shift_kept=kept,
+        worst_group=worst,
+        shift_check=check,
     )
 
 
@@ -918,6 +1138,7 @@ def params_document(
         },
         "p_clamp": [P_MIN, P_MAX],
         "label_thresholds": dict(LABEL_THRESHOLDS),
+        "stream_shift": _shift_block(run),
         "selection": {
             "tuning_origins": list(TUNING_ORIGINS),
             "held_out": HELD_OUT,
@@ -931,6 +1152,36 @@ def params_document(
                 "held_out_cov80": _r(h["cov80"]),
             },
             "naive": {"tuning_mae": _r(nt["mae"]), "held_out_mae": _r(nh["mae"])},
+        },
+    }
+
+
+def _shift_block(run: Run) -> dict[str, object]:
+    shift = run.shifted.shift
+    assert shift is not None
+
+    def rounded(check: Mapping[str, object]) -> dict[str, object]:
+        groups: Mapping[str, float] = check["groups"]  # type: ignore[assignment]
+        return {
+            "brier": _r(check["brier"]),
+            "cov80": _r(check["cov80"]),
+            "groups_cov80": {g: _r(v) for g, v in groups.items()},
+        }
+
+    return {
+        "enabled": run.shift_kept,
+        "description": "P(admit) = E_S[F_e(z - estimate - S)], S ~ Normal(0, sigma_g^2), "
+        "by 9-node Gauss-Hermite quadrature: sum_k weights[k] * F_e(x - sigma_g * nodes[k])",
+        "shrinkage": SHIFT_SHRINK,
+        "shift_confidences": list(SHIFT_CONFIDENCES),
+        "sigma": dict(shift.sigmas),
+        "sigma_all": shift.sigma_all,
+        "quadrature": {"nodes": list(GH_NODES), "weights": list(GH_WEIGHTS)},
+        "evaluation": {
+            "current": rounded(run.shift_check["current"]),
+            "stream_shift": rounded(run.shift_check["stream_shift"]),
+            "kept": run.shift_kept,
+            "worst_group": run.worst_group,
         },
     }
 
@@ -949,7 +1200,13 @@ def main() -> None:
     )
     PARAMS_JSON.write_text(dumps(params), encoding="utf-8", newline="\n")
     GOLDEN_JSON.parent.mkdir(parents=True, exist_ok=True)
-    golden = golden_document(inputs.dataset, run.chosen.cfg, run.chosen.pools, run.target)
+    golden = golden_document(
+        inputs.dataset,
+        run.chosen.cfg,
+        run.chosen.pools,
+        run.target,
+        shift=run.shifted.shift if run.shift_kept else None,
+    )
     GOLDEN_JSON.write_text(dumps(golden), encoding="utf-8", newline="\n")
     from ugc_pipeline.backtest_report import report_markdown
 
@@ -957,7 +1214,8 @@ def main() -> None:
     t, h = run.chosen.tuning.summary(), run.chosen.held_out.summary()
     print(
         f"chosen {run.chosen.cfg.key}: tuning MAE {t['mae']:.4f} cov80 {t['cov80']:.3f}; "
-        f"held-out MAE {h['mae']:.4f} cov80 {h['cov80']:.3f}; band met: {run.met_band}"
+        f"held-out MAE {h['mae']:.4f} cov80 {h['cov80']:.3f}; band met: {run.met_band}; "
+        f"stream shift kept: {run.shift_kept} (worst group {run.worst_group})"
     )
 
 

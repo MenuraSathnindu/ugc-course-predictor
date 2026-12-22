@@ -10,28 +10,39 @@ from dataclasses import replace
 import pytest
 
 from ugc_pipeline.backtest import (
+    GH_NODES,
+    GH_WEIGHTS,
     GRID,
     HELD_OUT,
     MIN_POOL,
     P_MAX,
     P_MIN,
+    SHIFT_NOTE,
     TUNING_ORIGINS,
     Context,
     EstimatorConfig,
     Obs,
     PoolKey,
+    Scored,
     SeriesKey,
+    StreamShift,
     build_dataset,
     build_pools,
     choose_estimator,
     data_version,
     dumps,
     golden_document,
+    keep_stream_shift,
     label_for,
     load_inputs,
+    mixture_cdf,
+    mixture_quantile,
     own_estimate,
     p_admit,
+    p_admit_shift,
     resolve_pool,
+    shock_sigmas,
+    stream_shifts,
 )
 from ugc_pipeline.reference import REPO_ROOT
 
@@ -360,7 +371,10 @@ def test_committed_outputs_match_a_regeneration() -> None:
     golden = GOLDEN_JSON.read_text(encoding="utf-8")
     cfg = EstimatorConfig.from_json(params["estimator"])
     pools = _pools_from_params(params)
-    regenerated = dumps(golden_document(inputs.dataset, cfg, pools, target=params["target_year"]))
+    shift = StreamShift.from_params(params)
+    regenerated = dumps(
+        golden_document(inputs.dataset, cfg, pools, target=params["target_year"], shift=shift)
+    )
     assert golden == regenerated
 
 
@@ -407,3 +421,152 @@ def test_backtest_report_exists() -> None:
     text = BACKTEST_MD.read_text(encoding="utf-8")
     assert "Held-out 2025/26" in text
     assert "Safe" in text
+    assert (
+        "Engineering Technology cut-offs rose ~0.15 in each of 2024/25 and 2025/26; "
+        "ET estimates may run low while this trend continues."
+    ) in text
+
+
+# --- stream-wide year shift ---------------------------------------------------------------
+
+
+def test_quadrature_is_a_fixed_9_node_standard_normal_rule() -> None:
+    assert len(GH_NODES) == len(GH_WEIGHTS) == 9
+    assert sum(GH_WEIGHTS) == pytest.approx(1.0, abs=1e-14)
+    assert sum(w * n for n, w in zip(GH_NODES, GH_WEIGHTS, strict=True)) == pytest.approx(
+        0.0, abs=1e-14
+    )
+    assert sum(w * n * n for n, w in zip(GH_NODES, GH_WEIGHTS, strict=True)) == pytest.approx(1.0)
+    assert list(GH_NODES) == sorted(GH_NODES)
+
+
+def test_shift_p_is_deterministic() -> None:
+    q = _quantiles(random.Random(5))
+    xs = [i / 100 for i in range(-200, 201)]
+    first = [p_admit_shift(x, q, 0.17) for x in xs]
+    again = [p_admit_shift(x, q, 0.17) for x in xs]
+    assert first == again
+
+
+@pytest.mark.parametrize("sigma", [0.0, 0.05, 0.3, 1.0])
+def test_shift_p_is_monotonic_in_z(sigma: float) -> None:
+    rng = random.Random(6)
+    for _ in range(5):
+        q = _quantiles(rng)
+        ps = [p_admit_shift(i / 500, q, sigma) for i in range(-2500, 2501)]
+        assert all(a <= b for a, b in itertools.pairwise(ps))
+
+
+@pytest.mark.parametrize("sigma", [0.0, 0.05, 0.3, 1.0])
+def test_shift_p_is_never_exactly_0_or_1(sigma: float) -> None:
+    q = _quantiles(random.Random(8))
+    for x in (-1e9, -50.0, -3.0, q[0], 0.0, q[-1], 3.0, 50.0, 1e9):
+        p = p_admit_shift(x, q, sigma)
+        assert P_MIN <= p <= P_MAX
+        assert 0.0 < p < 1.0
+
+
+def test_sigma_zero_reproduces_the_current_p_exactly() -> None:
+    rng = random.Random(9)
+    for _ in range(10):
+        q = _quantiles(rng)
+        for i in range(-1500, 1501):
+            x = i / 1000
+            assert p_admit_shift(x, q, 0.0) == p_admit(x, q)
+
+
+def test_mixture_quantile_inverts_the_mixture_cdf() -> None:
+    q = _quantiles(random.Random(10))
+    for k in (10, 25, 75, 90):
+        assert mixture_quantile(k / 100, q, 0.0) == q[k - 1]
+        x = mixture_quantile(k / 100, q, 0.2)
+        # generalized inverse: the CDF jumps where quantiles tie, so test both sides
+        assert mixture_cdf(x, q, 0.2) >= k / 100 - 1e-12
+        assert mixture_cdf(x - 1e-7, q, 0.2) <= k / 100
+        assert mixture_quantile(k / 100, q, 0.2) == x  # deterministic
+    smooth = [i / 100 - 0.5 for i in range(1, 100)]  # no ties: the CDF is continuous
+    for k in (10, 25, 75, 90):
+        x = mixture_quantile(k / 100, smooth, 0.2)
+        assert mixture_cdf(x, smooth, 0.2) == pytest.approx(k / 100, abs=1e-9)
+
+
+def test_mixture_widens_the_interval() -> None:
+    q = [i / 100 - 0.5 for i in range(1, 100)]
+    lo0, hi0 = mixture_quantile(0.1, q, 0.0), mixture_quantile(0.9, q, 0.0)
+    lo, hi = mixture_quantile(0.1, q, 0.2), mixture_quantile(0.9, q, 0.2)
+    assert lo < lo0
+    assert hi > hi0
+
+
+def _scored(group: str, year: str, residual: float, confidence: str) -> Scored:
+    key = SeriesKey("c", "u", None, "d")
+    return Scored(
+        key=key,
+        year=year,
+        actual=1.0 + residual,
+        estimate=1.0,
+        confidence=confidence,
+        method="own" if confidence != "low" else "f1",
+        pool_key=PoolKey(group, aptitude=False, confidence=confidence),
+        star=False,
+        edd=False,
+        aptitude=False,
+        stream_group=group,
+    )
+
+
+def test_stream_shift_is_the_mean_residual_of_high_and_medium_targets() -> None:
+    scored = [
+        _scored("BIO", "t1", 0.1, "high"),
+        _scored("BIO", "t1", 0.3, "medium"),
+        _scored("BIO", "t1", 5.0, "low"),  # ignored
+        _scored("ARTS", "t1", -0.2, "high"),
+        _scored("ARTS", "t2", 0.4, "high"),
+        _scored("OTHER", "t2", 9.0, "low"),  # no high/medium target: no shift
+    ]
+    shifts = stream_shifts(scored)
+    assert shifts == {
+        ("ARTS", "t1"): pytest.approx(-0.2),
+        ("ARTS", "t2"): pytest.approx(0.4),
+        ("BIO", "t1"): pytest.approx(0.2),
+    }
+
+
+def test_shock_sigma_is_the_rms_shrunk_halfway_to_the_overall_rms() -> None:
+    shifts = {("A", "t1"): 0.1, ("A", "t2"): -0.1, ("B", "t1"): 0.3, ("B", "t2"): 0.3}
+    sigmas, sigma_all = shock_sigmas(shifts)
+    assert sigma_all == pytest.approx(0.05**0.5)
+    assert sigmas["A"] == pytest.approx(0.5 * 0.1 + 0.5 * 0.05**0.5)
+    assert sigmas["B"] == pytest.approx(0.5 * 0.3 + 0.5 * 0.05**0.5)  # drift counts
+
+
+def test_stream_shift_lookup_falls_back_to_the_overall_sigma() -> None:
+    shift = StreamShift(sigmas={"BIO": 0.1}, sigma_all=0.2)
+    assert shift.sigma("BIO") == 0.1
+    assert shift.sigma("UNKNOWN") == 0.2
+
+
+def test_keep_rule_needs_brier_and_coverage_overall_and_in_the_worst_group() -> None:
+    current = {"brier": 0.15, "cov80": 0.74, "groups": {"A": 0.79, "B": 0.60}}
+    better = {"brier": 0.149, "cov80": 0.78, "groups": {"A": 0.81, "B": 0.70}}
+    assert keep_stream_shift(current, better) == (True, "B")
+    worse_brier = {**better, "brier": 0.151}
+    assert keep_stream_shift(current, worse_brier)[0] is False
+    worse_cov = {**better, "cov80": 0.87}  # |0.87-0.8| > |0.74-0.8|
+    assert keep_stream_shift(current, worse_cov)[0] is False
+    worse_group = {**better, "groups": {"A": 0.80, "B": 0.55}}
+    assert keep_stream_shift(current, worse_group)[0] is False
+
+
+def test_params_record_the_stream_shift() -> None:
+    params = json.loads(PARAMS_JSON.read_text(encoding="utf-8"))
+    block = params["stream_shift"]
+    assert isinstance(block["enabled"], bool)
+    assert block["shrinkage"] == 0.5
+    assert len(block["quadrature"]["nodes"]) == 9
+    assert len(block["quadrature"]["weights"]) == 9
+    assert block["sigma_all"] >= 0
+    assert all(v >= 0 for v in block["sigma"].values())
+    assert set(block["evaluation"]) >= {"current", "stream_shift", "kept", "worst_group"}
+    if block["enabled"]:
+        assert SHIFT_NOTE in BACKTEST_MD.read_text(encoding="utf-8")
