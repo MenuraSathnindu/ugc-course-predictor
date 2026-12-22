@@ -210,3 +210,28 @@ def test_sources_cite_every_clause_of_a_code() -> None:
     assert intake_sources(clauses)["068"] == "§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.46"
     assert intake_sources(clauses)["069"] == "§2.2.1.1 (8), PDF p.45"
     assert media_sources(clauses)["068"] == intake_sources(clauses)["068"]
+
+
+def test_prerequisite_passage_stops_at_the_programme_description() -> None:
+    # 2025/26 §2.2.1.2 (112) and §2.2.2.5 (022): the medium sentence and the degree names
+    # after the eligibility text are not subject prerequisites.
+    social_work = _clause(
+        "2.2.1.2",
+        ["112"],
+        [
+            "Candidates must have three subjects selected according to the conditions.",
+            "Duration of the degree programme is 04 years. The medium of instructions is",
+            "English.",
+        ],
+    )
+    tv = _clause(
+        "2.2.2.5",
+        ["022"],
+        [
+            "Candidates having offered any three subjects are eligible.",
+            "Names of the universities and the degree programmes available:",
+            "Bachelor of Business Management Honours in Accounting & Finance",
+        ],
+    )
+    rows, _ = course_streams([social_work, tv], "2099/2100")
+    assert {r.has_subject_prerequisite for r in rows} == {False}
