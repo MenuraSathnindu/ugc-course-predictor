@@ -24,5 +24,5 @@ test('a student gets estimated options and builds a list', async ({ page }) => {
   await cards.first().getByRole('button', { name: 'Add to my list' }).click()
   await page.getByRole('link', { name: /My list \(1\)/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'My preference list' })).toBeVisible()
-  await expect(page.getByText(/No placement:/)).toBeVisible()
+  await expect(page.getByText(/No placement:/).first()).toBeVisible()
 })

@@ -21,7 +21,7 @@ test('no network request contains the Z-score, and all requests stay on this ori
   await expect(cards.first()).toBeVisible()
   await cards.first().getByRole('button', { name: 'Add to my list' }).click()
   await page.getByRole('link', { name: /My list \(1\)/ }).click()
-  await expect(page.getByText(/No placement:/)).toBeVisible()
+  await expect(page.getByText(/No placement:/).first()).toBeVisible()
   await page.goto('/#/about')
   await page.reload()
   await page.waitForLoadState('networkidle')
