@@ -28,6 +28,7 @@ from ugc_pipeline.extract_pdf import PROCESSED_DIR, RAW_DIR, REPORTS_DIR
 from ugc_pipeline.ingest_reference import CUTOFF_SCHEMA, OUTPUT_COLUMNS
 from ugc_pipeline.ingest_reference import OUTPUT_PARQUET as REFERENCE_PARQUET
 from ugc_pipeline.reference import REPO_ROOT
+from ugc_pipeline.stream_quota import write_series
 
 CUTOFFS_PARQUET = PROCESSED_DIR / "cutoffs.parquet"
 MAPPINGS_DIR = REPO_ROOT / "mappings"
@@ -345,6 +346,7 @@ def run(
 
 def main() -> None:
     cutoffs = run()
+    write_series(cutoffs)
     print(
         f"{len(cutoffs):,} rows, years {sorted(cutoffs['academic_year'].unique())} "
         f"-> {CUTOFFS_PARQUET.relative_to(REPO_ROOT)}"

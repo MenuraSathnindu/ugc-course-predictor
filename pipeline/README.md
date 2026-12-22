@@ -79,6 +79,11 @@ newest Handbook), `course_id` / `university_id` in `mappings/`, and
   and keeps the Handbook clause and page. Codes still undecided go in
   `mappings/eligibility_uncertain.csv` (`eligibility_uncertain = true`); a code cannot be
   in both files.
+- `data/reference/stream_quota_series.csv` (written by `build_dataset`) gives the
+  streams of each split series: the members in `stream_quota_members.csv`, where the
+  member `*REST*` (used by `OTHER`) means every stream of the course in
+  `course_stream.csv` except those of its other series. A rule that leaves no stream, or
+  a label without members, stops the build.
 - `course_proposed_intake` is the **course-level** total printed in section 2.2 for the
   course code, repeated on every Uni-Code of that course. It is **not** the intake of
   one university. It is empty where a code has no single printed total (e.g. Music 068,

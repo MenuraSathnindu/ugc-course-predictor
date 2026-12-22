@@ -24,10 +24,14 @@ description: Use when writing, changing or debugging the course prediction engin
 - **Stream quotas:** some Uni-Codes split their intake by A/L stream and publish one
   cut-off series per stream (e.g. 021L ARTS (SAB): `ARTS` and `COMMERCE`; 022R/022W
   `COMMERCE` and `ANY`; 027D `BIO` and `OTHER`; 107L `BIO+PHYS` and `COMMERCE`). Those
-  rows carry `stream_quota` (null elsewhere). `data/reference/stream_quota_members.csv`
-  maps each label to the streams it admits (`ANY` = all streams, `BIO+PHYS` = BIO and
-  PHYS, `OTHER` = PHYS and OTHER for MIT). A student is eligible for **every** series
-  whose members include their stream. If more than one matches (e.g. a Commerce student
+  rows carry `stream_quota` (null elsewhere). `data/reference/stream_quota_series.csv`
+  (built from `stream_quota_members.csv`) lists the streams each series admits, per
+  course: `ANY` = all streams, `BIO+PHYS` = BIO and PHYS, and `OTHER` is the rule
+  `*REST*` = every stream the course admits in `course_stream.csv` except those of its
+  other series (MIT 027: `BIO` → BIO, `OTHER` → PHYS and OTHER; Handbook §2.2.8.2 "the
+  remaining will be selected from other relevant subject combinations"). Read the
+  resolved table; never re-derive `*REST*` in the engine. A student is eligible for
+  **every** series whose members include their stream. If more than one matches (e.g. a Commerce student
   for Management Studies (TV) A `COMMERCE` and B `ANY`), compute the probability for
   each and use the **higher** one, and say in the result which series it came from.
   Reason: the quota is a reserved minimum, not a cap — Handbook 2025/26 §2.2.2.5 (PDF
