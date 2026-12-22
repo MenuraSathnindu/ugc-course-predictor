@@ -24,10 +24,17 @@ description: Use when writing, changing or debugging the course prediction engin
 - **Stream quotas:** some Uni-Codes split their intake by A/L stream and publish one
   cut-off series per stream (e.g. 021L ARTS (SAB): `ARTS` and `COMMERCE`; 022R/022W
   `COMMERCE` and `ANY`; 027D `BIO` and `OTHER`; 107L `BIO+PHYS` and `COMMERCE`). Those
-  rows carry `stream_quota` (null elsewhere). When a Uni-Code has `stream_quota` series,
-  **use the series that matches the student's stream**: an exact match first, then a
-  `+`-joined value containing it (`BIO+PHYS`), then `ANY`, then `OTHER`. Never mix the
-  two series or average them; if none applies, return `null` with a reason.
+  rows carry `stream_quota` (null elsewhere). `data/reference/stream_quota_members.csv`
+  maps each label to the streams it admits (`ANY` = all streams, `BIO+PHYS` = BIO and
+  PHYS, `OTHER` = PHYS and OTHER for MIT). A student is eligible for **every** series
+  whose members include their stream. If more than one matches (e.g. a Commerce student
+  for Management Studies (TV) A `COMMERCE` and B `ANY`), compute the probability for
+  each and use the **higher** one, and say in the result which series it came from.
+  Reason: the quota is a reserved minimum, not a cap — Handbook 2025/26 §2.2.2.5 (PDF
+  p.53): "at least 60% of the intake to the University of Vavuniya … and at least 40%
+  … Trincomalee Campus" come from the Commerce Stream, while the rest is open to any
+  subject combination, so a Commerce student competes for both. Never average or merge
+  two series; if no series matches, return `null` with a reason.
 - History series are per (course key, stream_quota, district, syllabus). Gaps (for
   example 2017/18 before it was added, or a course's first year) are missing years, not
   NQC.
