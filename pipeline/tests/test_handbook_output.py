@@ -45,6 +45,7 @@ STREAM_COLUMNS = [
     "has_subject_prerequisite",
     "clause",
     "source_page",
+    "eligibility_uncertain",
 ]
 STREAMS = {"ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST", "OTHER"}
 
@@ -99,6 +100,14 @@ def test_course_stream_schema(streams: pd.DataFrame) -> None:
     assert set(streams["has_subject_prerequisite"].unique()) <= {True, False}
     assert streams["clause"].str.startswith("2.2.").all()
     assert not streams.duplicated(["course_code", "stream"]).any()
+
+
+def test_uncertain_eligibility_is_flagged_for_029_and_118(streams: pd.DataFrame) -> None:
+    # Maintainer decision in PR #3: streams of 029 and 118 are unresolved; the app shows
+    # them to every stream with a warning (mappings/eligibility_uncertain.csv).
+    assert set(streams["eligibility_uncertain"].unique()) <= {True, False}
+    flagged = set(streams.loc[streams["eligibility_uncertain"], "course_code"])
+    assert flagged == {"029", "118"}
 
 
 def test_every_2025_26_pair_has_exactly_one_uni_code(cutoffs: pd.DataFrame) -> None:
