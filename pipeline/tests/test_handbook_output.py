@@ -9,6 +9,7 @@ from ugc_pipeline.reference import REPO_ROOT, load_districts
 
 REFERENCE = REPO_ROOT / "data" / "reference"
 REPORTS = REPO_ROOT / "data" / "reports"
+MAPPINGS = REPO_ROOT / "mappings"
 UNICODES = REFERENCE / "unicodes.csv"
 COURSE_STREAM = REFERENCE / "course_stream.csv"
 CUTOFFS = REPO_ROOT / "data" / "processed" / "cutoffs.parquet"
@@ -102,12 +103,28 @@ def test_course_stream_schema(streams: pd.DataFrame) -> None:
     assert not streams.duplicated(["course_code", "stream"]).any()
 
 
-def test_uncertain_eligibility_is_flagged_for_029_and_118(streams: pd.DataFrame) -> None:
-    # Maintainer decision in PR #3: streams of 029 and 118 are unresolved; the app shows
-    # them to every stream with a warning (mappings/eligibility_uncertain.csv).
+def test_uncertain_eligibility_flags_only_codes_in_the_mapping(streams: pd.DataFrame) -> None:
+    # The maintainer lists unsettled codes in mappings/eligibility_uncertain.csv; the app
+    # shows them to every stream with a warning.
+    uncertain = pd.read_csv(MAPPINGS / "eligibility_uncertain.csv", dtype=str)
+    assert list(uncertain.columns) == ["course_code", "reason", "decided"]
     assert set(streams["eligibility_uncertain"].unique()) <= {True, False}
     flagged = set(streams.loc[streams["eligibility_uncertain"], "course_code"])
-    assert flagged == {"029", "118"}
+    assert flagged == set(uncertain["course_code"]) == {"118"}
+
+
+def test_029_communication_studies_is_open_to_every_stream(streams: pd.DataFrame) -> None:
+    # Maintainer decision in PR #3 (mappings/course_stream_decisions.csv).
+    rows = streams[streams["course_code"] == "029"]
+    assert set(rows["stream"]) == STREAMS
+    assert len(rows) == len(STREAMS)
+    assert rows["has_subject_prerequisite"].all()
+    assert not rows["eligibility_uncertain"].any()
+    assert set(rows["rule_note"]) == {
+        "§2.2.1.1(3): any stream; one A/L subject must be a C in Sinhala, Tamil or English; "
+        "C in English at O/L (English medium)"
+    }
+    assert set(rows["clause"].astype(str)) == {"2.2.1.1"}
 
 
 def test_every_2025_26_pair_has_exactly_one_uni_code(cutoffs: pd.DataFrame) -> None:
