@@ -50,6 +50,20 @@ describe('eligibility by stream (course_stream + stream_quota_series)', () => {
     }
   })
 
+  it('students choose one of the six A/L streams (no "Other" stream)', () => {
+    expect([...STREAMS]).toEqual(['ARTS', 'COMMERCE', 'BIO', 'PHYS', 'ET', 'BST'])
+  })
+
+  it('Handbook 2.2.8 courses (e.g. IT, Law) show for every stream with the subject note', () => {
+    for (const code of ['026G', '025A', '011G']) {
+      for (const s of STREAMS) {
+        expect(eligibility(course(code), s).shown).toBe(true)
+        const p = predictCourse(engine, course(code), student(s))
+        expect(p.notes.map((n) => n.key)).toContain('subjectPrerequisite')
+      }
+    }
+  })
+
   it('118 shows for BIO and PHYS only', () => {
     const shown = STREAMS.filter((s) => eligibility(course('118D'), s).shown)
     expect(shown).toEqual(['BIO', 'PHYS'])
@@ -74,7 +88,7 @@ describe('eligibility by stream (course_stream + stream_quota_series)', () => {
       course_id: 'no-such-course',
       has_history: false,
     }
-    const p = predictCourse(engine, fresh, student('OTHER'))
+    const p = predictCourse(engine, fresh, student('PHYS'))
     expect(p.status).toBe('no_history')
     expect(p.p).toBeNull()
     expect(p.reason).toBeTruthy()

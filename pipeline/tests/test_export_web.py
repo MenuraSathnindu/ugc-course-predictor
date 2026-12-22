@@ -20,7 +20,7 @@ from ugc_pipeline.backtest import (
 from ugc_pipeline.export_web import (
     FIXTURES_DIR,
     MAX_GZIP_BYTES,
-    STREAMS,
+    STUDENT_STREAMS,
     WEB_DATA_DIR,
     build_web_data,
 )
@@ -108,14 +108,15 @@ def test_course_records_carry_the_handbook_fields(courses: dict[str, dict]) -> N
         "media",
         "proposed_intake",
         "has_history",
+        "open_to_all_streams",
         "source",
     }
     for c in courses.values():
         assert set(c) == keys, c["uni_code"]
         assert c["streams"], c["uni_code"]
-        assert all(s in STREAMS for s in c["streams"])
+        assert all(s in STUDENT_STREAMS for s in c["streams"])
         assert c["series"], c["uni_code"]
-        union = sorted({s for se in c["series"] for s in se["streams"]}, key=STREAMS.index)
+        union = sorted({s for se in c["series"] for s in se["streams"]}, key=STUDENT_STREAMS.index)
         assert c["streams"] == union, c["uni_code"]
     assert courses["020S"]["aptitude_test"] is True
     assert courses["020S"]["media"] == ["Sinhala"]
@@ -126,9 +127,9 @@ def test_course_records_carry_the_handbook_fields(courses: dict[str, dict]) -> N
 
 def test_split_courses_list_one_series_per_stream_quota(courses: dict[str, dict]) -> None:
     tv = {s["stream_quota"]: s["streams"] for s in courses["022R"]["series"]}
-    assert tv == {"ANY": list(STREAMS), "COMMERCE": ["COMMERCE"]}
+    assert tv == {"ANY": list(STUDENT_STREAMS), "COMMERCE": ["COMMERCE"]}
     mit = {s["stream_quota"]: s["streams"] for s in courses["027D"]["series"]}
-    assert mit == {"BIO": ["BIO"], "OTHER": ["PHYS", "OTHER"]}
+    assert mit == {"BIO": ["BIO"], "OTHER": ["PHYS"]}  # OTHER is not a student stream
     fbm = {s["stream_quota"]: s["streams"] for s in courses["107L"]["series"]}
     assert fbm == {"BIO+PHYS": ["BIO", "PHYS"], "COMMERCE": ["COMMERCE"]}
     plain = courses["001A"]["series"]
@@ -136,7 +137,7 @@ def test_split_courses_list_one_series_per_stream_quota(courses: dict[str, dict]
 
 
 def test_course_eligibility_from_course_stream(courses: dict[str, dict]) -> None:
-    assert courses["029W"]["streams"] == list(STREAMS)
+    assert courses["029W"]["streams"] == list(STUDENT_STREAMS)
     assert courses["029W"]["has_subject_prerequisite"] is True
     assert courses["118D"]["streams"] == ["BIO", "PHYS"]
 
@@ -252,3 +253,26 @@ def test_estimates_fixture_covers_every_fallback_method() -> None:
     methods = {row["method"] for row in doc["estimates"]}
     assert {"own", "f1", "f2", "f3"} <= methods
     assert sum(r["method"] == "own" for r in doc["estimates"]) == 300
+
+
+# --- Handbook section 2.2.8: courses open to students from different streams -----------------
+
+
+def test_students_choose_one_of_six_streams() -> None:
+    assert STUDENT_STREAMS == ("ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST")
+    streams = _load("streams.json")["streams"]
+    assert [s["id"] for s in streams] == list(STUDENT_STREAMS)
+
+
+def test_section_2_2_8_courses_are_shown_to_every_stream(courses: dict[str, dict]) -> None:
+    """OTHER in course_stream marks a 2.2.8 course (eligibility by subjects, not stream):
+    the course is shown to all six streams, flagged so the app shows the subject badge."""
+    for code in ("026G", "011G", "025A", "066U", "131C", "029W", "141D"):
+        assert courses[code]["streams"] == list(STUDENT_STREAMS), code
+        assert courses[code]["open_to_all_streams"] is True, code
+    for code in ("001A", "118D", "012T", "022R", "027D", "107L"):
+        assert courses[code]["open_to_all_streams"] is False, code
+    assert courses["118D"]["streams"] == ["BIO", "PHYS"]
+    for c in courses.values():
+        assert "OTHER" not in c["streams"], c["uni_code"]
+        assert all("OTHER" not in se["streams"] for se in c["series"]), c["uni_code"]
