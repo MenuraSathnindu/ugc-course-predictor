@@ -33,7 +33,7 @@ description: Use when writing, changing or debugging the course prediction engin
   (built from `stream_quota_members.csv`) lists the streams each series admits, per
   course: `ANY` = all streams, `BIO+PHYS` = BIO and PHYS, and `OTHER` is the rule
   `*REST*` = every stream the course admits in `course_stream.csv` except those of its
-  other series (MIT 027: `BIO` → BIO, `OTHER` → PHYS and OTHER; Handbook §2.2.8.2 "the
+  other series (MIT 027: `BIO` → BIO, `OTHER` → PHYS; Handbook §2.2.8.2 "the
   remaining will be selected from other relevant subject combinations"). Read the
   resolved table; never re-derive `*REST*` in the engine. A student is eligible for
   **every** series whose members include their stream. If more than one matches (e.g. a Commerce student
@@ -51,6 +51,13 @@ description: Use when writing, changing or debugging the course prediction engin
   course code (first 3 digits of the Uni-Code). `has_subject_prerequisite = true` means
   the Handbook names specific A/L subjects: show a "check subject requirements" badge
   (i18n key) rather than deciding eligibility from the stream alone.
+- **Students choose one of six streams** (ARTS, COMMERCE, BIO, PHYS, ET, BST); there is no
+  "Other" stream in the Handbook. `OTHER` in `course_stream.csv` marks a §2.2.8 course
+  ("courses of study for which students from different subject streams are eligible").
+  The web export (`export_web.py`) shows every such course to **all six** streams with
+  `open_to_all_streams = true`, which always adds the subject-requirements note; in a
+  split course `OTHER` is dropped from the series' streams (MIT's `OTHER` series serves
+  PHYS). `course_stream.csv` keeps `OTHER`; stream groups and pools are unchanged.
 - **Uncertain eligibility:** rows with `eligibility_uncertain = true` (codes listed in
   `mappings/eligibility_uncertain.csv`) have streams the maintainer has not settled. Show these courses to **every** stream with a "check
   eligibility in the UGC Handbook" warning (i18n key); never hide them silently and
@@ -150,6 +157,16 @@ null). The output carries `approximate: true`.
 
 **The clamp is a display rule for walk outputs**: slot probabilities and P(none) can be
 0 or 1, and `formatP` shows them as "<1%" / ">99%", never "0%" or "100%".
+
+## In the app
+
+- `pastCutoffs(engine, key, n)` gives the last n published years before the target year
+  for one series as `value` / `nqc` (null, never 0) / `not_offered`, and `cutoffDistance`
+  the signed gap to a published cut-off; the UI shows "0.12 above the 2025/26 cut-off".
+- The engine runs in a Web Worker (`web/src/data/engine.worker.ts`; building it takes
+  ~120 ms unthrottled). The UI asks a `Predictor` for results and walks; the request
+  handler `respond()` in `web/src/data/protocol.ts` is pure and tested. The UI never
+  computes probabilities itself.
 
 ## Testing
 

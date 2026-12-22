@@ -8,6 +8,7 @@ import type {
   SeriesData,
   SeriesKey,
   SeriesRow,
+  ZCell,
 } from './types'
 
 type History = [year: string, z: number][]
@@ -29,6 +30,9 @@ export interface EstimateContext {
   byCqd: Map<string, Map<string, Map<string, number>>>
   byCourse: Map<string, Map<string, number[]>>
   offsets: Map<string, number>
+  /** Published years before `before`, and each series' cells in those years. */
+  years: string[]
+  cells: Map<string, ZCell[]>
 }
 
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
@@ -77,6 +81,8 @@ export function buildContext(data: SeriesData, before: string): EstimateContext 
     byCqd: new Map(),
     byCourse: new Map(),
     offsets: new Map(),
+    years: data.years.filter((y) => y < before),
+    cells: new Map(),
   }
   const rows = [...data.rows].sort((a, b) => cmp(rowSortKey(a), rowSortKey(b)))
   const groups = new Map<string, Map<string, number>>()
@@ -95,28 +101,32 @@ export function buildContext(data: SeriesData, before: string): EstimateContext 
     const k = keyString(key)
     const info = { key, aptitude, allIslandMerit: star, streamGroup: group }
     ctx.series.set(k, info)
+    ctx.cells.set(k, zs.slice(0, ctx.years.length))
     if (!ctx.firstSibling.has(`${course}|${quota ?? ''}`)) {
       ctx.firstSibling.set(`${course}|${quota ?? ''}`, info)
     }
     const values: History = kept.filter(([, z]) => typeof z === 'number') as History
     ctx.own.set(k, values)
+    if (values.length === 0) continue
+    // Per-row lookups, hoisted out of the per-year loop (this loop dominates engine start-up).
+    const q = quota ?? ''
+    const cuq = getOrSet(ctx.byCuq, `${course}|${univ}|${q}`, () => new Map<string, number[]>())
+    const cqd = getOrSet(
+      getOrSet(
+        ctx.byCqd,
+        `${course}|${q}|${district}`,
+        () => new Map<string, Map<string, number>>(),
+      ),
+      univ,
+      () => new Map<string, number>(),
+    )
+    const byYear = getOrSet(ctx.byCourse, course, () => new Map<string, number[]>())
+    const groupPrefix = `${course}|${q}|${district}|`
     for (const [year, z] of values) {
-      getOrSet(
-        getOrSet(ctx.byCuq, `${course}|${univ}|${quota ?? ''}`, () => new Map()),
-        year,
-        () => [],
-      ).push(z)
-      getOrSet(
-        getOrSet(ctx.byCqd, `${course}|${quota ?? ''}|${district}`, () => new Map()),
-        univ,
-        () => new Map(),
-      ).set(year, z)
-      getOrSet(
-        getOrSet(ctx.byCourse, course, () => new Map()),
-        year,
-        () => [],
-      ).push(z)
-      getOrSet(groups, `${course}|${quota ?? ''}|${district}|${year}`, () => new Map()).set(univ, z)
+      getOrSet(cuq, year, () => []).push(z)
+      cqd.set(year, z)
+      getOrSet(byYear, year, () => []).push(z)
+      getOrSet(groups, groupPrefix + year, () => new Map()).set(univ, z)
     }
   }
   const diffs = new Map<string, number[]>()

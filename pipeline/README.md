@@ -113,7 +113,8 @@ uv run python -m ugc_pipeline.backtest
 ```
 
 Writes `web/public/data/params.json` (estimator, residual pools q1..q99, label
-thresholds, P clamp, `data_version` = sha256 of a canonical CSV of `cutoffs.parquet`),
+thresholds, P clamp, `data_version` = sha256 of a canonical CSV of `cutoffs.parquet`, and an
+`accuracy` block with the held-out numbers the app's About page shows),
 `web/src/engine/__fixtures__/golden.json` (20 cases for the TS engine) and
 `data/reports/backtest.md`. Rolling origins 2021/22–2024/25 tune the choice; 2025/26 is
 held out and only reported. Tuning-set coverage, Brier and labels are leave-one-origin-out.
@@ -132,7 +133,10 @@ Run it after the back-test. Writes, stamped with params.json's `data_version`:
   names, eligible streams and the cut-off series of split courses (resolved from
   `course_stream.csv` and `stream_quota_series.csv`), prerequisites, rule note,
   aptitude test, all-island merit, media, proposed intake, `has_history` and the
-  Handbook year and page;
+  Handbook year and page. Students pick one of six A/L streams: a Handbook §2.2.8 course
+  (`OTHER` in `course_stream.csv`, open to students from different streams) is listed for
+  all six with `open_to_all_streams: true`, and `OTHER` is dropped from split series
+  (MIT's `OTHER` series serves Physical Science);
 - `web/public/data/series.json`: every cut-off series (old-syllabus 2019/20 dropped),
   one row per line; z per year is a number, `null` (NQC) or `"-"` (not published);
 - `web/public/data/{districts,universities,streams}.json`;

@@ -1,12 +1,209 @@
 {
   "app": {
     "title": "UGC Course Predictor",
-    "tagline": "Estimate the state-university course you may be selected for, from your district, A/L stream and Z-score."
+    "homeLink": "UGC Course Predictor — home",
+    "tagline": "An unofficial estimate from past UGC cut-offs",
+    "skipLink": "Skip to content",
+    "loading": "Loading past cut-offs…",
+    "loadError": "Could not load the past cut-off data. Check your connection and try again.",
+    "retry": "Try again"
   },
   "estimateNotice": {
     "title": "Unofficial estimate",
-    "body": "This tool estimates your chances from past minimum Z-score cut-offs. It is not affiliated with or endorsed by the University Grants Commission (UGC), and past cut-offs do not guarantee future selection. Only the UGC makes selections.",
-    "linkPrefix": "Check official information at"
+    "body": "Estimate based on past UGC cut-offs. Not an official UGC decision. Cut-offs change every year.",
+    "linkPrefix": "Official information:"
+  },
+  "home": {
+    "heading": "Estimate your {{year}} university options",
+    "intro": "Enter your details to see which state-university courses you may be selected for, based on past cut-offs.",
+    "district": "District",
+    "districtPlaceholder": "Select your district",
+    "districtLoading": "Loading districts…",
+    "districtHelp": "How is my district decided?",
+    "stream": "A/L stream",
+    "streamPlaceholder": "Select your stream",
+    "zScore": "Z-score",
+    "zHint": "From -3.0000 to 3.0000, up to 4 decimal places",
+    "medium": "Medium (optional)",
+    "mediumNone": "Not specified",
+    "submit": "See my estimated options",
+    "privacy": "Your Z-score stays on this device. It is never sent anywhere.",
+    "errors": {
+      "district": "Choose your district",
+      "stream": "Choose your A/L stream",
+      "required": "Enter your Z-score",
+      "format": "Enter a number, like 1.2345",
+      "range": "A Z-score is between -3.0000 and 3.0000",
+      "decimals": "Use at most 4 decimal places"
+    }
+  },
+  "districtSheet": {
+    "title": "How is my district decided?",
+    "rule": "Your district is the district of the school where you studied longest during the 3 years before the A/L exam, if that was at least one year.",
+    "fallback": "If you studied less than a year in any one district, or were not enrolled in a school, your district is the district of your permanent residence.",
+    "source": "Paraphrased from the UGC Student Handbook 2025/26, §1.5, pp. 10–11. Read the Handbook for the full rule and the documents you need.",
+    "close": "Close"
+  },
+  "streams": {
+    "ARTS": "Arts",
+    "COMMERCE": "Commerce",
+    "BIO": "Biological Science",
+    "PHYS": "Physical Science",
+    "ET": "Engineering Technology",
+    "BST": "Biosystems Technology"
+  },
+  "media": {
+    "Sinhala": "Sinhala",
+    "Tamil": "Tamil",
+    "English": "English"
+  },
+  "labels": {
+    "Safe": "Safe",
+    "Likely": "Likely",
+    "Borderline": "Borderline",
+    "Reach": "Reach",
+    "Unlikely": "Unlikely"
+  },
+  "chip": {
+    "visible": "{{label}} · {{p}}",
+    "sr": "{{label}}, estimated {{p}} chance",
+    "notScored": "Not scored"
+  },
+  "percentSr": {
+    "less": "less than 1 percent",
+    "more": "more than 99 percent",
+    "value": "{{n}} percent"
+  },
+  "results": {
+    "heading": "Your estimated options",
+    "summary": "{{stream}} · {{district}} · Z-score {{z}}",
+    "edit": "Edit details",
+    "needInput": "Enter your district, A/L stream and Z-score first.",
+    "needInputLink": "Enter your details",
+    "listLabel": "Estimated options",
+    "noneLikely": "None of your courses is Safe to Reach, based on past cut-offs. The unlikely courses are below.",
+    "unlikelyHeading": "Unlikely this year, based on past cut-offs. Keep one in your list only if you'd accept it.",
+    "showUnlikely_one": "Show {{count}} unlikely course",
+    "showUnlikely_other": "Show {{count}} unlikely courses",
+    "hideUnlikely": "Hide unlikely courses",
+    "unlikelyList": "Unlikely courses",
+    "noHistoryHeading": "New course — no past cut-offs",
+    "noHistoryIntro": "These courses have no past cut-off for your district, so we cannot estimate a chance.",
+    "noMatches": "No courses match these filters."
+  },
+  "filters": {
+    "heading": "Filter",
+    "search": "Search courses or universities",
+    "searchPlaceholder": "Course, university or Uni-Code",
+    "label": "Label",
+    "labelCount": "{{label}} ({{count}})",
+    "university": "University",
+    "family": "Course",
+    "all": "All",
+    "more": "More filters",
+    "moreActive": "More filters ({{count}})",
+    "showing": "Showing {{shown}} of {{total}} courses",
+    "clear": "Clear filters"
+  },
+  "card": {
+    "uniCode": "Uni-Code {{code}}",
+    "above": "{{d}} above the {{year}} cut-off for your district",
+    "below": "{{d}} below the {{year}} cut-off for your district",
+    "aboveTiny": "Less than 0.01 above the {{year}} cut-off for your district",
+    "belowTiny": "Less than 0.01 below the {{year}} cut-off for your district",
+    "exactly": "Your Z-score is exactly at the {{year}} cut-off for your district",
+    "lastNqc": "No qualified candidates from your district in {{year}}",
+    "lastNotOffered": "No {{year}} cut-off for your district (not offered that year)",
+    "range": "{{year}} cut-off: probably between {{lo}} and {{hi}} (80% range)",
+    "series": "Cut-off series: {{quota}}",
+    "pastYears": "Past {{count}} years",
+    "add": "Add to my list",
+    "remove": "In my list — remove"
+  },
+  "quota": {
+    "ARTS": "Arts quota",
+    "COMMERCE": "Commerce quota",
+    "ANY": "Any stream quota",
+    "BIO": "Biological Science quota",
+    "OTHER": "Other subject combinations quota",
+    "BIO_PHYS": "Biological and Physical Science quota",
+    "unknown": "{{quota}} quota"
+  },
+  "past": {
+    "toggle": "Past cut-offs",
+    "caption": "Past cut-offs for your district",
+    "year": "Year",
+    "cutoff": "Cut-off",
+    "nqc": "No qualified candidates",
+    "notOffered": "Course not offered that year",
+    "srIntro": "Past cut-offs for your district:",
+    "srNqc": "no qualified candidates",
+    "srNotOffered": "course not offered that year",
+    "srYou": "Your Z-score: {{z}}."
+  },
+  "myList": {
+    "bar": "My list ({{count}})",
+    "view": "View"
+  },
+  "builder": {
+    "heading": "My preference list",
+    "approximate": "Approximate",
+    "adviceTitle": "UGC advice",
+    "advice": "The UGC Handbook says students are “strongly advised to apply for a maximum number of eligible courses of study with their preferences irrespective of their Z score and the previous years’ cut-off marks.”",
+    "adviceSource": "UGC Student Handbook 2025/26, §1.4, p. 10",
+    "how": "You are selected for the highest course in your list whose cut-off you clear. A course lower in your list never lowers your chance at one above it.",
+    "listLabel": "My preferences",
+    "placed": "Chance of being placed here: {{p}}",
+    "notEligible": "Skipped — not eligible for your stream",
+    "noHistory": "Skipped — no past cut-offs to estimate from",
+    "none": "No placement: {{p}}",
+    "approxNote": "Approximate: courses are treated as independent, except that cut-offs in a stream tend to move together in a year, which this allows for.",
+    "drag": "Drag to reorder {{name}}",
+    "up": "Move {{name}} up",
+    "down": "Move {{name}} down",
+    "remove": "Remove {{name}}",
+    "empty": "Your list is empty. Add courses from your results.",
+    "addMore": "Add courses from your results",
+    "dnd": {
+      "instructions": "To reorder, press space or enter on the handle, move with the arrow keys, then press space or enter again to drop. Press escape to cancel.",
+      "start": "Picked up {{name}}, position {{pos}} of {{total}}.",
+      "over": "{{name}} moved to position {{pos}} of {{total}}.",
+      "end": "{{name}} dropped at position {{pos}} of {{total}}.",
+      "cancel": "Reordering cancelled. {{name}} returned to position {{pos}}."
+    }
+  },
+  "about": {
+    "heading": "About & accuracy",
+    "howTitle": "How the estimate works",
+    "how1": "For each course you are eligible for, we take its past cut-offs for your district and estimate the {{year}} cut-off from them.",
+    "how2": "Your chance comes from how far past estimates missed the real cut-offs, including years when the cut-offs of a whole stream moved together.",
+    "how3": "Labels: Safe (90% or more), Likely (70–89%), Borderline (30–69%), Reach (10–29%), Unlikely (under 10%).",
+    "accuracyTitle": "How accurate was it?",
+    "accuracyIntro": "We tested the method on the real {{year}} cut-offs, using only the years before:",
+    "safe": "For courses marked Safe, {{n}} in 100 students were selected (in earlier test years, {{tuning}} in 100).",
+    "unlikely": "For courses marked Unlikely, {{n}} in 100 were selected.",
+    "coverage": "The 80% range held the real {{year}} cut-off {{n}} times in 100.",
+    "miss": "The typical miss was {{mae}} Z-score (the average gap between the estimate and the real cut-off).",
+    "etTitle": "Engineering Technology",
+    "et": "Engineering Technology cut-offs rose by about {{a}} in {{yearA}} and {{b}} in {{yearB}}. ET estimates may run low while this trend continues.",
+    "limitsTitle": "Limits",
+    "limit1": "Cut-offs depend on how many students apply, how well they do and how many places there are, so they change every year.",
+    "limit2": "New courses have no past cut-offs, so they are listed but not scored.",
+    "limit3": "We do not check your A/L subjects. Courses with subject requirements are marked; check them in the UGC Handbook.",
+    "limit4": "This is not an official UGC tool. Only the University Grants Commission selects students.",
+    "privacyTitle": "Privacy",
+    "privacy": "Your Z-score stays on this device. It is saved only in this browser so the form is filled next time, and it is never sent anywhere. There are no analytics.",
+    "dataTitle": "Data",
+    "data": "Minimum Z-score cut-offs published by the University Grants Commission, Sri Lanka, and course details from the UGC Student Handbook 2025/26.",
+    "dataNotice": "Data notice and sources",
+    "report": "Full back-test report"
+  },
+  "footer": {
+    "dataPrefix": "Data:",
+    "ugc": "University Grants Commission, Sri Lanka",
+    "version": "Data version {{version}} · {{date}}",
+    "source": "Open source · MIT",
+    "about": "About & accuracy"
   },
   "notes": {
     "aptitudeTest": "Aptitude or practical test required",
@@ -15,6 +212,7 @@
     "lowConfidence": "Low confidence: estimated from related courses, not this course's own cut-offs",
     "eligibilityUncertain": "Check eligibility in the UGC Handbook",
     "etTrend": "ET cut-offs have risen two years running; this estimate may be low",
-    "medium": "Taught in {{medium}}; check the UGC Handbook"
+    "medium": "Taught in {{medium}}; check the UGC Handbook",
+    "listLabel": "Notes"
   }
 }

@@ -1,7 +1,9 @@
 // Types for the prediction engine and the data it reads (web/public/data, written by
 // `uv run python -m ugc_pipeline.export_web` and `ugc_pipeline.backtest`).
 
-export const STREAMS = ['ARTS', 'COMMERCE', 'BIO', 'PHYS', 'ET', 'BST', 'OTHER'] as const
+/** The six A/L streams a student can choose. (The Handbook's 2.2.8 group, OTHER in the
+ * pipeline, is a set of courses open to every stream, not a stream.) */
+export const STREAMS = ['ARTS', 'COMMERCE', 'BIO', 'PHYS', 'ET', 'BST'] as const
 export type Stream = (typeof STREAMS)[number]
 
 export type Medium = 'Sinhala' | 'Tamil' | 'English'
@@ -51,6 +53,8 @@ export interface Course {
   media: string[]
   proposed_intake: number | null
   has_history: boolean
+  /** Handbook 2.2.8 course: open to every stream, eligibility decided by A/L subjects. */
+  open_to_all_streams: boolean
   source: { academic_year: string; page: number }
 }
 
@@ -113,8 +117,21 @@ export interface Quadrature {
   weights: number[]
 }
 
+/** Back-test numbers for the About page (params.accuracy, written by the back-test). */
+export interface Accuracy {
+  held_out_year: string
+  mae_held_out: number
+  cov80_held_out: number
+  safe_admitted_tuning: number | null
+  safe_admitted_held_out: number | null
+  unlikely_admitted_held_out: number | null
+  et_shift: Record<string, number | null>
+}
+
 export interface Params {
   data_version: string
+  generated_at: string
+  accuracy: Accuracy
   target_year: string
   estimator: EstimatorParams
   confidence: { high_min_own_years: number; medium_min_own_years: number }

@@ -30,3 +30,4 @@ export {
   type WalkResult,
 } from './preferenceWalk'
 export { NOTE_KEYS, notesFor, TREND_CAUTION_GROUPS, type Note, type NoteKey } from './notes'
+export { cutoffDistance, pastCutoffs, shortYear, type PastCutoff, type PastStatus } from './history'

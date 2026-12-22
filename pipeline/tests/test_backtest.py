@@ -428,6 +428,18 @@ def test_params_carry_the_contract() -> None:
     assert sel["chosen"]["tuning_mae"] <= sel["naive"]["tuning_mae"]
 
 
+def test_params_carry_plain_english_accuracy_numbers() -> None:
+    params = json.loads(PARAMS_JSON.read_text(encoding="utf-8"))
+    acc = params["accuracy"]
+    assert acc["held_out_year"] == HELD_OUT
+    assert acc["cov80_held_out"] == params["selection"]["chosen"]["held_out_cov80"]
+    assert acc["mae_held_out"] == params["selection"]["chosen"]["held_out_mae"]
+    for k in ("safe_admitted_tuning", "safe_admitted_held_out", "unlikely_admitted_held_out"):
+        assert 0 < acc[k] < 1, k
+    assert set(acc["et_shift"]) == {"2024/2025", "2025/2026"}
+    assert all(v > 0.1 for v in acc["et_shift"].values())
+
+
 def test_backtest_report_exists() -> None:
     text = BACKTEST_MD.read_text(encoding="utf-8")
     assert "Held-out 2025/26" in text

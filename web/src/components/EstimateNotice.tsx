@@ -2,8 +2,6 @@ import { TriangleAlert } from 'lucide-react'
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-
 /**
  * Disclaimer that every results view must render.
  * The project is an estimate tool and must never claim to be official.
@@ -13,16 +11,18 @@ export function EstimateNotice() {
   const titleId = useId()
 
   return (
-    <Alert
+    <div
       role="note"
       aria-labelledby={titleId}
-      className="border-amber-300 bg-amber-50 text-amber-950"
+      className="flex gap-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-950"
     >
-      <TriangleAlert aria-hidden="true" />
-      <AlertTitle id={titleId}>{t('estimateNotice.title')}</AlertTitle>
-      <AlertDescription className="text-amber-900">
+      <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-amber-800" />
+      <div className="text-sm">
+        <p id={titleId} className="font-semibold">
+          {t('estimateNotice.title')}
+        </p>
         <p>{t('estimateNotice.body')}</p>
-        <p>
+        <p className="mt-1">
           {t('estimateNotice.linkPrefix')}{' '}
           <a
             href="https://www.ugc.ac.lk"
@@ -32,9 +32,8 @@ export function EstimateNotice() {
           >
             ugc.ac.lk
           </a>
-          .
         </p>
-      </AlertDescription>
-    </Alert>
+      </div>
+    </div>
   )
 }

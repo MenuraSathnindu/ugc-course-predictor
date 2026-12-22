@@ -14,6 +14,7 @@ const plain: Course = {
   aptitude_test: false,
   all_island_merit: false,
   eligibility_uncertain: false,
+  open_to_all_streams: false,
   media: [],
 }
 
@@ -37,6 +38,10 @@ describe('notes', () => {
       'subjectPrerequisite',
     ])
     expect(keys({ ...plain, all_island_merit: true }, bio, scored)).toEqual(['allIslandMerit'])
+    // a Handbook 2.2.8 course: open to every stream, eligibility decided by subjects
+    expect(keys({ ...plain, open_to_all_streams: true }, bio, scored)).toEqual([
+      'subjectPrerequisite',
+    ])
     expect(keys(course('020S'), bio, scored)).toEqual([
       'aptitudeTest',
       'subjectPrerequisite',
