@@ -2,8 +2,8 @@ id,name_en,ugc_order,is_edd
 colombo,Colombo,1,false
 gampaha,Gampaha,2,false
 kalutara,Kalutara,3,false
-kandy,Kandy,4,false
-matale,Matale,5,false
+matale,Matale,4,false
+kandy,Kandy,5,false
 nuwara-eliya,Nuwara Eliya,6,true
 galle,Galle,7,false
 matara,Matara,8,false
@@ -11,16 +11,16 @@ hambantota,Hambantota,9,true
 jaffna,Jaffna,10,true
 kilinochchi,Kilinochchi,11,true
 mannar,Mannar,12,true
-vavuniya,Vavuniya,13,true
-mullaitivu,Mullaitivu,14,true
-batticaloa,Batticaloa,15,true
-ampara,Ampara,16,true
-trincomalee,Trincomalee,17,true
-kurunegala,Kurunegala,18,false
-puttalam,Puttalam,19,true
+mullaitivu,Mullaitivu,13,true
+vavuniya,Vavuniya,14,true
+trincomalee,Trincomalee,15,true
+batticaloa,Batticaloa,16,true
+ampara,Ampara,17,true
+puttalam,Puttalam,18,true
+kurunegala,Kurunegala,19,false
 anuradhapura,Anuradhapura,20,true
 polonnaruwa,Polonnaruwa,21,true
 badulla,Badulla,22,true
 monaragala,Monaragala,23,true
-ratnapura,Ratnapura,24,true
-kegalle,Kegalle,25,false
+kegalle,Kegalle,24,false
+ratnapura,Ratnapura,25,true

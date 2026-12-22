@@ -36,6 +36,15 @@ jobs:
       - name: Ruff format check
         run: uv run ruff format --check .
 
+      - name: Cache reference dataset
+        uses: actions/cache@v6
+        with:
+          path: data/external/sri-lanka-ugc-cutoffs-dataset
+          key: reference-dataset-${{ hashFiles('pipeline/src/ugc_pipeline/ingest_reference.py') }}
+
+      - name: Fetch reference dataset (pinned commit; PDFs for district-order and audit tests)
+        run: uv run python ingest_reference.py --fetch-only
+
       - name: Pytest
         run: uv run pytest
 

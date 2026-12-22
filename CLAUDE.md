@@ -19,7 +19,8 @@ web/                 React 18 + TS strict + Vite, Tailwind v4, shadcn/ui, Zustan
   public/data/       pipeline output loaded by the app (incl. params.json)
 data/raw/            original UGC PDFs (git-ignored, NEVER edit)
 data/processed/      validated extracted tables
-data/reference/      hand-checked tables (districts.csv: 25 districts, 16 EDDs)
+data/reference/      hand-checked tables (districts.csv: 25 districts, 16 EDDs;
+                     ugc_order = row order in UGC PDFs, checked by test_district_order.py)
 data/reports/        extraction / audit reports
 mappings/            course_aliases.csv and other alias tables
 .claude/             skills (ugc-data-extraction, prediction-engine), agents (data-auditor), hooks
@@ -55,6 +56,12 @@ A PostToolUse hook formats edited files automatically (Prettier / ruff format).
 - Never invent cut-off numbers. Every row keeps `source_pdf` + `page`.
 - Never edit anything in `data/raw/`.
 - Cell statuses: `VALUE`, `NQC`, `NOT_OFFERED`.
+- The Uni-Code column is always named `uni_code` (never `unicode`). It is null until the
+  Handbook Uni-Code list is imported; until then key courses on `(course, university)`.
+- Cutoffs schema: `CUTOFF_SCHEMA` in `pipeline/src/ugc_pipeline/ingest_reference.py`.
+  Reference data (2016/17–2025/26, no 2017/18; 2020/21 new syllabus only) is in
+  `data/processed/cutoffs_reference.parquet`; credit is in DATA_NOTICE.md.
+- Check PDF cells with `ugc_pipeline.pdf_cells` (pdfplumber grid), never `pdftotext -layout`.
 
 See `.claude/skills/ugc-data-extraction/SKILL.md` and
 `.claude/skills/prediction-engine/SKILL.md` before touching those areas. Use the

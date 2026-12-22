@@ -26,7 +26,7 @@ def _parse_bool(value: str) -> bool:
 
 
 def load_districts(path: Path | None = None) -> list[District]:
-    """Return the 25 districts sorted by their column order in UGC cut-off tables."""
+    """Return the 25 districts sorted by their row order in UGC cut-off tables (ugc_order)."""
     csv_path = path or REFERENCE_DIR / "districts.csv"
     with csv_path.open(newline="", encoding="utf-8") as handle:
         rows = [
