@@ -8,6 +8,7 @@ import type {
   SeriesData,
   SeriesKey,
   SeriesRow,
+  ZCell,
 } from './types'
 
 type History = [year: string, z: number][]
@@ -29,6 +30,9 @@ export interface EstimateContext {
   byCqd: Map<string, Map<string, Map<string, number>>>
   byCourse: Map<string, Map<string, number[]>>
   offsets: Map<string, number>
+  /** Published years before `before`, and each series' cells in those years. */
+  years: string[]
+  cells: Map<string, ZCell[]>
 }
 
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
@@ -77,6 +81,8 @@ export function buildContext(data: SeriesData, before: string): EstimateContext 
     byCqd: new Map(),
     byCourse: new Map(),
     offsets: new Map(),
+    years: data.years.filter((y) => y < before),
+    cells: new Map(),
   }
   const rows = [...data.rows].sort((a, b) => cmp(rowSortKey(a), rowSortKey(b)))
   const groups = new Map<string, Map<string, number>>()
@@ -95,6 +101,7 @@ export function buildContext(data: SeriesData, before: string): EstimateContext 
     const k = keyString(key)
     const info = { key, aptitude, allIslandMerit: star, streamGroup: group }
     ctx.series.set(k, info)
+    ctx.cells.set(k, zs.slice(0, ctx.years.length))
     if (!ctx.firstSibling.has(`${course}|${quota ?? ''}`)) {
       ctx.firstSibling.set(`${course}|${quota ?? ''}`, info)
     }

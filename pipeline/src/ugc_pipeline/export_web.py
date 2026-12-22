@@ -63,7 +63,13 @@ MISSING = "-"
 ESTIMATE_SAMPLE = 300
 WALK_DECIMALS = 9
 
-STREAMS = ("ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST", "OTHER")
+# course_stream.csv uses the Handbook's sections: OTHER marks a 2.2.8 course ("courses of
+# study for which students from different subject streams are eligible"), not a student
+# stream. Students pick one of the six A/L streams; a 2.2.8 course is shown to all six
+# (eligibility is decided by subjects: the app shows the subject-requirements note).
+HANDBOOK_STREAMS = ("ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST", "OTHER")
+STUDENT_STREAMS = ("ARTS", "COMMERCE", "BIO", "PHYS", "ET", "BST")
+OPEN_TO_ALL = "OTHER"
 STREAM_NAMES = {
     "ARTS": "Arts",
     "COMMERCE": "Commerce",
@@ -71,7 +77,6 @@ STREAM_NAMES = {
     "PHYS": "Physical Science",
     "ET": "Engineering Technology",
     "BST": "Biosystems Technology",
-    "OTHER": "Other subject combinations",
 }
 SERIES_COLUMNS = [
     "course_id",
@@ -112,10 +117,16 @@ WALK_STUDENTS: tuple[dict[str, object], ...] = (
 
 
 def _ordered(streams: Sequence[str]) -> list[str]:
-    unknown = set(streams) - set(STREAMS)
+    unknown = set(streams) - set(HANDBOOK_STREAMS)
     if unknown:
         raise ValueError(f"unknown streams {sorted(unknown)}")
-    return sorted(set(streams), key=STREAMS.index)
+    return sorted(set(streams), key=HANDBOOK_STREAMS.index)
+
+
+def _student_streams(streams: Sequence[str]) -> list[str]:
+    """Handbook streams of a series as student streams: OTHER is dropped (in a split
+    course it only completes the *REST* rule, e.g. MIT's OTHER series = PHYS)."""
+    return [s for s in _ordered(streams) if s != OPEN_TO_ALL]
 
 
 def _quota(value: object) -> str | None:
@@ -181,13 +192,17 @@ def courses_document(
             raise ValueError(f"{r.uni_code}: no {CURRENT_YEAR} cut-off rows")
         quotas = sorted({_quota(q) for q in cut["stream_quota"]}, key=lambda q: q or "")
         qs = quota_series[quota_series["course_code"] == code]
+        open_to_all = False
         if quotas == [None]:
             if not qs.empty:
                 raise ValueError(f"{r.uni_code}: split in the Handbook but not in the cut-offs")
+            open_to_all = OPEN_TO_ALL in set(cs["stream"])
             series = [
                 {
                     "stream_quota": None,
-                    "streams": _ordered(cs["stream"]),
+                    "streams": (
+                        list(STUDENT_STREAMS) if open_to_all else _student_streams(cs["stream"])
+                    ),
                     "stream_group": groups.get((r.course_id, None), "UNKNOWN"),
                 }
             ]
@@ -197,7 +212,7 @@ def courses_document(
             series = [
                 {
                     "stream_quota": q,
-                    "streams": _ordered(qs.loc[qs["stream_quota"] == q, "stream"]),
+                    "streams": _student_streams(qs.loc[qs["stream_quota"] == q, "stream"]),
                     "stream_group": groups.get((r.course_id, q), "UNKNOWN"),
                 }
                 for q in quotas
@@ -221,6 +236,7 @@ def courses_document(
                 "media": [m.strip() for m in str(r.media).split(",") if m.strip()],
                 "proposed_intake": int(intake) if intake.isdigit() else None,
                 "has_history": r.has_history == "True",
+                "open_to_all_streams": open_to_all,
                 "source": {"academic_year": CURRENT_YEAR, "page": int(r.source_page)},
             }
         )
@@ -257,7 +273,7 @@ def streams_document(version: str) -> dict[str, object]:
     return {
         "schema": SCHEMA,
         "data_version": version,
-        "streams": [{"id": s, "name_en": STREAM_NAMES[s]} for s in STREAMS],
+        "streams": [{"id": s, "name_en": STREAM_NAMES[s]} for s in STUDENT_STREAMS],
     }
 
 

@@ -1187,6 +1187,7 @@ def params_document(
         "p_clamp": [P_MIN, P_MAX],
         "label_thresholds": dict(LABEL_THRESHOLDS),
         "stream_shift": _shift_block(run),
+        "accuracy": _accuracy_block(run),
         "selection": {
             "tuning_origins": list(TUNING_ORIGINS),
             "held_out": HELD_OUT,
@@ -1201,6 +1202,27 @@ def params_document(
             },
             "naive": {"tuning_mae": _r(nt["mae"]), "held_out_mae": _r(nh["mae"])},
         },
+    }
+
+
+def _accuracy_block(run: Run) -> dict[str, object]:
+    """Plain-English numbers for the app's About page (same as data/reports/backtest.md)."""
+    t, h = run.chosen.tuning, run.chosen.held_out
+    hs = h.summary()
+
+    def admitted(m: Metrics, label: str) -> float | None:
+        n, ok = m.labels[label]
+        return _r(ok / n) if n else None
+
+    recent = (TUNING_ORIGINS[-1], HELD_OUT)
+    return {
+        "held_out_year": HELD_OUT,
+        "mae_held_out": _r(hs["mae"]),
+        "cov80_held_out": _r(hs["cov80"]),
+        "safe_admitted_tuning": admitted(t, "Safe"),
+        "safe_admitted_held_out": admitted(h, "Safe"),
+        "unlikely_admitted_held_out": admitted(h, "Unlikely"),
+        "et_shift": {y: _r(run.shifted.shifts.get(("ET", y))) for y in recent},
     }
 
 
