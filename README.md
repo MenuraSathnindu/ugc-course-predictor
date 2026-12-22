@@ -7,6 +7,8 @@ be selected for, based on your **district**, **A/L subject stream** and
 **Z-score**. The estimate uses historical minimum Z-score cut-offs published by
 the University Grants Commission (UGC).
 
+**Live site:** _coming soon_ (the link is added after the first deploy).
+
 > [!WARNING]
 > **This is an unofficial estimate tool.** It is not affiliated with, endorsed
 > by, or connected to the University Grants Commission (UGC) or any university.
@@ -67,6 +69,35 @@ cd pipeline
 uv sync
 uv run pytest
 ```
+
+## Deploy
+
+The site is static. `pnpm build` turns the committed data in `web/public/data/` into
+`web/dist`; the pipeline does not run at deploy time, so the build needs no Python.
+Vercel project settings:
+
+- **Root Directory:** `web`. Keep "Include files outside the root directory in the
+  Build Step" on: the pnpm workspace and lockfile are at the repository root.
+- **Framework Preset:** Vite
+- **Install Command:** `pnpm install --frozen-lockfile`
+- **Build Command:** `pnpm build`
+- **Output Directory:** `dist`
+- **Node.js Version:** 24.x
+- **Environment variable:** `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel uses the pnpm
+  version pinned in `package.json` (`packageManager`) instead of its default.
+
+[`web/vercel.json`](web/vercel.json) repeats the preset and the commands, so they live in
+code, and sets the security headers (a strict Content-Security-Policy) and caching:
+hashed `assets/` are immutable, `data/*.json` and `index.html` are revalidated on every
+visit, so a data update shows up as soon as it is deployed. `pnpm preview` and the e2e
+tests serve the build with the same security headers. Link previews use absolute URLs from
+Vercel's production domain; set `SITE_URL` to override. The preview image is
+`web/public/og-image.png` (`node scripts/og-image.mjs` in `web/` redraws it).
+
+To publish new data: run the pipeline, commit `web/public/data/`, and push.
+
+Free tool, no ads, Vercel Hobby plan (non-commercial). If this ever gets ads or
+sponsorship, move to Cloudflare Pages or a paid plan.
 
 ## Data sources
 
