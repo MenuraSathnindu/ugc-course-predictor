@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronLeft } from 'lucide-react'
-import { useId, useMemo, useState, type ReactNode } from 'react'
+import { useDeferredValue, useId, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CourseCard, NoHistoryCard } from '@/components/CourseCard'
@@ -49,7 +49,12 @@ export function ResultsView() {
     predictor && student ? () => predictor.results(student) : null,
     [predictor, student],
   )
-  const shown = useMemo(() => (results ? applyFilters(results, filters) : null), [results, filters])
+  // Typing in search stays responsive: the long list re-renders after the keystroke.
+  const deferred = useDeferredValue(filters)
+  const shown = useMemo(
+    () => (results ? applyFilters(results, deferred) : null),
+    [results, deferred],
+  )
 
   const district = student
     ? (districts.find((d) => d.id === student.district)?.name_en ?? student.district)
