@@ -81,7 +81,7 @@ def test_intake_and_media_cite_clause_and_page(unicodes: pd.DataFrame) -> None:
     )
     with_media = unicodes[unicodes["media"].notna()]
     assert with_media["media_source"].str.fullmatch(r"§2\.2\.[\d.]+(?: \(\d+\))?, PDF p\.\d+").all()
-    assert set("".join(with_media["media"]).replace(", ", "|").split("|")) <= {
+    assert {lang for value in with_media["media"] for lang in value.split(", ")} <= {
         "Sinhala",
         "Tamil",
         "English",
@@ -123,7 +123,9 @@ def test_every_2025_26_pair_has_an_eligible_stream(
 def test_split_unicodes_have_two_series_per_district(cutoffs: pd.DataFrame) -> None:
     split = cutoffs[cutoffs["stream_quota"].notna() & cutoffs["uni_code"].notna()]
     assert not split.empty
-    groups = split.groupby(["academic_year", "uni_code", "district_id"])["stream_quota"]
+    # 2019/20 has separate old- and new-syllabus series: syllabus is part of the key.
+    keys = ["academic_year", "syllabus", "uni_code", "district_id"]
+    groups = split.groupby(keys)["stream_quota"]
     assert (groups.size() == 2).all()
     assert (groups.nunique() == 2).all()
 
