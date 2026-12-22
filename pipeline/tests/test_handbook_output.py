@@ -175,3 +175,15 @@ def test_districts_csv_edds_match_the_2025_26_handbook() -> None:
     assert "Result: MATCH" in report
     for name in edds:
         assert name in report
+
+
+def test_every_stream_quota_label_has_members(cutoffs: pd.DataFrame) -> None:
+    members = pd.read_csv(REFERENCE / "stream_quota_members.csv", dtype=str)
+    assert list(members.columns) == ["stream_quota", "stream", "evidence"]
+    assert not members.duplicated(["stream_quota", "stream"]).any()
+    assert set(members["stream"]) <= STREAMS
+    assert set(cutoffs["stream_quota"].dropna()) <= set(members["stream_quota"])
+    by_label = members.groupby("stream_quota")["stream"].agg(set)
+    assert by_label["ANY"] == STREAMS
+    assert by_label["BIO+PHYS"] == {"BIO", "PHYS"}
+    assert members["evidence"].str.len().gt(0).all()
