@@ -14,7 +14,12 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@fontsource-variable/noto-sans": "^5.3.1",
+    "@fontsource-variable/noto-sans-sinhala": "^5.3.1",
+    "@fontsource-variable/noto-sans-tamil": "^5.3.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "i18next": "^27.2.16",
