@@ -38,6 +38,7 @@ To merge a pair, add `a,b,note` to `mappings/course_merges.csv` and re-run
 | INFORMATION TECHNOLOGY | INFORMATION TECHNOLOGY (IT) | similar names, no Uni-Code evidence (University of Moratuwa: 2016/2017-2018/2019 vs 2019/2020-2025/2026) |
 | MANAGEMENT & INFORMATION TECHNOLOGY | MANAGEMENT AND INFORMATION TECHNOLOGY (MIT) | similar names, no Uni-Code evidence (University of Kelaniya: 2016/2017-2018/2019 vs 2019/2020-2022/2023) |
 | MANAGEMENT & INFORMATION TECHNOLOGY (SEUSL) | MANAGEMENT AND INFORMATION TECHNOLOGY (SEUSL) | similar names, no Uni-Code evidence (South Eastern University of Sri Lanka: 2016/2017-2018/2019 vs 2019/2020-2025/2026) |
+| MANAGEMENT (PUBLIC) HONOURS | MANAGEMENT (PUBLIC) SPECIAL | Uni-Code 028C at University of Sri Jayewardenepura, 2019/2020 -> 2020/2021; names conflict |
 | MANAGEMENT (PUBLIC) HONOURS | MANAGEMENT AND PUBLIC POLICY | Uni-Code 028C at University of Sri Jayewardenepura, 2023/2024 -> 2024/2025; names conflict |
 | MINERAL RESOURCES & TECHNOLOGY | MINERAL RESOURCES AND TECHNOLOGY | similar names, no Uni-Code evidence (Uva Wellassa University of Sri Lanka: 2016/2017-2018/2019 vs 2019/2020-2025/2026) |
 | PALM & LATEX TECHNOLOGY AND VALUE ADDITION | PALM AND LATEX TECHNOLOGY & VALUE ADDITION | similar names, no Uni-Code evidence (Uva Wellassa University of Sri Lanka: 2016/2017-2018/2019 vs 2019/2020-2021/2022) |

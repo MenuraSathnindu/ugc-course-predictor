@@ -79,6 +79,10 @@ newest Handbook), `course_id` / `university_id` in `mappings/`, and
   and keeps the Handbook clause and page. Codes still undecided go in
   `mappings/eligibility_uncertain.csv` (`eligibility_uncertain = true`); a code cannot be
   in both files.
+- Handbook names are matched to cut-off courses through `mappings/course_aliases.csv`
+  by name key. Where two canonical names share a key, an explicit, year-scoped row in
+  `mappings/handbook_course_aliases.csv` (`academic_year`, `uni_code`, `course_raw`,
+  `course_name_en`, `notes` with pages) decides it; the printed name must match.
 - `data/reference/stream_quota_series.csv` (written by `build_dataset`) gives the
   streams of each split series: the members in `stream_quota_members.csv`, where the
   member `*REST*` (used by `OTHER`) means every stream of the course in

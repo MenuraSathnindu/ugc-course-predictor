@@ -113,6 +113,42 @@ def _insert_after(frame: pd.DataFrame, after: str, column: str, values: pd.Serie
     return frame
 
 
+def _handbook_course_aliases(
+    path: Path, canonical: set[str]
+) -> dict[tuple[str, str], tuple[str, str]]:
+    """(academic_year, uni_code) -> (printed course, canonical course) for Handbook rows
+    whose name key is ambiguous (mappings/handbook_course_aliases.csv)."""
+    if not path.exists():
+        return {}
+    table = _read_csv(path)
+    if unknown := sorted(set(table["course_name_en"]) - canonical):
+        raise ValueError(f"handbook_course_aliases.csv: not a canonical course: {unknown}")
+    if table.duplicated(["academic_year", "uni_code"]).any():
+        raise ValueError("handbook_course_aliases.csv: duplicate (academic_year, uni_code)")
+    return {
+        (r["academic_year"], r["uni_code"]): (r["course_raw"], r["course_name_en"])
+        for r in table.to_dict("records")
+    }
+
+
+def _handbook_course(
+    year: str,
+    uni_code: str,
+    printed: str,
+    explicit: dict[tuple[str, str], tuple[str, str]],
+    split_handbook: dict[str, str],
+    courses: NameLookup,
+) -> str | None:
+    if (year, uni_code) in explicit:
+        raw, canonical = explicit[(year, uni_code)]
+        if " ".join(printed.split()) != " ".join(raw.split()):
+            raise ValueError(f"handbook_course_aliases.csv {year} {uni_code}: printed {printed!r}")
+        return canonical
+    if name_key(printed) in split_handbook:
+        return None
+    return courses.get(printed)
+
+
 def load_years(processed_dir: Path = PROCESSED_DIR) -> list[HandbookYear]:
     paths = sorted(processed_dir.glob("handbook_*.json"))
     return [HandbookYear.from_json(p.read_text(encoding="utf-8")) for p in paths]
@@ -146,6 +182,9 @@ def assemble(
             zip(university_aliases["alias"], university_aliases["university_name_en"], strict=True)
         )
     )
+    handbook_aliases = _handbook_course_aliases(
+        mappings_dir / "handbook_course_aliases.csv", set(course_aliases["course_name_en"])
+    )
     split_handbook = {
         name_key(name): course_id
         for name, course_id in zip(
@@ -159,9 +198,9 @@ def assemble(
             "uni_code": r.uni_code,
             "course_raw": r.course_raw,
             "university_raw": r.university_raw,
-            "course": None
-            if name_key(r.course_raw) in split_handbook
-            else courses.get(r.course_raw),
+            "course": _handbook_course(
+                y.academic_year, r.uni_code, r.course_raw, handbook_aliases, split_handbook, courses
+            ),
             "university": universities.get(r.university_raw),
             "course_proposed_intake": y.intakes.get(r.uni_code[:3]),
             "intake_source": y.intake_sources.get(r.uni_code[:3]),

@@ -114,4 +114,3 @@ not know). `has_history` is empty where the names are not in the alias tables.
 | Year | Cut-off course (printed) | Cut-off university (printed) | Problem |
 | :--- | :--- | :--- | :--- |
 | 2019/2020 | AGRICULTURAL RESOURCE MANAGEMENT & TECHNOLOGY | University of Ruhuna | unmatched |
-| 2019/2020 | MANAGEMENT (PUBLIC) SPECIAL | University of Sri Jayewardenepura | unmatched |

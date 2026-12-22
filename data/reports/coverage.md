@@ -31,7 +31,7 @@ Totals: 66,525 rows (53,600 VALUE, 12,925 NQC, 0 NOT_OFFERED).
 - UGC Student Handbook 2016/2017 (English, data/sources.json): found, image-only scan (no text layer); not read, `uni_code` null.
 - UGC Student Handbook 2017/2018 (English, data/sources.json): found, image-only scan (no text layer); not read, `uni_code` null.
 - UGC Student Handbook 2018/2019 (English, data/sources.json): found, image-only scan (no text layer); not read, `uni_code` null.
-- UGC Student Handbook 2019/2020 (English, data/sources.json): read; `uni_code` filled for 452 of 456 cut-off columns (any others are listed in handbook_todo.md).
+- UGC Student Handbook 2019/2020 (English, data/sources.json): read; `uni_code` filled for 454 of 456 cut-off columns (any others are listed in handbook_todo.md).
 - UGC Student Handbook 2020/2021 (English, data/sources.json): read; `uni_code` filled for 247 of 247 cut-off columns (any others are listed in handbook_todo.md).
 - UGC Student Handbook 2021/2022 (English, data/sources.json): found, image-only scan (no text layer); not read, `uni_code` null.
 - UGC Student Handbook 2022/2023 (English, data/sources.json): read; `uni_code` filled for 261 of 261 cut-off columns (any others are listed in handbook_todo.md).
