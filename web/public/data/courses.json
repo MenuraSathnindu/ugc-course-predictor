@@ -1343,7 +1343,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -1357,7 +1358,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "011G",
       "university": "University of Moratuwa",
@@ -1860,7 +1862,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -1874,7 +1877,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "014L",
       "university": "Sabaragamuwa University of Sri Lanka",
@@ -3002,7 +3006,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         },
         {
@@ -3023,7 +3028,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "022R",
       "university": "University of Vavuniya, Sri Lanka",
@@ -3052,7 +3058,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         },
         {
@@ -3073,7 +3080,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "022W",
       "university": "Trincomalee Campus, Eastern University, Sri Lanka",
@@ -3102,7 +3110,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -3116,7 +3125,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "023G",
       "university": "University of Moratuwa",
@@ -3145,7 +3155,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -3159,7 +3170,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "024G",
       "university": "University of Moratuwa",
@@ -3190,7 +3202,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -3204,7 +3217,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "025A",
       "university": "University of Colombo",
@@ -3235,7 +3249,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -3249,7 +3264,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "025B",
       "university": "University of Peradeniya",
@@ -3280,7 +3296,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -3294,7 +3311,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "025E",
       "university": "University of Jaffna",
@@ -3323,7 +3341,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -3337,7 +3356,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "026G",
       "university": "University of Moratuwa",
@@ -3368,7 +3388,8 @@
           "stream_group": "MULTI",
           "stream_quota": "OTHER",
           "streams": [
-            "PHYS"
+            "PHYS",
+            "OTHER"
           ]
         }
       ],
@@ -3378,7 +3399,8 @@
       },
       "streams": [
         "BIO",
-        "PHYS"
+        "PHYS",
+        "OTHER"
       ],
       "uni_code": "027D",
       "university": "University of Kelaniya",
@@ -3429,7 +3451,7 @@
       "media": [
         "English"
       ],
-      "open_to_all_streams": true,
+      "open_to_all_streams": false,
       "proposed_intake": 200,
       "rule_note": "§2.2.1.1(3): any stream; one A/L subject must be a C in Sinhala, Tamil or English; C in English at O/L (English medium)",
       "series": [
@@ -3442,7 +3464,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -3456,7 +3479,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "029W",
       "university": "Trincomalee Campus, Eastern University, Sri Lanka",
@@ -3485,7 +3509,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -3499,7 +3524,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "030G",
       "university": "University of Moratuwa",
@@ -3668,7 +3694,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -3682,7 +3709,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "034G",
       "university": "University of Moratuwa",
@@ -4076,7 +4104,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -4090,7 +4119,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "038K",
       "university": "Rajarata University of Sri Lanka",
@@ -4121,7 +4151,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -4135,7 +4166,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "038R",
       "university": "University of Vavuniya, Sri Lanka",
@@ -4661,7 +4693,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -4675,7 +4708,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "056G",
       "university": "University of Moratuwa",
@@ -4906,7 +4940,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -4920,7 +4955,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "064U",
       "university": "Uva Wellassa University of Sri Lanka",
@@ -4951,7 +4987,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -4965,7 +5002,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "065U",
       "university": "Uva Wellassa University of Sri Lanka",
@@ -4983,7 +5021,7 @@
       "media": [
         "English"
       ],
-      "open_to_all_streams": true,
+      "open_to_all_streams": false,
       "proposed_intake": 101,
       "rule_note": "§2.2.8.15, PDF p.101",
       "series": [
@@ -4991,12 +5029,10 @@
           "stream_group": "MULTI",
           "stream_quota": null,
           "streams": [
-            "ARTS",
             "COMMERCE",
             "BIO",
             "PHYS",
-            "ET",
-            "BST"
+            "OTHER"
           ]
         }
       ],
@@ -5005,12 +5041,10 @@
         "page": 152
       },
       "streams": [
-        "ARTS",
         "COMMERCE",
         "BIO",
         "PHYS",
-        "ET",
-        "BST"
+        "OTHER"
       ],
       "uni_code": "066U",
       "university": "Uva Wellassa University of Sri Lanka",
@@ -5474,7 +5508,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -5488,7 +5523,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "075U",
       "university": "Uva Wellassa University of Sri Lanka",
@@ -5519,7 +5555,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -5533,7 +5570,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "076U",
       "university": "Uva Wellassa University of Sri Lanka",
@@ -5595,7 +5633,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -5609,7 +5648,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "079J",
       "university": "South Eastern University of Sri Lanka",
@@ -5640,7 +5680,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -5654,7 +5695,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "081E",
       "university": "University of Jaffna",
@@ -5685,7 +5727,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -5699,7 +5742,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "081L",
       "university": "Sabaragamuwa University of Sri Lanka",
@@ -5730,7 +5774,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -5744,7 +5789,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "082C",
       "university": "University of Sri Jayewardenepura",
@@ -5775,7 +5821,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -5789,7 +5836,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "082L",
       "university": "Sabaragamuwa University of Sri Lanka",
@@ -6009,7 +6057,7 @@
       "media": [
         "English"
       ],
-      "open_to_all_streams": true,
+      "open_to_all_streams": false,
       "proposed_intake": 107,
       "rule_note": "§2.2.8.18, PDF p.103",
       "series": [
@@ -6017,12 +6065,10 @@
           "stream_group": "MULTI",
           "stream_quota": null,
           "streams": [
-            "ARTS",
             "COMMERCE",
             "BIO",
             "PHYS",
-            "ET",
-            "BST"
+            "OTHER"
           ]
         }
       ],
@@ -6031,12 +6077,10 @@
         "page": 153
       },
       "streams": [
-        "ARTS",
         "COMMERCE",
         "BIO",
         "PHYS",
-        "ET",
-        "BST"
+        "OTHER"
       ],
       "uni_code": "090U",
       "university": "Uva Wellassa University of Sri Lanka",
@@ -6067,7 +6111,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6081,7 +6126,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "091G",
       "university": "University of Moratuwa",
@@ -6099,7 +6145,7 @@
       "media": [
         "English"
       ],
-      "open_to_all_streams": true,
+      "open_to_all_streams": false,
       "proposed_intake": 181,
       "rule_note": "§2.2.8.23, PDF p.106; see §2.2.1.1",
       "series": [
@@ -6111,8 +6157,7 @@
             "COMMERCE",
             "BIO",
             "PHYS",
-            "ET",
-            "BST"
+            "OTHER"
           ]
         }
       ],
@@ -6125,8 +6170,7 @@
         "COMMERCE",
         "BIO",
         "PHYS",
-        "ET",
-        "BST"
+        "OTHER"
       ],
       "uni_code": "092K",
       "university": "Rajarata University of Sri Lanka",
@@ -6144,7 +6188,7 @@
       "media": [
         "English"
       ],
-      "open_to_all_streams": true,
+      "open_to_all_streams": false,
       "proposed_intake": 181,
       "rule_note": "§2.2.8.23, PDF p.106; see §2.2.1.1",
       "series": [
@@ -6156,8 +6200,7 @@
             "COMMERCE",
             "BIO",
             "PHYS",
-            "ET",
-            "BST"
+            "OTHER"
           ]
         }
       ],
@@ -6170,8 +6213,7 @@
         "COMMERCE",
         "BIO",
         "PHYS",
-        "ET",
-        "BST"
+        "OTHER"
       ],
       "uni_code": "092L",
       "university": "Sabaragamuwa University of Sri Lanka",
@@ -6301,7 +6343,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6315,7 +6358,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "096C",
       "university": "University of Sri Jayewardenepura",
@@ -6346,7 +6390,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6360,7 +6405,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "096L",
       "university": "Sabaragamuwa University of Sri Lanka",
@@ -6391,7 +6437,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6405,7 +6452,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "096T",
       "university": "University of Colombo School of Computing",
@@ -6434,7 +6482,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6448,7 +6497,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "097G",
       "university": "University of Moratuwa",
@@ -6477,7 +6527,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6491,7 +6542,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "098D",
       "university": "University of Kelaniya",
@@ -6520,7 +6572,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6534,7 +6587,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "098E",
       "university": "University of Jaffna",
@@ -6563,7 +6617,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6577,7 +6632,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "098H",
       "university": "Eastern University, Sri Lanka",
@@ -6606,7 +6662,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6620,7 +6677,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "098L",
       "university": "Sabaragamuwa University of Sri Lanka",
@@ -6651,7 +6709,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6665,7 +6724,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "099C",
       "university": "University of Sri Jayewardenepura",
@@ -6696,7 +6756,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6710,7 +6771,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "099D",
       "university": "University of Kelaniya",
@@ -6741,7 +6803,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6755,7 +6818,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "099L",
       "university": "Sabaragamuwa University of Sri Lanka",
@@ -6784,7 +6848,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6798,7 +6863,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "100D",
       "university": "University of Kelaniya",
@@ -6829,7 +6895,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -6843,7 +6910,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "101R",
       "university": "University of Vavuniya, Sri Lanka",
@@ -7954,7 +8022,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -7968,7 +8037,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "106F",
       "university": "University of Ruhuna",
@@ -8095,7 +8165,7 @@
       "media": [
         "English"
       ],
-      "open_to_all_streams": true,
+      "open_to_all_streams": false,
       "proposed_intake": 150,
       "rule_note": "§2.2.8.32, PDF p.111",
       "series": [
@@ -8103,12 +8173,9 @@
           "stream_group": "MULTI",
           "stream_quota": null,
           "streams": [
-            "ARTS",
             "COMMERCE",
-            "BIO",
             "PHYS",
-            "ET",
-            "BST"
+            "OTHER"
           ]
         }
       ],
@@ -8117,12 +8184,9 @@
         "page": 154
       },
       "streams": [
-        "ARTS",
         "COMMERCE",
-        "BIO",
         "PHYS",
-        "ET",
-        "BST"
+        "OTHER"
       ],
       "uni_code": "109G",
       "university": "University of Moratuwa",
@@ -8153,7 +8217,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -8167,7 +8232,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "110D",
       "university": "University of Kelaniya",
@@ -8185,7 +8251,7 @@
       "media": [
         "English"
       ],
-      "open_to_all_streams": true,
+      "open_to_all_streams": false,
       "proposed_intake": 75,
       "rule_note": "§2.2.8.34, PDF p.112; see §2.2.1.1",
       "series": [
@@ -8194,11 +8260,9 @@
           "stream_quota": null,
           "streams": [
             "ARTS",
-            "COMMERCE",
             "BIO",
             "PHYS",
-            "ET",
-            "BST"
+            "OTHER"
           ]
         }
       ],
@@ -8208,11 +8272,9 @@
       },
       "streams": [
         "ARTS",
-        "COMMERCE",
         "BIO",
         "PHYS",
-        "ET",
-        "BST"
+        "OTHER"
       ],
       "uni_code": "111B",
       "university": "University of Peradeniya",
@@ -8313,7 +8375,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -8327,7 +8390,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "113F",
       "university": "University of Ruhuna",
@@ -8358,7 +8422,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -8372,7 +8437,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "114U",
       "university": "Uva Wellassa University of Sri Lanka",
@@ -8707,7 +8773,7 @@
       "media": [
         "English"
       ],
-      "open_to_all_streams": true,
+      "open_to_all_streams": false,
       "proposed_intake": 50,
       "rule_note": "§2.2.8.37, PDF p.113",
       "series": [
@@ -8717,10 +8783,7 @@
           "streams": [
             "ARTS",
             "COMMERCE",
-            "BIO",
-            "PHYS",
-            "ET",
-            "BST"
+            "OTHER"
           ]
         }
       ],
@@ -8731,10 +8794,7 @@
       "streams": [
         "ARTS",
         "COMMERCE",
-        "BIO",
-        "PHYS",
-        "ET",
-        "BST"
+        "OTHER"
       ],
       "uni_code": "131C",
       "university": "University of Sri Jayewardenepura",
@@ -8765,7 +8825,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -8779,7 +8840,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "132U",
       "university": "Uva Wellassa University of Sri Lanka",
@@ -8846,7 +8908,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -8860,7 +8923,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "134C",
       "university": "University of Sri Jayewardenepura",
@@ -8891,7 +8955,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -8905,7 +8970,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "135U",
       "university": "Uva Wellassa University of Sri Lanka",
@@ -8971,7 +9037,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -8985,7 +9052,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "137A",
       "university": "University of Colombo",
@@ -9051,7 +9119,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -9065,7 +9134,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "139C",
       "university": "University of Sri Jayewardenepura",
@@ -9096,7 +9166,8 @@
             "BIO",
             "PHYS",
             "ET",
-            "BST"
+            "BST",
+            "OTHER"
           ]
         }
       ],
@@ -9110,7 +9181,8 @@
         "BIO",
         "PHYS",
         "ET",
-        "BST"
+        "BST",
+        "OTHER"
       ],
       "uni_code": "141D",
       "university": "University of Kelaniya",
@@ -9128,7 +9200,7 @@
       "media": [
         "English"
       ],
-      "open_to_all_streams": true,
+      "open_to_all_streams": false,
       "proposed_intake": 50,
       "rule_note": "§2.2.8.43, PDF p.116; see §2.2.1.1",
       "series": [
@@ -9137,11 +9209,9 @@
           "stream_quota": null,
           "streams": [
             "ARTS",
-            "COMMERCE",
             "BIO",
             "PHYS",
-            "ET",
-            "BST"
+            "OTHER"
           ]
         }
       ],
@@ -9151,11 +9221,9 @@
       },
       "streams": [
         "ARTS",
-        "COMMERCE",
         "BIO",
         "PHYS",
-        "ET",
-        "BST"
+        "OTHER"
       ],
       "uni_code": "142F",
       "university": "University of Ruhuna",
