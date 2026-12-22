@@ -46,6 +46,8 @@ GOLDEN = {
         (3, "FINANCIAL ENGINEERING", "University of Kelaniya", "kandy", "1.3000"),
         (3, "ARTS", "University of Colombo", "colombo", "1.6342"),
         (3, "ARTS", "University of Colombo", "kilinochchi", "NQC"),
+        (8, "DANCE", "Ramanathan Academy of Fine Arts", "ratnapura", "-0.0030"),
+        (8, "DANCE", "Swami Vipulananda Institute of Aesthetic Studies", "colombo", "-0.5236"),
     ],
     "COP_2016_2017-ENGLISH.pdf": [
         (1, "MEDICINE", "University of Colombo", "gampaha", "2.2330"),
