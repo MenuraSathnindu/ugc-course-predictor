@@ -2,6 +2,19 @@
   "description": "Provenance of every source PDF in data/raw/. Written by hand when a PDF is added; pipeline code never writes data/raw/.",
   "sources": [
     {
+      "academic_year": "2017/2018",
+      "syllabus": "combined",
+      "path": "data/raw/2017_2018/2021_COP_2017_2018-ENGLISH.pdf",
+      "kind": "cutoff_pdf",
+      "origin": "web.archive.org snapshot 20180826142053 of http://www.ugc.ac.lk/attachments/2021_COP_2017_2018-ENGLISH.pdf",
+      "url": "https://web.archive.org/web/20180826142053id_/http://www.ugc.ac.lk:80/attachments/2021_COP_2017_2018-ENGLISH.pdf",
+      "sha256": "60831865b42f824c34ce29bd7f106b2d20c8aef7e469e6546a024a7692135e2e",
+      "bytes": 157624,
+      "downloaded": "2026-12-22",
+      "matches_reference_copy": null,
+      "notes": "Official URL no longer served (https://www.ugc.ac.lk/... and https://ugc.ac.lk/... HTTP 404, http://www.ugc.ac.lk/... connection failed, 2026-12-22). Archive SHA-1 digest U32Z6SYD2T6ESDLB42JHI5UX76BFMLPJ matches the downloaded bytes and is the same for the 20180826163955 and 20181221041416 snapshots. Title checked: 'UNIVERSITY ADMISSION - ACADEMIC YEAR 2017/2018', 'G.C.E. (Advanced Level) Examination held in August, 2017'. Not in the reference dataset."
+    },
+    {
       "academic_year": "2023/2024",
       "syllabus": "combined",
       "path": "data/raw/2023_2024/COP_2023_2024-ENGLISH_AR_A4.pdf",
@@ -45,6 +58,21 @@
     {
       "academic_year": "2017/2018",
       "url_tried": "https://www.ugc.ac.lk/downloads/admissions/cutoff_2018/COP_2017_2018-ENGLISH.pdf",
+      "result": "HTTP 404 on 2026-12-22"
+    },
+    {
+      "academic_year": "2017/2018",
+      "url_tried": "https://www.ugc.ac.lk/attachments/2021_COP_2017_2018-ENGLISH.pdf",
+      "result": "HTTP 404 on 2026-12-22"
+    },
+    {
+      "academic_year": "2017/2018",
+      "url_tried": "http://www.ugc.ac.lk/attachments/2021_COP_2017_2018-ENGLISH.pdf",
+      "result": "connection failed on 2026-12-22"
+    },
+    {
+      "academic_year": "2017/2018",
+      "url_tried": "https://ugc.ac.lk/attachments/2021_COP_2017_2018-ENGLISH.pdf",
       "result": "HTTP 404 on 2026-12-22"
     }
   ]
