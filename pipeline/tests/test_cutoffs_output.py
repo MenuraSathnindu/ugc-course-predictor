@@ -9,6 +9,22 @@ from ugc_pipeline.reference import REPO_ROOT
 CUTOFFS = REPO_ROOT / "data" / "processed" / "cutoffs.parquet"
 EXPECTED_YEARS = [f"{y}/{y + 1}" for y in range(2016, 2026)]
 
+# Rows per (academic_year, syllabus): the reference counts (test_reference_output.py)
+# plus our own 2017/18 extraction (219 course-university pairs x 25 districts).
+EXPECTED_ROWS = {
+    ("2016/2017", "combined"): 5325,
+    ("2017/2018", "combined"): 5475,
+    ("2018/2019", "combined"): 5550,
+    ("2019/2020", "new"): 5700,
+    ("2019/2020", "old"): 5700,
+    ("2020/2021", "new"): 6175,
+    ("2021/2022", "combined"): 6375,
+    ("2022/2023", "combined"): 6525,
+    ("2023/2024", "combined"): 6550,
+    ("2024/2025", "combined"): 6650,
+    ("2025/2026", "combined"): 6500,
+}
+
 
 @pytest.fixture(scope="module")
 def cutoffs() -> pd.DataFrame:
@@ -52,3 +68,15 @@ def test_every_row_says_where_it_came_from(cutoffs: pd.DataFrame) -> None:
         | sources.str.startswith("madukamalruk/sri-lanka-ugc-cutoffs-dataset@")
     ).all()
     assert cutoffs["page"].notna().all()
+
+
+def test_row_counts_per_year(cutoffs: pd.DataFrame) -> None:
+    counts = cutoffs.groupby(["academic_year", "syllabus"]).size().to_dict()
+    assert counts == EXPECTED_ROWS
+    assert len(cutoffs) == 66525
+
+
+def test_2017_18_comes_from_the_official_pdf(cutoffs: pd.DataFrame) -> None:
+    rows = cutoffs[cutoffs["academic_year"] == "2017/2018"]
+    assert set(rows["source"]) == {"ugc-pdf:2021_COP_2017_2018-ENGLISH.pdf"}
+    assert set(rows["page"]) == set(range(1, 9))
