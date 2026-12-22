@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from ugc_pipeline.crosscheck import camelot_cells, word_cells
 from ugc_pipeline.extract_pdf import YearSpec, extract_pdf
 from ugc_pipeline.reference import REPO_ROOT
 
@@ -69,3 +70,28 @@ def test_golden_cells(pdf_name: str) -> None:
         assert match.iloc[0]["page"] == page
         assert _printed(match.iloc[0]) == printed, (course, university, district)
     assert (rows.groupby(["course", "university"])["district_id"].nunique() == 25).all()
+
+
+WORD_READER_PAGES = [
+    ("COP_2016_2017-ENGLISH.pdf", 1),  # rotated page
+    ("COP_2023_2024-ENGLISH_AR_A4.pdf", 12),
+    ("COP_2024_2025-ENGLISH_Final.pdf", 3),
+    ("COP_2025_2026-ENGLISH_Final.pdf", 1),
+    ("COP_2025_2026-ENGLISH_Final.pdf", 10),  # has an empty artefact column
+]
+
+
+@pytest.mark.needs_pdf
+@pytest.mark.parametrize(("pdf_name", "page"), WORD_READER_PAGES)
+def test_word_reader_agrees_with_camelot_on_every_cell(pdf_name: str, page: int) -> None:
+    """The no-grid word reader is the second opinion on camelot pages, so it must work
+    on real pages, where rotated header glyphs can carry upright=True from float noise."""
+    pdf = PDF_DIR / pdf_name
+    if not pdf.exists():
+        pytest.skip(f"{pdf} not fetched")
+
+    words = word_cells(pdf, page)
+    camelot = camelot_cells(pdf, page)
+
+    assert len(camelot) >= 25 * 10
+    assert words == camelot
