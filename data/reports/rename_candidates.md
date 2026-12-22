@@ -32,7 +32,7 @@ To merge a pair, add `a,b,note` to `mappings/course_merges.csv` and re-run
 | BUSINESS INFORMATION SYSTEMS (SPECIAL) | INFORMATION SYSTEMS | similar names, no Uni-Code evidence (University of Sri Jayewardenepura: 2016/2017-2018/2019 vs 2021/2022-2025/2026) |
 | BUSINESS INFORMATION SYSTEMS (SPECIAL) (BIS) | INFORMATION SYSTEMS | similar names, no Uni-Code evidence (University of Sri Jayewardenepura: 2019/2020 vs 2021/2022-2025/2026) |
 | ENGINEERING TECHNOLOGY | ENGINEERING TECHNOLOGY (ET) | similar names, no Uni-Code evidence (Rajarata University of Sri Lanka: 2016/2017-2018/2019 vs 2019/2020-2025/2026) |
-| ESTATE MANAGEMENT & VALUATION | REAL ESTATE MANAGEMENT & VALUATION | similar names, no Uni-Code evidence (University of Sri Jayewardenepura: 2016/2017-2021/2022 vs 2022/2023-2025/2026) |
+| ESTATE MANAGEMENT & VALUATION | REAL ESTATE MANAGEMENT & VALUATION | Uni-Code 017C at University of Sri Jayewardenepura, 2020/2021 -> 2022/2023; Handbook 2021/2022 not readable |
 | INFORMATION & COMMUNICATION TECHNOLOGY | INFORMATION AND COMMUNICATION TECHNOLOGY (ICT) | similar names, no Uni-Code evidence (Rajarata University of Sri Lanka: 2016/2017-2018/2019 vs 2019/2020-2025/2026) |
 | INFORMATION TECHNOLOGY | INFORMATION TECHNOLOGY (IT) | similar names, no Uni-Code evidence (University of Moratuwa: 2016/2017-2018/2019 vs 2019/2020-2025/2026) |
 | MANAGEMENT & INFORMATION TECHNOLOGY | MANAGEMENT AND INFORMATION TECHNOLOGY (MIT) | similar names, no Uni-Code evidence (University of Kelaniya: 2016/2017-2018/2019 vs 2019/2020-2022/2023) |

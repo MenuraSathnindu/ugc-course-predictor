@@ -294,7 +294,7 @@ def _handbook_notes(cutoffs: pd.DataFrame) -> list[str]:
         elif pairs["uni_code"].notna().any():
             state = (
                 f"read; `uni_code` filled for {pairs['uni_code'].notna().sum()} of "
-                f"{len(pairs)} cut-off columns (see handbook_todo.md for the rest)"
+                f"{len(pairs)} cut-off columns (any others are listed in handbook_todo.md)"
             )
         else:
             state = "read; no cut-off columns matched"

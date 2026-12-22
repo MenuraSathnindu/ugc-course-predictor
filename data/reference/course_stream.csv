@@ -5,7 +5,7 @@ course_code,course_id,stream,rule_note,has_subject_prerequisite,clause,source_pa
 004,agriculture,BIO,"§2.2.3.5, PDF p.59",True,2.2.3.5,59
 005,food-science-amp-nutrition,BIO,"§2.2.3.9, PDF p.60",True,2.2.3.9,60
 006,biological-science,BIO,"§2.2.3.14, PDF p.62",True,2.2.3.14,62
-007,,BIO,"§2.2.3.15, PDF p.63",True,2.2.3.15,63
+007,applied-sciences-bio-sc,BIO,"§2.2.3.15, PDF p.63",True,2.2.3.15,63
 008,engineering,PHYS,"§2.2.4.1, PDF p.75",True,2.2.4.1,75
 009,engineering-em,PHYS,"§2.2.4.2, PDF p.76",True,2.2.4.2,76
 010,engineering-tm,PHYS,"§2.2.4.3, PDF p.76",True,2.2.4.3,76
@@ -13,9 +13,9 @@ course_code,course_id,stream,rule_note,has_subject_prerequisite,clause,source_pa
 012,computer-science,PHYS,"§2.2.4.6, PDF p.77",True,2.2.4.6,77
 013,physical-science,PHYS,"§2.2.4.5, PDF p.77",True,2.2.4.5,77
 014,surveying-science,OTHER,"§2.2.8.4, PDF p.92",True,2.2.8.4,92
-015,,PHYS,"§2.2.4.7, PDF p.78",True,2.2.4.7,78
+015,applied-sciences-phy-sc,PHYS,"§2.2.4.7, PDF p.78",True,2.2.4.7,78
 016,management,COMMERCE,"§2.2.2.1, PDF p.50",True,2.2.2.1,50
-017,,COMMERCE,"§2.2.2.3, PDF p.50",True,2.2.2.3,50
+017,real-estate-management-amp-valuation,COMMERCE,"§2.2.2.3, PDF p.50",True,2.2.2.3,50
 018,commerce,COMMERCE,"§2.2.2.4, PDF p.50",True,2.2.2.4,50
 019,arts,ARTS,"§2.2.1.1, PDF p.38",True,2.2.1.1,38
 020,arts-sp-mass-media,ARTS,"§2.2.1.1 (1), PDF p.42",True,2.2.1.1,42
@@ -32,12 +32,12 @@ course_code,course_id,stream,rule_note,has_subject_prerequisite,clause,source_pa
 028,management-and-public-policy,COMMERCE,"§2.2.2.2, PDF p.50",True,2.2.2.2,50
 029,communication-studies,ARTS,"§2.2.1.1 (3), PDF p.43",True,2.2.1.1,43
 030,urban-informatics-and-planning,OTHER,"§2.2.8.5, PDF p.92",True,2.2.8.5,92
-031,,ARTS,"§2.2.1.1 (4), PDF p.44",False,2.2.1.1,44
-032,,BIO,"§2.2.3.11, PDF p.61",True,2.2.3.11,61
-033,,BIO,"§2.2.3.12, PDF p.61",True,2.2.3.12,61
+031,peace-amp-conflict-resolution,ARTS,"§2.2.1.1 (4), PDF p.44",False,2.2.1.1,44
+032,ayurveda-medicine-amp-surgery,BIO,"§2.2.3.11, PDF p.61",True,2.2.3.11,61
+033,unani-medicine-amp-surgery,BIO,"§2.2.3.12, PDF p.61",True,2.2.3.12,61
 034,fashion-design-amp-product-development,OTHER,"§2.2.8.7, PDF p.94",True,2.2.8.7,94
 035,food-science-amp-technology,BIO,"§2.2.3.10, PDF p.61",True,2.2.3.10,61
-036,,BIO,"§2.2.3.13, PDF p.62",True,2.2.3.13,62
+036,siddha-medicine-amp-surgery,BIO,"§2.2.3.13, PDF p.62",True,2.2.3.13,62
 037,nursing,BIO,"§2.2.3.17, PDF p.64",True,2.2.3.17,64
 038,information-and-communication-technology-ict,OTHER,"§2.2.8.28, PDF p.109",True,2.2.8.28,109
 039,agricultural-technology-amp-management,BIO,"§2.2.3.4, PDF p.58",True,2.2.3.4,58
@@ -134,8 +134,8 @@ course_code,course_id,stream,rule_note,has_subject_prerequisite,clause,source_pa
 131,financial-economics,COMMERCE,"§2.2.8.37, PDF p.113",True,2.2.8.37,113
 131,financial-economics,OTHER,"§2.2.8.37, PDF p.113",True,2.2.8.37,113
 132,english-language-amp-applied-linguistics,OTHER,"§2.2.8.38, PDF p.114",False,2.2.8.38,114
-133,,COMMERCE,"§2.2.2.8, PDF p.55",True,2.2.2.8,55
-134,,OTHER,"§2.2.8.39, PDF p.114",False,2.2.8.39,114
+133,banking-amp-insurance,COMMERCE,"§2.2.2.8, PDF p.55",True,2.2.2.8,55
+134,creative-music-technology-amp-production,OTHER,"§2.2.8.39, PDF p.114",False,2.2.8.39,114
 135,plantation-management-and-technology,OTHER,"§2.2.8.40, PDF p.115",True,2.2.8.40,115
 136,data-science,PHYS,"§2.2.4.13, PDF p.82",True,2.2.4.13,82
 137,primary-education,OTHER,"§2.2.8.41, PDF p.115",False,2.2.8.41,115

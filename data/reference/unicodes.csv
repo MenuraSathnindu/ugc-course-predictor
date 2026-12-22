@@ -26,9 +26,9 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2019/2020,006F,BIOLOGICAL SCIENCE,UNIVERSITY OF RUHUNA,biological-science,university-of-ruhuna,1440,"§2.2.3.9, PDF p.56",,"§2.2.3.9, PDF p.56",False,True,138
 2019/2020,006H,BIOLOGICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",biological-science,eastern-university-sri-lanka,1440,"§2.2.3.9, PDF p.56",,"§2.2.3.9, PDF p.56",False,True,138
 2019/2020,006J,BIOLOGICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,biological-science,south-eastern-university-of-sri-lanka,1440,"§2.2.3.9, PDF p.56",,"§2.2.3.9, PDF p.56",False,True,138
-2019/2020,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,320,"§2.2.3.10, PDF p.57",,"§2.2.3.10, PDF p.57",False,,138
-2019/2020,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,320,"§2.2.3.10, PDF p.57",,"§2.2.3.10, PDF p.57",False,,138
-2019/2020,007R,APPLIED SCIENCES (BIOLOGICAL SC.),UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS),,university-of-vavuniya-sri-lanka,320,"§2.2.3.10, PDF p.57",,"§2.2.3.10, PDF p.57",False,,138
+2019/2020,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,rajarata-university-of-sri-lanka,320,"§2.2.3.10, PDF p.57",,"§2.2.3.10, PDF p.57",False,True,138
+2019/2020,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,sabaragamuwa-university-of-sri-lanka,320,"§2.2.3.10, PDF p.57",,"§2.2.3.10, PDF p.57",False,True,138
+2019/2020,007R,APPLIED SCIENCES (BIOLOGICAL SC.),UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS),applied-sciences-bio-sc,university-of-vavuniya-sri-lanka,320,"§2.2.3.10, PDF p.57",,"§2.2.3.10, PDF p.57",False,True,138
 2019/2020,008B,ENGINEERING,UNIVERSITY OF PERADENIYA,engineering,university-of-peradeniya,2083,"§2.2.4.1, PDF p.67",,"§2.2.4.1, PDF p.67",False,True,138
 2019/2020,008C,ENGINEERING,UNIVERSITY OF SRI JAYEWARDENEPURA,engineering,university-of-sri-jayewardenepura,2083,"§2.2.4.1, PDF p.67",,"§2.2.4.1, PDF p.67",False,True,138
 2019/2020,008E,ENGINEERING,UNIVERSITY OF JAFFNA,engineering,university-of-jaffna,2083,"§2.2.4.1, PDF p.67",,"§2.2.4.1, PDF p.67",False,True,138
@@ -52,11 +52,11 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2019/2020,013H,PHYSICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",physical-science,eastern-university-sri-lanka,2015,"§2.2.4.4, PDF p.68",,"§2.2.4.4, PDF p.68",False,True,139
 2019/2020,013J,PHYSICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,physical-science,south-eastern-university-of-sri-lanka,2015,"§2.2.4.4, PDF p.68",,"§2.2.4.4, PDF p.68",False,True,139
 2019/2020,014L,SURVEYING SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,surveying-science,sabaragamuwa-university-of-sri-lanka,110,"§2.2.8.4, PDF p.83",,"§2.2.8.4, PDF p.83",False,True,139
-2019/2020,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,,139
-2019/2020,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,,139
-2019/2020,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,,wayamba-university-of-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,,139
-2019/2020,015R,APPLIED SCIENCES (PHYSICAL SC.),UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS),,university-of-vavuniya-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,,139
-2019/2020,015W,APPLIED SCIENCES (PHYSICAL SC.),EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),,trincomalee-campus-eastern-university-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,,139
+2019/2020,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,rajarata-university-of-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,True,139
+2019/2020,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,sabaragamuwa-university-of-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,True,139
+2019/2020,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,wayamba-university-of-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,True,139
+2019/2020,015R,APPLIED SCIENCES (PHYSICAL SC.),UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS),applied-sciences-phy-sc,university-of-vavuniya-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,True,139
+2019/2020,015W,APPLIED SCIENCES (PHYSICAL SC.),EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),applied-sciences-phy-sc,trincomalee-campus-eastern-university-sri-lanka,580,"§2.2.4.6, PDF p.70",,"§2.2.4.6, PDF p.70",False,True,139
 2019/2020,016A,MANAGEMENT,UNIVERSITY OF COLOMBO,management,university-of-colombo,4790,"§2.2.2.1, PDF p.48",,"§2.2.2.1, PDF p.48",False,True,139
 2019/2020,016B,MANAGEMENT,UNIVERSITY OF PERADENIYA,management,university-of-peradeniya,4790,"§2.2.2.1, PDF p.48",,"§2.2.2.1, PDF p.48",False,True,139
 2019/2020,016C,MANAGEMENT,UNIVERSITY OF SRI JAYEWARDENEPURA,management,university-of-sri-jayewardenepura,4790,"§2.2.2.1, PDF p.48",,"§2.2.2.1, PDF p.48",False,True,139
@@ -97,16 +97,16 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2019/2020,028C,MANAGEMENT (PUBLIC) SPECIAL,UNIVERSITY OF SRI JAYEWARDENEPURA,,university-of-sri-jayewardenepura,85,"§2.2.2.2, PDF p.48",,"§2.2.2.2, PDF p.48",False,,140
 2019/2020,029W,COMMUNICATION STUDIES,EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),communication-studies,trincomalee-campus-eastern-university-sri-lanka,200,"§2.2.1.1 (3), PDF p.42",English,"§2.2.1.1 (3), PDF p.42",False,True,140
 2019/2020,030G,TOWN & COUNTRY PLANNING,UNIVERSITY OF MORATUWA,town-amp-country-planning,university-of-moratuwa,55,"§2.2.8.5, PDF p.83",,"§2.2.8.5, PDF p.83",False,True,140
-2019/2020,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,,university-of-kelaniya,35,"§2.2.1.1 (4), PDF p.43",English,"§2.2.1.1 (4), PDF p.43",False,,140
+2019/2020,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,peace-amp-conflict-resolution,university-of-kelaniya,35,"§2.2.1.1 (4), PDF p.43",English,"§2.2.1.1 (4), PDF p.43",False,True,140
 2019/2020,032N,AYURVEDIC MEDICINE AND SURGERY,INSTITUTE OF INDIGENOUS MEDICINE,,institute-of-indigenous-medicine,300,"§2.2.3.6, PDF p.55",Sinhala,"§2.2.3.6, PDF p.55",False,,140
 2019/2020,032P,AYURVEDIC MEDICINE AND SURGERY,GAMPAHA WICKRAMARACHCHI AYURVEDA INSTITUTE,,,300,"§2.2.3.6, PDF p.55",Sinhala,"§2.2.3.6, PDF p.55",False,,140
-2019/2020,033N,UNANI MEDICINE AND SURGERY,INSTITUTE OF INDIGENOUS MEDICINE,,institute-of-indigenous-medicine,60,"§2.2.3.7, PDF p.56",English,"§2.2.3.7, PDF p.56",False,,140
+2019/2020,033N,UNANI MEDICINE AND SURGERY,INSTITUTE OF INDIGENOUS MEDICINE,unani-medicine-amp-surgery,institute-of-indigenous-medicine,60,"§2.2.3.7, PDF p.56",English,"§2.2.3.7, PDF p.56",False,True,140
 2019/2020,034G,FASHION DESIGN & PRODUCT DEVELOPMENT,UNIVERSITY OF MORATUWA,fashion-design-amp-product-development,university-of-moratuwa,50,"§2.2.8.7, PDF p.85",,"§2.2.8.7, PDF p.85",True,True,140
 2019/2020,035B,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF PERADENIYA,food-science-amp-technology,university-of-peradeniya,170,"§2.2.3.5, PDF p.55",,"§2.2.3.5, PDF p.55",False,True,140
 2019/2020,035C,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF SRI JAYEWARDENEPURA,food-science-amp-technology,university-of-sri-jayewardenepura,170,"§2.2.3.5, PDF p.55",,"§2.2.3.5, PDF p.55",False,True,140
 2019/2020,035L,FOOD SCIENCE & TECHNOLOGY,SABARAGAMUWA UNIVERSITY OF SRI LANKA,food-science-amp-technology,sabaragamuwa-university-of-sri-lanka,170,"§2.2.3.5, PDF p.55",,"§2.2.3.5, PDF p.55",False,True,140
-2019/2020,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,,university-of-jaffna,150,"§2.2.3.8, PDF p.56",,"§2.2.3.8, PDF p.56",False,,140
-2019/2020,036W,SIDDHA MEDICINE AND SURGERY,EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),,trincomalee-campus-eastern-university-sri-lanka,150,"§2.2.3.8, PDF p.56",,"§2.2.3.8, PDF p.56",False,,140
+2019/2020,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,siddha-medicine-amp-surgery,university-of-jaffna,150,"§2.2.3.8, PDF p.56",,"§2.2.3.8, PDF p.56",False,True,140
+2019/2020,036W,SIDDHA MEDICINE AND SURGERY,EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),siddha-medicine-amp-surgery,trincomalee-campus-eastern-university-sri-lanka,150,"§2.2.3.8, PDF p.56",,"§2.2.3.8, PDF p.56",False,True,140
 2019/2020,037A,NURSING,UNIVERSITY OF COLOMBO,nursing,university-of-colombo,450,"§2.2.3.12, PDF p.58",,"§2.2.3.12, PDF p.58",False,True,140
 2019/2020,037B,NURSING,UNIVERSITY OF PERADENIYA,nursing,university-of-peradeniya,450,"§2.2.3.12, PDF p.58",,"§2.2.3.12, PDF p.58",False,True,140
 2019/2020,037C,NURSING,UNIVERSITY OF SRI JAYEWARDENEPURA,nursing,university-of-sri-jayewardenepura,450,"§2.2.3.12, PDF p.58",,"§2.2.3.12, PDF p.58",False,True,140
@@ -252,9 +252,9 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2020/2021,006F,BIOLOGICAL SCIENCE,UNIVERSITY OF RUHUNA,biological-science,university-of-ruhuna,1686,"§2.2.3.9, PDF p.57",,"§2.2.3.9, PDF p.57",False,True,146
 2020/2021,006H,BIOLOGICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",biological-science,eastern-university-sri-lanka,1686,"§2.2.3.9, PDF p.57",,"§2.2.3.9, PDF p.57",False,True,146
 2020/2021,006J,BIOLOGICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,biological-science,south-eastern-university-of-sri-lanka,1686,"§2.2.3.9, PDF p.57",,"§2.2.3.9, PDF p.57",False,True,146
-2020/2021,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,410,"§2.2.3.10, PDF p.58",,"§2.2.3.10, PDF p.58",False,,146
-2020/2021,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,410,"§2.2.3.10, PDF p.58",,"§2.2.3.10, PDF p.58",False,,146
-2020/2021,007R,APPLIED SCIENCES (BIOLOGICAL SC.),UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS),,university-of-vavuniya-sri-lanka,410,"§2.2.3.10, PDF p.58",,"§2.2.3.10, PDF p.58",False,,146
+2020/2021,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,rajarata-university-of-sri-lanka,410,"§2.2.3.10, PDF p.58",,"§2.2.3.10, PDF p.58",False,True,146
+2020/2021,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,sabaragamuwa-university-of-sri-lanka,410,"§2.2.3.10, PDF p.58",,"§2.2.3.10, PDF p.58",False,True,146
+2020/2021,007R,APPLIED SCIENCES (BIOLOGICAL SC.),UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS),applied-sciences-bio-sc,university-of-vavuniya-sri-lanka,410,"§2.2.3.10, PDF p.58",,"§2.2.3.10, PDF p.58",False,True,146
 2020/2021,008B,ENGINEERING,UNIVERSITY OF PERADENIYA,engineering,university-of-peradeniya,2213,"§2.2.4.1, PDF p.71",,"§2.2.4.1, PDF p.71",False,True,146
 2020/2021,008C,ENGINEERING,UNIVERSITY OF SRI JAYEWARDENEPURA,engineering,university-of-sri-jayewardenepura,2213,"§2.2.4.1, PDF p.71",,"§2.2.4.1, PDF p.71",False,True,146
 2020/2021,008E,ENGINEERING,UNIVERSITY OF JAFFNA,engineering,university-of-jaffna,2213,"§2.2.4.1, PDF p.71",,"§2.2.4.1, PDF p.71",False,True,146
@@ -278,11 +278,11 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2020/2021,013H,PHYSICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",physical-science,eastern-university-sri-lanka,2327,"§2.2.4.4, PDF p.72",,"§2.2.4.4, PDF p.72",False,True,147
 2020/2021,013J,PHYSICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,physical-science,south-eastern-university-of-sri-lanka,2327,"§2.2.4.4, PDF p.72",,"§2.2.4.4, PDF p.72",False,True,147
 2020/2021,014L,SURVEYING SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,surveying-science,sabaragamuwa-university-of-sri-lanka,165,"§2.2.8.4, PDF p.89",,"§2.2.8.4, PDF p.89",False,True,147
-2020/2021,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,,147
-2020/2021,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,,147
-2020/2021,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,,wayamba-university-of-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,,147
-2020/2021,015R,APPLIED SCIENCES (PHYSICAL SC.),UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS),,university-of-vavuniya-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,,147
-2020/2021,015W,APPLIED SCIENCES (PHYSICAL SC.),EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),,trincomalee-campus-eastern-university-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,,147
+2020/2021,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,rajarata-university-of-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,True,147
+2020/2021,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,sabaragamuwa-university-of-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,True,147
+2020/2021,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,wayamba-university-of-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,True,147
+2020/2021,015R,APPLIED SCIENCES (PHYSICAL SC.),UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS),applied-sciences-phy-sc,university-of-vavuniya-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,True,147
+2020/2021,015W,APPLIED SCIENCES (PHYSICAL SC.),EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),applied-sciences-phy-sc,trincomalee-campus-eastern-university-sri-lanka,768,"§2.2.4.6, PDF p.74",,"§2.2.4.6, PDF p.74",False,True,147
 2020/2021,016A,MANAGEMENT,UNIVERSITY OF COLOMBO,management,university-of-colombo,5336,"§2.2.2.1, PDF p.48",,"§2.2.2.1, PDF p.48",False,True,147
 2020/2021,016B,MANAGEMENT,UNIVERSITY OF PERADENIYA,management,university-of-peradeniya,5336,"§2.2.2.1, PDF p.48",,"§2.2.2.1, PDF p.48",False,True,147
 2020/2021,016C,MANAGEMENT,UNIVERSITY OF SRI JAYEWARDENEPURA,management,university-of-sri-jayewardenepura,5336,"§2.2.2.1, PDF p.48",,"§2.2.2.1, PDF p.48",False,True,147
@@ -323,16 +323,16 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2020/2021,028C,MANAGEMENT (PUBLIC) HONOURS,UNIVERSITY OF SRI JAYEWARDENEPURA,management-public-honours,university-of-sri-jayewardenepura,114,"§2.2.2.2, PDF p.48",,"§2.2.2.2, PDF p.48",False,False,148
 2020/2021,029W,COMMUNICATION STUDIES,EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),communication-studies,trincomalee-campus-eastern-university-sri-lanka,200,"§2.2.1.1 (3), PDF p.42",English,"§2.2.1.1 (3), PDF p.42",False,True,148
 2020/2021,030G,TOWN & COUNTRY PLANNING,UNIVERSITY OF MORATUWA,town-amp-country-planning,university-of-moratuwa,88,"§2.2.8.5, PDF p.89",,"§2.2.8.5, PDF p.89",False,True,148
-2020/2021,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,,university-of-kelaniya,36,"§2.2.1.1 (4), PDF p.43",English,"§2.2.1.1 (4), PDF p.43",False,,148
+2020/2021,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,peace-amp-conflict-resolution,university-of-kelaniya,36,"§2.2.1.1 (4), PDF p.43",English,"§2.2.1.1 (4), PDF p.43",False,True,148
 2020/2021,032N,AYURVEDIC MEDICINE AND SURGERY,INSTITUTE OF INDIGENOUS MEDICINE,,institute-of-indigenous-medicine,383,"§2.2.3.6, PDF p.56",English,"§2.2.3.6, PDF p.56",False,,148
 2020/2021,032P,AYURVEDIC MEDICINE AND SURGERY,"THE GAMPAHA WICKRAMARACHCHI UNIVERSITY OF INDIGENOUS MEDICINE, SRI LANKA",,gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,383,"§2.2.3.6, PDF p.56",English,"§2.2.3.6, PDF p.56",False,,148
-2020/2021,033N,UNANI MEDICINE AND SURGERY,INSTITUTE OF INDIGENOUS MEDICINE,,institute-of-indigenous-medicine,89,"§2.2.3.7, PDF p.57",English,"§2.2.3.7, PDF p.57",False,,148
+2020/2021,033N,UNANI MEDICINE AND SURGERY,INSTITUTE OF INDIGENOUS MEDICINE,unani-medicine-amp-surgery,institute-of-indigenous-medicine,89,"§2.2.3.7, PDF p.57",English,"§2.2.3.7, PDF p.57",False,True,148
 2020/2021,034G,FASHION DESIGN & PRODUCT DEVELOPMENT,UNIVERSITY OF MORATUWA,fashion-design-amp-product-development,university-of-moratuwa,79,"§2.2.8.7, PDF p.91",,"§2.2.8.7, PDF p.91",True,True,148
 2020/2021,035B,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF PERADENIYA,food-science-amp-technology,university-of-peradeniya,218,"§2.2.3.5, PDF p.56",,"§2.2.3.5, PDF p.56",False,True,148
 2020/2021,035C,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF SRI JAYEWARDENEPURA,food-science-amp-technology,university-of-sri-jayewardenepura,218,"§2.2.3.5, PDF p.56",,"§2.2.3.5, PDF p.56",False,True,148
 2020/2021,035L,FOOD SCIENCE & TECHNOLOGY,SABARAGAMUWA UNIVERSITY OF SRI LANKA,food-science-amp-technology,sabaragamuwa-university-of-sri-lanka,218,"§2.2.3.5, PDF p.56",,"§2.2.3.5, PDF p.56",False,True,148
-2020/2021,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,,university-of-jaffna,247,"§2.2.3.8, PDF p.57",,"§2.2.3.8, PDF p.57",False,,148
-2020/2021,036W,SIDDHA MEDICINE AND SURGERY,EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.8, PDF p.57",,"§2.2.3.8, PDF p.57",False,,148
+2020/2021,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,siddha-medicine-amp-surgery,university-of-jaffna,247,"§2.2.3.8, PDF p.57",,"§2.2.3.8, PDF p.57",False,True,148
+2020/2021,036W,SIDDHA MEDICINE AND SURGERY,EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),siddha-medicine-amp-surgery,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.8, PDF p.57",,"§2.2.3.8, PDF p.57",False,True,148
 2020/2021,037A,NURSING,UNIVERSITY OF COLOMBO,nursing,university-of-colombo,559,"§2.2.3.12, PDF p.59",,"§2.2.3.12, PDF p.59",False,True,148
 2020/2021,037B,NURSING,UNIVERSITY OF PERADENIYA,nursing,university-of-peradeniya,559,"§2.2.3.12, PDF p.59",,"§2.2.3.12, PDF p.59",False,True,148
 2020/2021,037C,NURSING,UNIVERSITY OF SRI JAYEWARDENEPURA,nursing,university-of-sri-jayewardenepura,559,"§2.2.3.12, PDF p.59",,"§2.2.3.12, PDF p.59",False,True,148
@@ -497,9 +497,9 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2022/2023,006F,BIOLOGICAL SCIENCE,UNIVERSITY OF RUHUNA,biological-science,university-of-ruhuna,1686,"§2.2.3.9, PDF p.56",,"§2.2.3.9, PDF p.56",False,True,146
 2022/2023,006H,BIOLOGICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",biological-science,eastern-university-sri-lanka,1686,"§2.2.3.9, PDF p.56",,"§2.2.3.9, PDF p.56",False,True,146
 2022/2023,006J,BIOLOGICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,biological-science,south-eastern-university-of-sri-lanka,1686,"§2.2.3.9, PDF p.56",,"§2.2.3.9, PDF p.56",False,True,146
-2022/2023,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,410,"§2.2.3.10, PDF p.56",,"§2.2.3.10, PDF p.56",False,,146
-2022/2023,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,410,"§2.2.3.10, PDF p.56",,"§2.2.3.10, PDF p.56",False,,146
-2022/2023,007R,APPLIED SCIENCES (BIOLOGICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,410,"§2.2.3.10, PDF p.56",,"§2.2.3.10, PDF p.56",False,,146
+2022/2023,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,rajarata-university-of-sri-lanka,410,"§2.2.3.10, PDF p.56",,"§2.2.3.10, PDF p.56",False,True,146
+2022/2023,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,sabaragamuwa-university-of-sri-lanka,410,"§2.2.3.10, PDF p.56",,"§2.2.3.10, PDF p.56",False,True,146
+2022/2023,007R,APPLIED SCIENCES (BIOLOGICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",applied-sciences-bio-sc,university-of-vavuniya-sri-lanka,410,"§2.2.3.10, PDF p.56",,"§2.2.3.10, PDF p.56",False,True,146
 2022/2023,008B,ENGINEERING,UNIVERSITY OF PERADENIYA,engineering,university-of-peradeniya,2238,"§2.2.4.1, PDF p.69",,"§2.2.4.1, PDF p.69",False,True,146
 2022/2023,008C,ENGINEERING,UNIVERSITY OF SRI JAYEWARDENEPURA,engineering,university-of-sri-jayewardenepura,2238,"§2.2.4.1, PDF p.69",,"§2.2.4.1, PDF p.69",False,True,146
 2022/2023,008E,ENGINEERING,UNIVERSITY OF JAFFNA,engineering,university-of-jaffna,2238,"§2.2.4.1, PDF p.69",,"§2.2.4.1, PDF p.69",False,True,146
@@ -524,11 +524,11 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2022/2023,013H,PHYSICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",physical-science,eastern-university-sri-lanka,2327,"§2.2.4.5, PDF p.71",,"§2.2.4.5, PDF p.71",False,True,147
 2022/2023,013J,PHYSICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,physical-science,south-eastern-university-of-sri-lanka,2327,"§2.2.4.5, PDF p.71",,"§2.2.4.5, PDF p.71",False,True,147
 2022/2023,014L,SURVEYING SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,surveying-science,sabaragamuwa-university-of-sri-lanka,165,"§2.2.8.4, PDF p.87",,"§2.2.8.4, PDF p.87",False,True,147
-2022/2023,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,,147
-2022/2023,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,,147
-2022/2023,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,,wayamba-university-of-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,,147
-2022/2023,015R,APPLIED SCIENCES (PHYSICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,,147
-2022/2023,015W,APPLIED SCIENCES (PHYSICAL SC.),EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),,trincomalee-campus-eastern-university-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,,147
+2022/2023,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,rajarata-university-of-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,True,147
+2022/2023,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,sabaragamuwa-university-of-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,True,147
+2022/2023,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,wayamba-university-of-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,True,147
+2022/2023,015R,APPLIED SCIENCES (PHYSICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",applied-sciences-phy-sc,university-of-vavuniya-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,True,147
+2022/2023,015W,APPLIED SCIENCES (PHYSICAL SC.),EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),applied-sciences-phy-sc,trincomalee-campus-eastern-university-sri-lanka,768,"§2.2.4.7, PDF p.72",,"§2.2.4.7, PDF p.72",False,True,147
 2022/2023,016A,MANAGEMENT,UNIVERSITY OF COLOMBO,management,university-of-colombo,5430,"§2.2.2.1, PDF p.46",,"§2.2.2.1, PDF p.46",False,True,147
 2022/2023,016B,MANAGEMENT,UNIVERSITY OF PERADENIYA,management,university-of-peradeniya,5430,"§2.2.2.1, PDF p.46",,"§2.2.2.1, PDF p.46",False,True,147
 2022/2023,016C,MANAGEMENT,UNIVERSITY OF SRI JAYEWARDENEPURA,management,university-of-sri-jayewardenepura,5430,"§2.2.2.1, PDF p.46",,"§2.2.2.1, PDF p.46",False,True,147
@@ -540,7 +540,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2022/2023,016K,MANAGEMENT,RAJARATA UNIVERSITY OF SRI LANKA,management,rajarata-university-of-sri-lanka,5430,"§2.2.2.1, PDF p.46",,"§2.2.2.1, PDF p.46",False,True,147
 2022/2023,016L,MANAGEMENT,SABARAGAMUWA UNIVERSITY OF SRI LANKA,management,sabaragamuwa-university-of-sri-lanka,5430,"§2.2.2.1, PDF p.46",,"§2.2.2.1, PDF p.46",False,True,147
 2022/2023,016M,MANAGEMENT,WAYAMBA UNIVERSITY OF SRI LANKA,management,wayamba-university-of-sri-lanka,5430,"§2.2.2.1, PDF p.46",,"§2.2.2.1, PDF p.46",False,True,147
-2022/2023,017C,REAL ESTATE MANAGEMENT AND VALUATION,UNIVERSITY OF SRI JAYEWARDENEPURA,,university-of-sri-jayewardenepura,70,"§2.2.2.3, PDF p.46",,"§2.2.2.3, PDF p.46",False,,147
+2022/2023,017C,REAL ESTATE MANAGEMENT AND VALUATION,UNIVERSITY OF SRI JAYEWARDENEPURA,real-estate-management-amp-valuation,university-of-sri-jayewardenepura,70,"§2.2.2.3, PDF p.46",,"§2.2.2.3, PDF p.46",False,False,147
 2022/2023,018C,COMMERCE,UNIVERSITY OF SRI JAYEWARDENEPURA,commerce,university-of-sri-jayewardenepura,887,"§2.2.2.4, PDF p.46",,"§2.2.2.4, PDF p.46",False,True,147
 2022/2023,018D,COMMERCE,UNIVERSITY OF KELANIYA,commerce,university-of-kelaniya,887,"§2.2.2.4, PDF p.46",,"§2.2.2.4, PDF p.46",False,True,147
 2022/2023,018E,COMMERCE,UNIVERSITY OF JAFFNA,commerce,university-of-jaffna,887,"§2.2.2.4, PDF p.46",,"§2.2.2.4, PDF p.46",False,True,147
@@ -569,16 +569,16 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2022/2023,028C,MANAGEMENT (PUBLIC) HONOURS,UNIVERSITY OF SRI JAYEWARDENEPURA,management-public-honours,university-of-sri-jayewardenepura,100,"§2.2.2.2, PDF p.46",,"§2.2.2.2, PDF p.46",False,True,148
 2022/2023,029W,COMMUNICATION STUDIES,EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),communication-studies,trincomalee-campus-eastern-university-sri-lanka,200,"§2.2.1.1 (3), PDF p.40",English,"§2.2.1.1 (3), PDF p.40",False,True,148
 2022/2023,030G,TOWN & COUNTRY PLANNING,UNIVERSITY OF MORATUWA,town-amp-country-planning,university-of-moratuwa,88,"§2.2.8.5, PDF p.87",,"§2.2.8.5, PDF p.87",False,True,148
-2022/2023,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,,university-of-kelaniya,36,"§2.2.1.1 (4), PDF p.40",English,"§2.2.1.1 (4), PDF p.40",False,,148
+2022/2023,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,peace-amp-conflict-resolution,university-of-kelaniya,36,"§2.2.1.1 (4), PDF p.40",English,"§2.2.1.1 (4), PDF p.40",False,True,148
 2022/2023,032A,AYURVEDIC MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,,university-of-colombo,383,"§2.2.3.6, PDF p.55",English,"§2.2.3.6, PDF p.55",False,,148
 2022/2023,032P,AYURVEDIC MEDICINE AND SURGERY,"GAMPAHA WICKRAMARACHCHI UNIVERSITY OF INDIGENOUS MEDICINE, SRI LANKA",,gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,383,"§2.2.3.6, PDF p.55",English,"§2.2.3.6, PDF p.55",False,,148
-2022/2023,033A,UNANI MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,,university-of-colombo,89,"§2.2.3.7, PDF p.55",English,"§2.2.3.7, PDF p.55",False,,148
+2022/2023,033A,UNANI MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,unani-medicine-amp-surgery,university-of-colombo,89,"§2.2.3.7, PDF p.55",English,"§2.2.3.7, PDF p.55",False,False,148
 2022/2023,034G,FASHION DESIGN & PRODUCT DEVELOPMENT,UNIVERSITY OF MORATUWA,fashion-design-amp-product-development,university-of-moratuwa,79,"§2.2.8.7, PDF p.89",,"§2.2.8.7, PDF p.89",True,True,148
 2022/2023,035B,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF PERADENIYA,food-science-amp-technology,university-of-peradeniya,218,"§2.2.3.5, PDF p.54",,"§2.2.3.5, PDF p.54",False,True,148
 2022/2023,035C,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF SRI JAYEWARDENEPURA,food-science-amp-technology,university-of-sri-jayewardenepura,218,"§2.2.3.5, PDF p.54",,"§2.2.3.5, PDF p.54",False,True,148
 2022/2023,035L,FOOD SCIENCE & TECHNOLOGY,SABARAGAMUWA UNIVERSITY OF SRI LANKA,food-science-amp-technology,sabaragamuwa-university-of-sri-lanka,218,"§2.2.3.5, PDF p.54",,"§2.2.3.5, PDF p.54",False,True,148
-2022/2023,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,,university-of-jaffna,247,"§2.2.3.8, PDF p.55",,"§2.2.3.8, PDF p.55",False,,148
-2022/2023,036W,SIDDHA MEDICINE AND SURGERY,EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.8, PDF p.55",,"§2.2.3.8, PDF p.55",False,,148
+2022/2023,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,siddha-medicine-amp-surgery,university-of-jaffna,247,"§2.2.3.8, PDF p.55",,"§2.2.3.8, PDF p.55",False,True,148
+2022/2023,036W,SIDDHA MEDICINE AND SURGERY,EASTERN UNIVERSITY (TRINCOMALEE CAMPUS),siddha-medicine-amp-surgery,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.8, PDF p.55",,"§2.2.3.8, PDF p.55",False,True,148
 2022/2023,037A,NURSING,UNIVERSITY OF COLOMBO,nursing,university-of-colombo,568,"§2.2.3.12, PDF p.58",,"§2.2.3.12, PDF p.58",False,True,148
 2022/2023,037B,NURSING,UNIVERSITY OF PERADENIYA,nursing,university-of-peradeniya,568,"§2.2.3.12, PDF p.58",,"§2.2.3.12, PDF p.58",False,True,148
 2022/2023,037C,NURSING,UNIVERSITY OF SRI JAYEWARDENEPURA,nursing,university-of-sri-jayewardenepura,568,"§2.2.3.12, PDF p.58",,"§2.2.3.12, PDF p.58",False,True,148
@@ -719,8 +719,8 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2022/2023,130C,URBAN BIO RESOURCES,UNIVERSITY OF SRI JAYEWARDENEPURA,urban-bioresources,university-of-sri-jayewardenepura,50,"§2.2.3.33, PDF p.67",English,"§2.2.3.33, PDF p.67",False,True,152
 2022/2023,131C,FINANCIAL ECONOMICS,UNIVERSITY OF SRI JAYEWARDENEPURA,financial-economics,university-of-sri-jayewardenepura,50,"§2.2.8.43, PDF p.113",English,"§2.2.8.43, PDF p.113",False,True,152
 2022/2023,132U,ENGLISH LANGUAGE & APPLIED LINGUISTICS,UVA WELLASSA UNIVERSITY OF SRI LANKA,english-language-amp-applied-linguistics,uva-wellassa-university-of-sri-lanka,50,"§2.2.8.44, PDF p.114",English,"§2.2.8.44, PDF p.114",False,True,152
-2022/2023,133R,BANKING AND INSURANCE,"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,50,"§2.2.2.8, PDF p.50",English,"§2.2.2.8, PDF p.50",False,,152
-2022/2023,134C,CREATIVE MUSIC TECHNOLOGY AND PRODUCTION,UNIVERSITY OF SRI JAYEWARDENEPURA,,university-of-sri-jayewardenepura,50,"§2.2.8.45, PDF p.114","Sinhala, English","§2.2.8.45, PDF p.114",False,,152
+2022/2023,133R,BANKING AND INSURANCE,"UNIVERSITY OF VAVUNIYA, SRI LANKA",banking-amp-insurance,university-of-vavuniya-sri-lanka,50,"§2.2.2.8, PDF p.50",English,"§2.2.2.8, PDF p.50",False,True,152
+2022/2023,134C,CREATIVE MUSIC TECHNOLOGY AND PRODUCTION,UNIVERSITY OF SRI JAYEWARDENEPURA,creative-music-technology-amp-production,university-of-sri-jayewardenepura,50,"§2.2.8.45, PDF p.114","Sinhala, English","§2.2.8.45, PDF p.114",False,True,152
 2022/2023,135U,PLANTATION MANAGEMENT AND TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,plantation-management-and-technology,uva-wellassa-university-of-sri-lanka,216,"§2.2.8.46, PDF p.114",English,"§2.2.8.46, PDF p.114",False,False,152
 2022/2023,136L,DATA SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,data-science,sabaragamuwa-university-of-sri-lanka,50,"§2.2.4.14, PDF p.76",English,"§2.2.4.14, PDF p.76",False,False,152
 2022/2023,137A,PRIMARY EDUCATION,UNIVERSITY OF COLOMBO,primary-education,university-of-colombo,75,"§2.2.8.47, PDF p.115",Sinhala,"§2.2.8.47, PDF p.115",False,False,152
@@ -754,9 +754,9 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2023/2024,006F,BIOLOGICAL SCIENCE,UNIVERSITY OF RUHUNA,biological-science,university-of-ruhuna,1686,"§2.2.3.11, PDF p.60",,"§2.2.3.11, PDF p.60",False,True,148
 2023/2024,006H,BIOLOGICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",biological-science,eastern-university-sri-lanka,1686,"§2.2.3.11, PDF p.60",,"§2.2.3.11, PDF p.60",False,True,148
 2023/2024,006J,BIOLOGICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,biological-science,south-eastern-university-of-sri-lanka,1686,"§2.2.3.11, PDF p.60",,"§2.2.3.11, PDF p.60",False,True,148
-2023/2024,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,410,"§2.2.3.12, PDF p.61",,"§2.2.3.12, PDF p.61",False,,148
-2023/2024,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,410,"§2.2.3.12, PDF p.61",,"§2.2.3.12, PDF p.61",False,,148
-2023/2024,007R,APPLIED SCIENCES (BIOLOGICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,410,"§2.2.3.12, PDF p.61",,"§2.2.3.12, PDF p.61",False,,148
+2023/2024,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,rajarata-university-of-sri-lanka,410,"§2.2.3.12, PDF p.61",,"§2.2.3.12, PDF p.61",False,True,148
+2023/2024,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,sabaragamuwa-university-of-sri-lanka,410,"§2.2.3.12, PDF p.61",,"§2.2.3.12, PDF p.61",False,True,148
+2023/2024,007R,APPLIED SCIENCES (BIOLOGICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",applied-sciences-bio-sc,university-of-vavuniya-sri-lanka,410,"§2.2.3.12, PDF p.61",,"§2.2.3.12, PDF p.61",False,True,148
 2023/2024,008B,ENGINEERING,UNIVERSITY OF PERADENIYA,engineering,university-of-peradeniya,2238,"§2.2.4.1, PDF p.74",,"§2.2.4.1, PDF p.74",False,True,148
 2023/2024,008C,ENGINEERING,UNIVERSITY OF SRI JAYEWARDENEPURA,engineering,university-of-sri-jayewardenepura,2238,"§2.2.4.1, PDF p.74",,"§2.2.4.1, PDF p.74",False,True,148
 2023/2024,008E,ENGINEERING,UNIVERSITY OF JAFFNA,engineering,university-of-jaffna,2238,"§2.2.4.1, PDF p.74",,"§2.2.4.1, PDF p.74",False,True,148
@@ -781,11 +781,11 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2023/2024,013H,PHYSICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",physical-science,eastern-university-sri-lanka,2327,"§2.2.4.5, PDF p.76",,"§2.2.4.5, PDF p.76",False,True,149
 2023/2024,013J,PHYSICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,physical-science,south-eastern-university-of-sri-lanka,2327,"§2.2.4.5, PDF p.76",,"§2.2.4.5, PDF p.76",False,True,149
 2023/2024,014L,SURVEYING SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,surveying-science,sabaragamuwa-university-of-sri-lanka,165,"§2.2.8.4, PDF p.91",,"§2.2.8.4, PDF p.91",False,True,149
-2023/2024,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,,149
-2023/2024,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,,149
-2023/2024,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,,wayamba-university-of-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,,149
-2023/2024,015R,APPLIED SCIENCES (PHYSICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,,149
-2023/2024,015W,APPLIED SCIENCES (PHYSICAL SC.),"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",,trincomalee-campus-eastern-university-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,,149
+2023/2024,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,rajarata-university-of-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,True,149
+2023/2024,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,sabaragamuwa-university-of-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,True,149
+2023/2024,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,wayamba-university-of-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,True,149
+2023/2024,015R,APPLIED SCIENCES (PHYSICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",applied-sciences-phy-sc,university-of-vavuniya-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,True,149
+2023/2024,015W,APPLIED SCIENCES (PHYSICAL SC.),"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",applied-sciences-phy-sc,trincomalee-campus-eastern-university-sri-lanka,768,"§2.2.4.7, PDF p.77",,"§2.2.4.7, PDF p.77",False,True,149
 2023/2024,016A,MANAGEMENT,UNIVERSITY OF COLOMBO,management,university-of-colombo,5440,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,149
 2023/2024,016B,MANAGEMENT,UNIVERSITY OF PERADENIYA,management,university-of-peradeniya,5440,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,149
 2023/2024,016C,MANAGEMENT,UNIVERSITY OF SRI JAYEWARDENEPURA,management,university-of-sri-jayewardenepura,5440,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,149
@@ -797,7 +797,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2023/2024,016K,MANAGEMENT,RAJARATA UNIVERSITY OF SRI LANKA,management,rajarata-university-of-sri-lanka,5440,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,149
 2023/2024,016L,MANAGEMENT,SABARAGAMUWA UNIVERSITY OF SRI LANKA,management,sabaragamuwa-university-of-sri-lanka,5440,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,149
 2023/2024,016M,MANAGEMENT,WAYAMBA UNIVERSITY OF SRI LANKA,management,wayamba-university-of-sri-lanka,5440,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,149
-2023/2024,017C,REAL ESTATE MANAGEMENT AND VALUATION,UNIVERSITY OF SRI JAYEWARDENEPURA,,university-of-sri-jayewardenepura,70,"§2.2.2.3, PDF p.50",,"§2.2.2.3, PDF p.50",False,,149
+2023/2024,017C,REAL ESTATE MANAGEMENT AND VALUATION,UNIVERSITY OF SRI JAYEWARDENEPURA,real-estate-management-amp-valuation,university-of-sri-jayewardenepura,70,"§2.2.2.3, PDF p.50",,"§2.2.2.3, PDF p.50",False,True,149
 2023/2024,018C,COMMERCE,UNIVERSITY OF SRI JAYEWARDENEPURA,commerce,university-of-sri-jayewardenepura,887,"§2.2.2.4, PDF p.50",,"§2.2.2.4, PDF p.50",False,True,149
 2023/2024,018D,COMMERCE,UNIVERSITY OF KELANIYA,commerce,university-of-kelaniya,887,"§2.2.2.4, PDF p.50",,"§2.2.2.4, PDF p.50",False,True,149
 2023/2024,018E,COMMERCE,UNIVERSITY OF JAFFNA,commerce,university-of-jaffna,887,"§2.2.2.4, PDF p.50",,"§2.2.2.4, PDF p.50",False,True,149
@@ -812,7 +812,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2023/2024,019H,ARTS,"EASTERN UNIVERSITY, SRI LANKA",arts,eastern-university-sri-lanka,7083,"§2.2.1.1, PDF p.39",,"§2.2.1.1, PDF p.39",False,True,150
 2023/2024,019J,ARTS,SOUTH EASTERN UNIVERSITY OF SRI LANKA,arts,south-eastern-university-of-sri-lanka,7083,"§2.2.1.1, PDF p.39",,"§2.2.1.1, PDF p.39",False,True,150
 2023/2024,019K,ARTS,RAJARATA UNIVERSITY OF SRI LANKA,arts,rajarata-university-of-sri-lanka,7083,"§2.2.1.1, PDF p.39",,"§2.2.1.1, PDF p.39",False,True,150
-2023/2024,020S,ARTS (SP) - MASS MEDIA,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-mass-media,,110,"§2.2.1.1 (1), PDF p.42",,"§2.2.1.1 (1), PDF p.42",True,,150
+2023/2024,020S,ARTS (SP) - MASS MEDIA,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-mass-media,university-of-colombo-sri-palee-campus,110,"§2.2.1.1 (1), PDF p.42",,"§2.2.1.1 (1), PDF p.42",True,True,150
 2023/2024,021L,ARTS(SAB),SABARAGAMUWA UNIVERSITY OF SRI LANKA,arts-sab,sabaragamuwa-university-of-sri-lanka,350,"§2.2.1.1 (2), PDF p.43",,"§2.2.1.1 (2), PDF p.43",False,True,150
 2023/2024,022R,MANAGEMENT STUDIES (TV),"UNIVERSITY OF VAVUNIYA, SRI LANKA",management-studies-tv,university-of-vavuniya-sri-lanka,458,"§2.2.2.5, PDF p.53",,"§2.2.2.5, PDF p.53",False,True,150
 2023/2024,022W,MANAGEMENT STUDIES (TV),"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",management-studies-tv,trincomalee-campus-eastern-university-sri-lanka,458,"§2.2.2.5, PDF p.53",,"§2.2.2.5, PDF p.53",False,True,150
@@ -826,16 +826,16 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2023/2024,028C,MANAGEMENT (PUBLIC) HONOURS,UNIVERSITY OF SRI JAYEWARDENEPURA,management-public-honours,university-of-sri-jayewardenepura,100,"§2.2.2.2, PDF p.50",,"§2.2.2.2, PDF p.50",False,True,150
 2023/2024,029W,COMMUNICATION STUDIES,"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",communication-studies,trincomalee-campus-eastern-university-sri-lanka,200,"§2.2.1.1 (3), PDF p.44",English,"§2.2.1.1 (3), PDF p.44",False,True,150
 2023/2024,030G,TOWN & COUNTRY PLANNING,UNIVERSITY OF MORATUWA,town-amp-country-planning,university-of-moratuwa,88,"§2.2.8.5, PDF p.91",,"§2.2.8.5, PDF p.91",False,True,150
-2023/2024,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,,university-of-kelaniya,36,"§2.2.1.1 (4), PDF p.44",English,"§2.2.1.1 (4), PDF p.44",False,,150
+2023/2024,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,peace-amp-conflict-resolution,university-of-kelaniya,36,"§2.2.1.1 (4), PDF p.44",English,"§2.2.1.1 (4), PDF p.44",False,True,150
 2023/2024,032A,AYURVEDIC MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,,university-of-colombo,383,"§2.2.3.8, PDF p.59",English,"§2.2.3.8, PDF p.59",False,,150
 2023/2024,032P,AYURVEDIC MEDICINE AND SURGERY,"GAMPAHA WICKRAMARACHCHI UNIVERSITY OF INDIGENOUS MEDICINE, SRI LANKA",,gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,383,"§2.2.3.8, PDF p.59",English,"§2.2.3.8, PDF p.59",False,,150
-2023/2024,033A,UNANI MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,,university-of-colombo,89,"§2.2.3.9, PDF p.59",English,"§2.2.3.9, PDF p.59",False,,150
+2023/2024,033A,UNANI MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,unani-medicine-amp-surgery,university-of-colombo,89,"§2.2.3.9, PDF p.59",English,"§2.2.3.9, PDF p.59",False,True,150
 2023/2024,034G,FASHION DESIGN & PRODUCT DEVELOPMENT,UNIVERSITY OF MORATUWA,fashion-design-amp-product-development,university-of-moratuwa,79,"§2.2.8.7, PDF p.93",,"§2.2.8.7, PDF p.93",True,True,150
 2023/2024,035B,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF PERADENIYA,food-science-amp-technology,university-of-peradeniya,218,"§2.2.3.7, PDF p.59",,"§2.2.3.7, PDF p.59",False,True,150
 2023/2024,035C,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF SRI JAYEWARDENEPURA,food-science-amp-technology,university-of-sri-jayewardenepura,218,"§2.2.3.7, PDF p.59",,"§2.2.3.7, PDF p.59",False,True,150
 2023/2024,035L,FOOD SCIENCE & TECHNOLOGY,SABARAGAMUWA UNIVERSITY OF SRI LANKA,food-science-amp-technology,sabaragamuwa-university-of-sri-lanka,218,"§2.2.3.7, PDF p.59",,"§2.2.3.7, PDF p.59",False,True,150
-2023/2024,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,,university-of-jaffna,247,"§2.2.3.10, PDF p.60",,"§2.2.3.10, PDF p.60",False,,150
-2023/2024,036W,SIDDHA MEDICINE AND SURGERY,"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.10, PDF p.60",,"§2.2.3.10, PDF p.60",False,,150
+2023/2024,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,siddha-medicine-amp-surgery,university-of-jaffna,247,"§2.2.3.10, PDF p.60",,"§2.2.3.10, PDF p.60",False,True,150
+2023/2024,036W,SIDDHA MEDICINE AND SURGERY,"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",siddha-medicine-amp-surgery,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.10, PDF p.60",,"§2.2.3.10, PDF p.60",False,True,150
 2023/2024,037A,NURSING,UNIVERSITY OF COLOMBO,nursing,university-of-colombo,573,"§2.2.3.14, PDF p.62",,"§2.2.3.14, PDF p.62",False,True,150
 2023/2024,037B,NURSING,UNIVERSITY OF PERADENIYA,nursing,university-of-peradeniya,573,"§2.2.3.14, PDF p.62",,"§2.2.3.14, PDF p.62",False,True,150
 2023/2024,037C,NURSING,UNIVERSITY OF SRI JAYEWARDENEPURA,nursing,university-of-sri-jayewardenepura,573,"§2.2.3.14, PDF p.62",,"§2.2.3.14, PDF p.62",False,True,150
@@ -845,7 +845,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2023/2024,038K,INFORMATION AND COMMUNICATION TECHNOLOGY (ICT),RAJARATA UNIVERSITY OF SRI LANKA,information-and-communication-technology-ict,rajarata-university-of-sri-lanka,285,"§2.2.8.27, PDF p.108",English,"§2.2.8.27, PDF p.108",False,True,150
 2023/2024,038R,INFORMATION AND COMMUNICATION TECHNOLOGY (ICT),"UNIVERSITY OF VAVUNIYA, SRI LANKA",information-and-communication-technology-ict,university-of-vavuniya-sri-lanka,285,"§2.2.8.27, PDF p.108",English,"§2.2.8.27, PDF p.108",False,True,150
 2023/2024,039B,AGRICULTURAL TECHNOLOGY & MANAGEMENT,UNIVERSITY OF PERADENIYA,agricultural-technology-amp-management,university-of-peradeniya,221,"§2.2.3.4, PDF p.57",,"§2.2.3.4, PDF p.57",False,True,151
-2023/2024,041S,ARTS (SP) - PERFORMING ARTS,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-performing-arts,,110,"§2.2.1.1 (1), PDF p.42",,"§2.2.1.1 (1), PDF p.42",True,,150
+2023/2024,041S,ARTS (SP) - PERFORMING ARTS,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-performing-arts,university-of-colombo-sri-palee-campus,110,"§2.2.1.1 (1), PDF p.42",,"§2.2.1.1 (1), PDF p.42",True,True,150
 2023/2024,050K,HEALTH PROMOTION,RAJARATA UNIVERSITY OF SRI LANKA,health-promotion,rajarata-university-of-sri-lanka,103,"§2.2.3.13, PDF p.62",,"§2.2.3.13, PDF p.62",False,True,151
 2023/2024,051B,PHARMACY,UNIVERSITY OF PERADENIYA,pharmacy,university-of-peradeniya,239,"§2.2.3.15, PDF p.63",,"§2.2.3.15, PDF p.63",False,True,151
 2023/2024,051C,PHARMACY,UNIVERSITY OF SRI JAYEWARDENEPURA,pharmacy,university-of-sri-jayewardenepura,239,"§2.2.3.15, PDF p.63",,"§2.2.3.15, PDF p.63",False,True,151
@@ -872,15 +872,15 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2023/2024,067U,ANIMAL PRODUCTION AND FOOD TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,animal-production-and-food-technology,uva-wellassa-university-of-sri-lanka,108,"§2.2.3.27, PDF p.68",English,"§2.2.3.27, PDF p.68",False,True,151
 2023/2024,068C,MUSIC,UNIVERSITY OF SRI JAYEWARDENEPURA,music,university-of-sri-jayewardenepura,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",True,True,151
 2023/2024,068E,MUSIC,UNIVERSITY OF JAFFNA,music,university-of-jaffna,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",True,True,151
-2023/2024,068Y,MUSIC,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",music,,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",True,,151
+2023/2024,068Y,MUSIC,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",music,swami-vipulananda-institute-of-aesthetic-studies,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",True,True,151
 2023/2024,068Z,MUSIC,UNIVERSITY OF THE VISUAL & PERFORMING ARTS,music,university-of-the-visual-amp-performing-arts,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.47",True,True,151
 2023/2024,069E,DANCE,UNIVERSITY OF JAFFNA,dance,university-of-jaffna,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",True,True,151
-2023/2024,069Y,DANCE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",dance,,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",True,,151
+2023/2024,069Y,DANCE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",dance,swami-vipulananda-institute-of-aesthetic-studies,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",True,True,151
 2023/2024,069Z,DANCE,UNIVERSITY OF THE VISUAL & PERFORMING ARTS,dance,university-of-the-visual-amp-performing-arts,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",True,True,151
 2023/2024,070E,ART & DESIGN,UNIVERSITY OF JAFFNA,art-amp-design,university-of-jaffna,62,"§2.2.1.1 (9), PDF p.46",,"§2.2.1.1 (9), PDF p.46",True,True,151
-2023/2024,071Y,DRAMA & THEATRE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",drama-amp-theatre,,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.47",True,,151
+2023/2024,071Y,DRAMA & THEATRE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",drama-amp-theatre,swami-vipulananda-institute-of-aesthetic-studies,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.47",True,True,151
 2023/2024,071Z,DRAMA & THEATRE,UNIVERSITY OF THE VISUAL & PERFORMING ARTS,drama-amp-theatre,university-of-the-visual-amp-performing-arts,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.47",True,True,151
-2023/2024,072Y,VISUAL & TECHNOLOGICAL ARTS,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",visual-amp-technological-arts,,94,"§2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (10), PDF p.47",True,,151
+2023/2024,072Y,VISUAL & TECHNOLOGICAL ARTS,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",visual-amp-technological-arts,swami-vipulananda-institute-of-aesthetic-studies,94,"§2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (10), PDF p.47",True,True,151
 2023/2024,073U,EXPORT AGRICULTURE,UVA WELLASSA UNIVERSITY OF SRI LANKA,export-agriculture,uva-wellassa-university-of-sri-lanka,105,"§2.2.3.28, PDF p.68",English,"§2.2.3.28, PDF p.68",False,True,151
 2023/2024,075U,INDUSTRIAL INFORMATION TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,industrial-information-technology,uva-wellassa-university-of-sri-lanka,100,"§2.2.8.16, PDF p.101",English,"§2.2.8.16, PDF p.101",False,True,152
 2023/2024,076U,MINERAL RESOURCES AND TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,mineral-resources-and-technology,uva-wellassa-university-of-sri-lanka,106,"§2.2.8.17, PDF p.102",English,"§2.2.8.17, PDF p.102",False,True,152
@@ -975,8 +975,8 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2023/2024,130C,URBAN BIO RESOURCES,UNIVERSITY OF SRI JAYEWARDENEPURA,urban-bioresources,university-of-sri-jayewardenepura,50,"§2.2.3.35, PDF p.71",English,"§2.2.3.35, PDF p.71",False,True,154
 2023/2024,131C,FINANCIAL ECONOMICS,UNIVERSITY OF SRI JAYEWARDENEPURA,financial-economics,university-of-sri-jayewardenepura,50,"§2.2.8.42, PDF p.115",English,"§2.2.8.42, PDF p.115",False,True,154
 2023/2024,132U,ENGLISH LANGUAGE & APPLIED LINGUISTICS,UVA WELLASSA UNIVERSITY OF SRI LANKA,english-language-amp-applied-linguistics,uva-wellassa-university-of-sri-lanka,50,"§2.2.8.43, PDF p.115",English,"§2.2.8.43, PDF p.115",False,True,154
-2023/2024,133R,BANKING AND INSURANCE,"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,50,"§2.2.2.8, PDF p.54",English,"§2.2.2.8, PDF p.54",False,,154
-2023/2024,134C,CREATIVE MUSIC TECHNOLOGY AND PRODUCTION,UNIVERSITY OF SRI JAYEWARDENEPURA,,university-of-sri-jayewardenepura,50,"§2.2.8.44, PDF p.116","Sinhala, English","§2.2.8.44, PDF p.116",False,,154
+2023/2024,133R,BANKING AND INSURANCE,"UNIVERSITY OF VAVUNIYA, SRI LANKA",banking-amp-insurance,university-of-vavuniya-sri-lanka,50,"§2.2.2.8, PDF p.54",English,"§2.2.2.8, PDF p.54",False,True,154
+2023/2024,134C,CREATIVE MUSIC TECHNOLOGY AND PRODUCTION,UNIVERSITY OF SRI JAYEWARDENEPURA,creative-music-technology-amp-production,university-of-sri-jayewardenepura,50,"§2.2.8.44, PDF p.116","Sinhala, English","§2.2.8.44, PDF p.116",False,True,154
 2023/2024,135U,PLANTATION MANAGEMENT AND TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,plantation-management-and-technology,uva-wellassa-university-of-sri-lanka,216,"§2.2.8.45, PDF p.116",English,"§2.2.8.45, PDF p.116",False,True,154
 2023/2024,136L,DATA SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,data-science,sabaragamuwa-university-of-sri-lanka,65,"§2.2.4.13, PDF p.81",English,"§2.2.4.13, PDF p.81",False,True,154
 2023/2024,137A,PRIMARY EDUCATION,UNIVERSITY OF COLOMBO,primary-education,university-of-colombo,75,"§2.2.8.46, PDF p.117",Sinhala,"§2.2.8.46, PDF p.117",False,True,154
@@ -1011,9 +1011,9 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2024/2025,006F,BIOLOGICAL SCIENCE,UNIVERSITY OF RUHUNA,biological-science,university-of-ruhuna,1683,"§2.2.3.11, PDF p.62",,"§2.2.3.11, PDF p.62",False,True,150
 2024/2025,006H,BIOLOGICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",biological-science,eastern-university-sri-lanka,1683,"§2.2.3.11, PDF p.62",,"§2.2.3.11, PDF p.62",False,True,150
 2024/2025,006J,BIOLOGICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,biological-science,south-eastern-university-of-sri-lanka,1683,"§2.2.3.11, PDF p.62",,"§2.2.3.11, PDF p.62",False,True,150
-2024/2025,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,425,"§2.2.3.12, PDF p.63",,"§2.2.3.12, PDF p.63",False,,150
-2024/2025,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,425,"§2.2.3.12, PDF p.63",,"§2.2.3.12, PDF p.63",False,,150
-2024/2025,007R,APPLIED SCIENCES (BIOLOGICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,425,"§2.2.3.12, PDF p.63",,"§2.2.3.12, PDF p.63",False,,150
+2024/2025,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,rajarata-university-of-sri-lanka,425,"§2.2.3.12, PDF p.63",,"§2.2.3.12, PDF p.63",False,True,150
+2024/2025,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,sabaragamuwa-university-of-sri-lanka,425,"§2.2.3.12, PDF p.63",,"§2.2.3.12, PDF p.63",False,True,150
+2024/2025,007R,APPLIED SCIENCES (BIOLOGICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",applied-sciences-bio-sc,university-of-vavuniya-sri-lanka,425,"§2.2.3.12, PDF p.63",,"§2.2.3.12, PDF p.63",False,True,150
 2024/2025,008B,ENGINEERING,UNIVERSITY OF PERADENIYA,engineering,university-of-peradeniya,2238,"§2.2.4.1, PDF p.76",,"§2.2.4.1, PDF p.76",False,True,150
 2024/2025,008C,ENGINEERING,UNIVERSITY OF SRI JAYEWARDENEPURA,engineering,university-of-sri-jayewardenepura,2238,"§2.2.4.1, PDF p.76",,"§2.2.4.1, PDF p.76",False,True,150
 2024/2025,008E,ENGINEERING,UNIVERSITY OF JAFFNA,engineering,university-of-jaffna,2238,"§2.2.4.1, PDF p.76",,"§2.2.4.1, PDF p.76",False,True,150
@@ -1038,11 +1038,11 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2024/2025,013H,PHYSICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",physical-science,eastern-university-sri-lanka,2262,"§2.2.4.5, PDF p.78",,"§2.2.4.5, PDF p.78",False,True,151
 2024/2025,013J,PHYSICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,physical-science,south-eastern-university-of-sri-lanka,2262,"§2.2.4.5, PDF p.78",,"§2.2.4.5, PDF p.78",False,True,151
 2024/2025,014L,SURVEYING SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,surveying-science,sabaragamuwa-university-of-sri-lanka,165,"§2.2.8.4, PDF p.93",,"§2.2.8.4, PDF p.93",False,True,151
-2024/2025,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,,151
-2024/2025,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,,151
-2024/2025,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,,wayamba-university-of-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,,151
-2024/2025,015R,APPLIED SCIENCES (PHYSICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,,151
-2024/2025,015W,APPLIED SCIENCES (PHYSICAL SC.),"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",,trincomalee-campus-eastern-university-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,,151
+2024/2025,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,rajarata-university-of-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,True,151
+2024/2025,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,sabaragamuwa-university-of-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,True,151
+2024/2025,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,wayamba-university-of-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,True,151
+2024/2025,015R,APPLIED SCIENCES (PHYSICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",applied-sciences-phy-sc,university-of-vavuniya-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,True,151
+2024/2025,015W,APPLIED SCIENCES (PHYSICAL SC.),"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",applied-sciences-phy-sc,trincomalee-campus-eastern-university-sri-lanka,778,"§2.2.4.7, PDF p.79",,"§2.2.4.7, PDF p.79",False,True,151
 2024/2025,016A,MANAGEMENT,UNIVERSITY OF COLOMBO,management,university-of-colombo,5424,"§2.2.2.1, PDF p.51",,"§2.2.2.1, PDF p.51",False,True,151
 2024/2025,016B,MANAGEMENT,UNIVERSITY OF PERADENIYA,management,university-of-peradeniya,5424,"§2.2.2.1, PDF p.51",,"§2.2.2.1, PDF p.51",False,True,151
 2024/2025,016C,MANAGEMENT,UNIVERSITY OF SRI JAYEWARDENEPURA,management,university-of-sri-jayewardenepura,5424,"§2.2.2.1, PDF p.51",,"§2.2.2.1, PDF p.51",False,True,151
@@ -1054,7 +1054,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2024/2025,016K,MANAGEMENT,RAJARATA UNIVERSITY OF SRI LANKA,management,rajarata-university-of-sri-lanka,5424,"§2.2.2.1, PDF p.51",,"§2.2.2.1, PDF p.51",False,True,151
 2024/2025,016L,MANAGEMENT,SABARAGAMUWA UNIVERSITY OF SRI LANKA,management,sabaragamuwa-university-of-sri-lanka,5424,"§2.2.2.1, PDF p.51",,"§2.2.2.1, PDF p.51",False,True,151
 2024/2025,016M,MANAGEMENT,WAYAMBA UNIVERSITY OF SRI LANKA,management,wayamba-university-of-sri-lanka,5424,"§2.2.2.1, PDF p.51",,"§2.2.2.1, PDF p.51",False,True,151
-2024/2025,017C,REAL ESTATE MANAGEMENT AND VALUATION,UNIVERSITY OF SRI JAYEWARDENEPURA,,university-of-sri-jayewardenepura,70,"§2.2.2.3, PDF p.51",,"§2.2.2.3, PDF p.51",False,,151
+2024/2025,017C,REAL ESTATE MANAGEMENT AND VALUATION,UNIVERSITY OF SRI JAYEWARDENEPURA,real-estate-management-amp-valuation,university-of-sri-jayewardenepura,70,"§2.2.2.3, PDF p.51",,"§2.2.2.3, PDF p.51",False,True,151
 2024/2025,018C,COMMERCE,UNIVERSITY OF SRI JAYEWARDENEPURA,commerce,university-of-sri-jayewardenepura,884,"§2.2.2.4, PDF p.51",,"§2.2.2.4, PDF p.51",False,True,151
 2024/2025,018D,COMMERCE,UNIVERSITY OF KELANIYA,commerce,university-of-kelaniya,884,"§2.2.2.4, PDF p.51",,"§2.2.2.4, PDF p.51",False,True,151
 2024/2025,018E,COMMERCE,UNIVERSITY OF JAFFNA,commerce,university-of-jaffna,884,"§2.2.2.4, PDF p.51",,"§2.2.2.4, PDF p.51",False,True,151
@@ -1069,7 +1069,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2024/2025,019H,ARTS,"EASTERN UNIVERSITY, SRI LANKA",arts,eastern-university-sri-lanka,6983,"§2.2.1.1, PDF p.39",,"§2.2.1.1, PDF p.39",False,True,152
 2024/2025,019J,ARTS,SOUTH EASTERN UNIVERSITY OF SRI LANKA,arts,south-eastern-university-of-sri-lanka,6983,"§2.2.1.1, PDF p.39",,"§2.2.1.1, PDF p.39",False,True,152
 2024/2025,019K,ARTS,RAJARATA UNIVERSITY OF SRI LANKA,arts,rajarata-university-of-sri-lanka,6983,"§2.2.1.1, PDF p.39",,"§2.2.1.1, PDF p.39",False,True,152
-2024/2025,020S,ARTS (SP) - MASS MEDIA,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-mass-media,,110,"§2.2.1.1 (1), PDF p.43",Sinhala,"§2.2.1.1 (1), PDF p.43",True,,152
+2024/2025,020S,ARTS (SP) - MASS MEDIA,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-mass-media,university-of-colombo-sri-palee-campus,110,"§2.2.1.1 (1), PDF p.43",Sinhala,"§2.2.1.1 (1), PDF p.43",True,True,152
 2024/2025,021L,ARTS(SAB),SABARAGAMUWA UNIVERSITY OF SRI LANKA,arts-sab,sabaragamuwa-university-of-sri-lanka,350,"§2.2.1.1 (2), PDF p.44",,"§2.2.1.1 (2), PDF p.44",False,True,152
 2024/2025,022R,MANAGEMENT STUDIES (TV),"UNIVERSITY OF VAVUNIYA, SRI LANKA",management-studies-tv,university-of-vavuniya-sri-lanka,458,"§2.2.2.5, PDF p.54",,"§2.2.2.5, PDF p.54",False,True,152
 2024/2025,022W,MANAGEMENT STUDIES (TV),"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",management-studies-tv,trincomalee-campus-eastern-university-sri-lanka,458,"§2.2.2.5, PDF p.54",,"§2.2.2.5, PDF p.54",False,True,152
@@ -1083,16 +1083,16 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2024/2025,028C,MANAGEMENT AND PUBLIC POLICY,UNIVERSITY OF SRI JAYEWARDENEPURA,management-and-public-policy,university-of-sri-jayewardenepura,100,"§2.2.2.2, PDF p.51",,"§2.2.2.2, PDF p.51",False,False,152
 2024/2025,029W,COMMUNICATION STUDIES,"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",communication-studies,trincomalee-campus-eastern-university-sri-lanka,200,"§2.2.1.1 (3), PDF p.44",English,"§2.2.1.1 (3), PDF p.44",False,True,152
 2024/2025,030G,URBAN INFORMATICS AND PLANNING,UNIVERSITY OF MORATUWA,urban-informatics-and-planning,university-of-moratuwa,88,"§2.2.8.5, PDF p.93",,"§2.2.8.5, PDF p.93",False,False,152
-2024/2025,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,,university-of-kelaniya,33,"§2.2.1.1 (4), PDF p.45",English,"§2.2.1.1 (4), PDF p.45",False,,152
-2024/2025,032A,AYURVEDA MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,,university-of-colombo,383,"§2.2.3.8, PDF p.61",English,"§2.2.3.8, PDF p.61",False,,152
-2024/2025,032P,AYURVEDA MEDICINE AND SURGERY,"GAMPAHA WICKRAMARACHCHI UNIVERSITY OF INDIGENOUS MEDICINE, SRI LANKA",,gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,383,"§2.2.3.8, PDF p.61",English,"§2.2.3.8, PDF p.61",False,,152
-2024/2025,033A,UNANI MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,,university-of-colombo,89,"§2.2.3.9, PDF p.61",English,"§2.2.3.9, PDF p.61",False,,152
+2024/2025,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,peace-amp-conflict-resolution,university-of-kelaniya,33,"§2.2.1.1 (4), PDF p.45",English,"§2.2.1.1 (4), PDF p.45",False,True,152
+2024/2025,032A,AYURVEDA MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,ayurveda-medicine-amp-surgery,university-of-colombo,383,"§2.2.3.8, PDF p.61",English,"§2.2.3.8, PDF p.61",False,False,152
+2024/2025,032P,AYURVEDA MEDICINE AND SURGERY,"GAMPAHA WICKRAMARACHCHI UNIVERSITY OF INDIGENOUS MEDICINE, SRI LANKA",ayurveda-medicine-amp-surgery,gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,383,"§2.2.3.8, PDF p.61",English,"§2.2.3.8, PDF p.61",False,False,152
+2024/2025,033A,UNANI MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,unani-medicine-amp-surgery,university-of-colombo,89,"§2.2.3.9, PDF p.61",English,"§2.2.3.9, PDF p.61",False,True,152
 2024/2025,034G,FASHION DESIGN & PRODUCT DEVELOPMENT,UNIVERSITY OF MORATUWA,fashion-design-amp-product-development,university-of-moratuwa,79,"§2.2.8.7, PDF p.95",,"§2.2.8.7, PDF p.95",True,True,152
 2024/2025,035B,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF PERADENIYA,food-science-amp-technology,university-of-peradeniya,220,"§2.2.3.7, PDF p.61",,"§2.2.3.7, PDF p.61",False,True,152
 2024/2025,035C,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF SRI JAYEWARDENEPURA,food-science-amp-technology,university-of-sri-jayewardenepura,220,"§2.2.3.7, PDF p.61",,"§2.2.3.7, PDF p.61",False,True,152
 2024/2025,035L,FOOD SCIENCE & TECHNOLOGY,SABARAGAMUWA UNIVERSITY OF SRI LANKA,food-science-amp-technology,sabaragamuwa-university-of-sri-lanka,220,"§2.2.3.7, PDF p.61",,"§2.2.3.7, PDF p.61",False,True,152
-2024/2025,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,,university-of-jaffna,247,"§2.2.3.10, PDF p.62",,"§2.2.3.10, PDF p.62",False,,152
-2024/2025,036W,SIDDHA MEDICINE AND SURGERY,"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.10, PDF p.62",,"§2.2.3.10, PDF p.62",False,,152
+2024/2025,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,siddha-medicine-amp-surgery,university-of-jaffna,247,"§2.2.3.10, PDF p.62",,"§2.2.3.10, PDF p.62",False,True,152
+2024/2025,036W,SIDDHA MEDICINE AND SURGERY,"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",siddha-medicine-amp-surgery,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.10, PDF p.62",,"§2.2.3.10, PDF p.62",False,True,152
 2024/2025,037A,NURSING,UNIVERSITY OF COLOMBO,nursing,university-of-colombo,573,"§2.2.3.14, PDF p.64",,"§2.2.3.14, PDF p.64",False,True,152
 2024/2025,037B,NURSING,UNIVERSITY OF PERADENIYA,nursing,university-of-peradeniya,573,"§2.2.3.14, PDF p.64",,"§2.2.3.14, PDF p.64",False,True,152
 2024/2025,037C,NURSING,UNIVERSITY OF SRI JAYEWARDENEPURA,nursing,university-of-sri-jayewardenepura,573,"§2.2.3.14, PDF p.64",,"§2.2.3.14, PDF p.64",False,True,152
@@ -1102,7 +1102,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2024/2025,038K,INFORMATION AND COMMUNICATION TECHNOLOGY (ICT),RAJARATA UNIVERSITY OF SRI LANKA,information-and-communication-technology-ict,rajarata-university-of-sri-lanka,285,"§2.2.8.27, PDF p.110",English,"§2.2.8.27, PDF p.110",False,True,152
 2024/2025,038R,INFORMATION AND COMMUNICATION TECHNOLOGY (ICT),"UNIVERSITY OF VAVUNIYA, SRI LANKA",information-and-communication-technology-ict,university-of-vavuniya-sri-lanka,285,"§2.2.8.27, PDF p.110",English,"§2.2.8.27, PDF p.110",False,True,152
 2024/2025,039B,AGRICULTURAL TECHNOLOGY & MANAGEMENT,UNIVERSITY OF PERADENIYA,agricultural-technology-amp-management,university-of-peradeniya,221,"§2.2.3.4, PDF p.59",,"§2.2.3.4, PDF p.59",False,True,153
-2024/2025,041S,ARTS (SP) - PERFORMING ARTS,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-performing-arts,,110,"§2.2.1.1 (1), PDF p.43",Sinhala,"§2.2.1.1 (1), PDF p.43",True,,152
+2024/2025,041S,ARTS (SP) - PERFORMING ARTS,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-performing-arts,university-of-colombo-sri-palee-campus,110,"§2.2.1.1 (1), PDF p.43",Sinhala,"§2.2.1.1 (1), PDF p.43",True,True,152
 2024/2025,050K,HEALTH PROMOTION,RAJARATA UNIVERSITY OF SRI LANKA,health-promotion,rajarata-university-of-sri-lanka,103,"§2.2.3.13, PDF p.64",,"§2.2.3.13, PDF p.64",False,True,153
 2024/2025,051B,PHARMACY,UNIVERSITY OF PERADENIYA,pharmacy,university-of-peradeniya,239,"§2.2.3.15, PDF p.65",,"§2.2.3.15, PDF p.65",False,True,153
 2024/2025,051C,PHARMACY,UNIVERSITY OF SRI JAYEWARDENEPURA,pharmacy,university-of-sri-jayewardenepura,239,"§2.2.3.15, PDF p.65",,"§2.2.3.15, PDF p.65",False,True,153
@@ -1129,15 +1129,15 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2024/2025,067U,ANIMAL PRODUCTION AND FOOD TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,animal-production-and-food-technology,uva-wellassa-university-of-sri-lanka,108,"§2.2.3.27, PDF p.70",English,"§2.2.3.27, PDF p.70",False,True,153
 2024/2025,068C,MUSIC,UNIVERSITY OF SRI JAYEWARDENEPURA,music,university-of-sri-jayewardenepura,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",True,True,153
 2024/2025,068E,MUSIC,UNIVERSITY OF JAFFNA,music,university-of-jaffna,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",True,True,153
-2024/2025,068Y,MUSIC,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",music,,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",True,,153
+2024/2025,068Y,MUSIC,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",music,swami-vipulananda-institute-of-aesthetic-studies,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",True,True,153
 2024/2025,068Z,MUSIC,UNIVERSITY OF THE VISUAL & PERFORMING ARTS,music,university-of-the-visual-amp-performing-arts,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47; §2.2.1.1 (11), PDF p.48",True,True,153
 2024/2025,069E,DANCE,UNIVERSITY OF JAFFNA,dance,university-of-jaffna,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",True,True,153
-2024/2025,069Y,DANCE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",dance,,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",True,,153
+2024/2025,069Y,DANCE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",dance,swami-vipulananda-institute-of-aesthetic-studies,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",True,True,153
 2024/2025,069Z,DANCE,UNIVERSITY OF THE VISUAL & PERFORMING ARTS,dance,university-of-the-visual-amp-performing-arts,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (9), PDF p.46; §2.2.1.1 (10), PDF p.47",True,True,153
 2024/2025,070E,ART & DESIGN,UNIVERSITY OF JAFFNA,art-amp-design,university-of-jaffna,50,"§2.2.1.1 (9), PDF p.46",,"§2.2.1.1 (9), PDF p.46",True,True,153
-2024/2025,071Y,DRAMA & THEATRE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",drama-amp-theatre,,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (10), PDF p.47",True,,153
+2024/2025,071Y,DRAMA & THEATRE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",drama-amp-theatre,swami-vipulananda-institute-of-aesthetic-studies,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (10), PDF p.47",True,True,153
 2024/2025,071Z,DRAMA & THEATRE,UNIVERSITY OF THE VISUAL & PERFORMING ARTS,drama-amp-theatre,university-of-the-visual-amp-performing-arts,,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (8), PDF p.46; §2.2.1.1 (10), PDF p.47",True,True,153
-2024/2025,072Y,VISUAL & TECHNOLOGICAL ARTS,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",visual-amp-technological-arts,,94,"§2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (10), PDF p.47",True,,153
+2024/2025,072Y,VISUAL & TECHNOLOGICAL ARTS,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",visual-amp-technological-arts,swami-vipulananda-institute-of-aesthetic-studies,94,"§2.2.1.1 (10), PDF p.47",,"§2.2.1.1 (10), PDF p.47",True,True,153
 2024/2025,073U,EXPORT AGRICULTURE,UVA WELLASSA UNIVERSITY OF SRI LANKA,export-agriculture,uva-wellassa-university-of-sri-lanka,105,"§2.2.3.28, PDF p.70",English,"§2.2.3.28, PDF p.70",False,True,153
 2024/2025,075U,INDUSTRIAL INFORMATION TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,industrial-information-technology,uva-wellassa-university-of-sri-lanka,100,"§2.2.8.16, PDF p.103",English,"§2.2.8.16, PDF p.103",False,True,154
 2024/2025,076U,MINERAL RESOURCES AND TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,mineral-resources-and-technology,uva-wellassa-university-of-sri-lanka,106,"§2.2.8.17, PDF p.104",English,"§2.2.8.17, PDF p.104",False,True,154
@@ -1235,8 +1235,8 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2024/2025,130C,URBAN BIO RESOURCES,UNIVERSITY OF SRI JAYEWARDENEPURA,urban-bioresources,university-of-sri-jayewardenepura,50,"§2.2.3.35, PDF p.73",English,"§2.2.3.35, PDF p.73",False,True,156
 2024/2025,131C,FINANCIAL ECONOMICS,UNIVERSITY OF SRI JAYEWARDENEPURA,financial-economics,university-of-sri-jayewardenepura,50,"§2.2.8.42, PDF p.117",English,"§2.2.8.42, PDF p.117",False,True,156
 2024/2025,132U,ENGLISH LANGUAGE & APPLIED LINGUISTICS,UVA WELLASSA UNIVERSITY OF SRI LANKA,english-language-amp-applied-linguistics,uva-wellassa-university-of-sri-lanka,50,"§2.2.8.43, PDF p.117",English,"§2.2.8.43, PDF p.117",False,True,156
-2024/2025,133R,BANKING AND INSURANCE,"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,50,"§2.2.2.8, PDF p.55",English,"§2.2.2.8, PDF p.55",False,,156
-2024/2025,134C,CREATIVE MUSIC TECHNOLOGY AND PRODUCTION,UNIVERSITY OF SRI JAYEWARDENEPURA,,university-of-sri-jayewardenepura,50,"§2.2.8.44, PDF p.118","Sinhala, English","§2.2.8.44, PDF p.118",False,,156
+2024/2025,133R,BANKING AND INSURANCE,"UNIVERSITY OF VAVUNIYA, SRI LANKA",banking-amp-insurance,university-of-vavuniya-sri-lanka,50,"§2.2.2.8, PDF p.55",English,"§2.2.2.8, PDF p.55",False,True,156
+2024/2025,134C,CREATIVE MUSIC TECHNOLOGY AND PRODUCTION,UNIVERSITY OF SRI JAYEWARDENEPURA,creative-music-technology-amp-production,university-of-sri-jayewardenepura,50,"§2.2.8.44, PDF p.118","Sinhala, English","§2.2.8.44, PDF p.118",False,True,156
 2024/2025,135U,PLANTATION MANAGEMENT AND TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,plantation-management-and-technology,uva-wellassa-university-of-sri-lanka,216,"§2.2.8.45, PDF p.118",English,"§2.2.8.45, PDF p.118",False,True,156
 2024/2025,136L,DATA SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,data-science,sabaragamuwa-university-of-sri-lanka,65,"§2.2.4.13, PDF p.83",English,"§2.2.4.13, PDF p.83",False,True,156
 2024/2025,137A,PRIMARY EDUCATION,UNIVERSITY OF COLOMBO,primary-education,university-of-colombo,75,"§2.2.8.46, PDF p.119",Sinhala,"§2.2.8.46, PDF p.119",False,True,156
@@ -1272,9 +1272,9 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2025/2026,006F,BIOLOGICAL SCIENCE,UNIVERSITY OF RUHUNA,biological-science,university-of-ruhuna,1683,"§2.2.3.14, PDF p.62",,"§2.2.3.14, PDF p.62",False,True,149
 2025/2026,006H,BIOLOGICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",biological-science,eastern-university-sri-lanka,1683,"§2.2.3.14, PDF p.62",,"§2.2.3.14, PDF p.62",False,True,149
 2025/2026,006J,BIOLOGICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,biological-science,south-eastern-university-of-sri-lanka,1683,"§2.2.3.14, PDF p.62",,"§2.2.3.14, PDF p.62",False,True,149
-2025/2026,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,425,"§2.2.3.15, PDF p.63",,"§2.2.3.15, PDF p.63",False,,149
-2025/2026,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,425,"§2.2.3.15, PDF p.63",,"§2.2.3.15, PDF p.63",False,,149
-2025/2026,007R,APPLIED SCIENCES (BIOLOGICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,425,"§2.2.3.15, PDF p.63",,"§2.2.3.15, PDF p.63",False,,149
+2025/2026,007K,APPLIED SCIENCES (BIOLOGICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,rajarata-university-of-sri-lanka,425,"§2.2.3.15, PDF p.63",,"§2.2.3.15, PDF p.63",False,True,149
+2025/2026,007L,APPLIED SCIENCES (BIOLOGICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-bio-sc,sabaragamuwa-university-of-sri-lanka,425,"§2.2.3.15, PDF p.63",,"§2.2.3.15, PDF p.63",False,True,149
+2025/2026,007R,APPLIED SCIENCES (BIOLOGICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",applied-sciences-bio-sc,university-of-vavuniya-sri-lanka,425,"§2.2.3.15, PDF p.63",,"§2.2.3.15, PDF p.63",False,True,149
 2025/2026,008B,ENGINEERING,UNIVERSITY OF PERADENIYA,engineering,university-of-peradeniya,2238,"§2.2.4.1, PDF p.75",,"§2.2.4.1, PDF p.75",False,True,149
 2025/2026,008C,ENGINEERING,UNIVERSITY OF SRI JAYEWARDENEPURA,engineering,university-of-sri-jayewardenepura,2238,"§2.2.4.1, PDF p.75",,"§2.2.4.1, PDF p.75",False,True,149
 2025/2026,008E,ENGINEERING,UNIVERSITY OF JAFFNA,engineering,university-of-jaffna,2238,"§2.2.4.1, PDF p.75",,"§2.2.4.1, PDF p.75",False,True,149
@@ -1299,11 +1299,11 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2025/2026,013H,PHYSICAL SCIENCE,"EASTERN UNIVERSITY, SRI LANKA",physical-science,eastern-university-sri-lanka,2312,"§2.2.4.5, PDF p.77",,"§2.2.4.5, PDF p.77",False,True,150
 2025/2026,013J,PHYSICAL SCIENCE,SOUTH EASTERN UNIVERSITY OF SRI LANKA,physical-science,south-eastern-university-of-sri-lanka,2312,"§2.2.4.5, PDF p.77",,"§2.2.4.5, PDF p.77",False,True,150
 2025/2026,014L,SURVEYING SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,surveying-science,sabaragamuwa-university-of-sri-lanka,165,"§2.2.8.4, PDF p.92",,"§2.2.8.4, PDF p.92",False,True,150
-2025/2026,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,,rajarata-university-of-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,,150
-2025/2026,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,,sabaragamuwa-university-of-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,,150
-2025/2026,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,,wayamba-university-of-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,,150
-2025/2026,015R,APPLIED SCIENCES (PHYSICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,,150
-2025/2026,015W,APPLIED SCIENCES (PHYSICAL SC.),"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",,trincomalee-campus-eastern-university-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,,150
+2025/2026,015K,APPLIED SCIENCES (PHYSICAL SC.),RAJARATA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,rajarata-university-of-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,True,150
+2025/2026,015L,APPLIED SCIENCES (PHYSICAL SC.),SABARAGAMUWA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,sabaragamuwa-university-of-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,True,150
+2025/2026,015M,APPLIED SCIENCES (PHYSICAL SC.),WAYAMBA UNIVERSITY OF SRI LANKA,applied-sciences-phy-sc,wayamba-university-of-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,True,150
+2025/2026,015R,APPLIED SCIENCES (PHYSICAL SC.),"UNIVERSITY OF VAVUNIYA, SRI LANKA",applied-sciences-phy-sc,university-of-vavuniya-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,True,150
+2025/2026,015W,APPLIED SCIENCES (PHYSICAL SC.),"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",applied-sciences-phy-sc,trincomalee-campus-eastern-university-sri-lanka,778,"§2.2.4.7, PDF p.78",,"§2.2.4.7, PDF p.78",False,True,150
 2025/2026,016A,MANAGEMENT,UNIVERSITY OF COLOMBO,management,university-of-colombo,5474,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,150
 2025/2026,016B,MANAGEMENT,UNIVERSITY OF PERADENIYA,management,university-of-peradeniya,5474,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,150
 2025/2026,016C,MANAGEMENT,UNIVERSITY OF SRI JAYEWARDENEPURA,management,university-of-sri-jayewardenepura,5474,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,150
@@ -1315,7 +1315,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2025/2026,016K,MANAGEMENT,RAJARATA UNIVERSITY OF SRI LANKA,management,rajarata-university-of-sri-lanka,5474,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,150
 2025/2026,016L,MANAGEMENT,SABARAGAMUWA UNIVERSITY OF SRI LANKA,management,sabaragamuwa-university-of-sri-lanka,5474,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,150
 2025/2026,016M,MANAGEMENT,WAYAMBA UNIVERSITY OF SRI LANKA,management,wayamba-university-of-sri-lanka,5474,"§2.2.2.1, PDF p.50",,"§2.2.2.1, PDF p.50",False,True,150
-2025/2026,017C,REAL ESTATE MANAGEMENT AND VALUATION,UNIVERSITY OF SRI JAYEWARDENEPURA,,university-of-sri-jayewardenepura,70,"§2.2.2.3, PDF p.50",,"§2.2.2.3, PDF p.50",False,,150
+2025/2026,017C,REAL ESTATE MANAGEMENT AND VALUATION,UNIVERSITY OF SRI JAYEWARDENEPURA,real-estate-management-amp-valuation,university-of-sri-jayewardenepura,70,"§2.2.2.3, PDF p.50",,"§2.2.2.3, PDF p.50",False,True,150
 2025/2026,018C,COMMERCE,UNIVERSITY OF SRI JAYEWARDENEPURA,commerce,university-of-sri-jayewardenepura,884,"§2.2.2.4, PDF p.50",,"§2.2.2.4, PDF p.50",False,True,150
 2025/2026,018D,COMMERCE,UNIVERSITY OF KELANIYA,commerce,university-of-kelaniya,884,"§2.2.2.4, PDF p.50",,"§2.2.2.4, PDF p.50",False,True,150
 2025/2026,018E,COMMERCE,UNIVERSITY OF JAFFNA,commerce,university-of-jaffna,884,"§2.2.2.4, PDF p.50",,"§2.2.2.4, PDF p.50",False,True,150
@@ -1330,7 +1330,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2025/2026,019H,ARTS,"EASTERN UNIVERSITY, SRI LANKA",arts,eastern-university-sri-lanka,6983,"§2.2.1.1, PDF p.38",,"§2.2.1.1, PDF p.38",False,True,151
 2025/2026,019J,ARTS,SOUTH EASTERN UNIVERSITY OF SRI LANKA,arts,south-eastern-university-of-sri-lanka,6983,"§2.2.1.1, PDF p.38",,"§2.2.1.1, PDF p.38",False,True,151
 2025/2026,019K,ARTS,RAJARATA UNIVERSITY OF SRI LANKA,arts,rajarata-university-of-sri-lanka,6983,"§2.2.1.1, PDF p.38",,"§2.2.1.1, PDF p.38",False,True,151
-2025/2026,020S,ARTS (SP) - MASS MEDIA,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-mass-media,,110,"§2.2.1.1 (1), PDF p.42",Sinhala,"§2.2.1.1 (1), PDF p.42",True,,151
+2025/2026,020S,ARTS (SP) - MASS MEDIA,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-mass-media,university-of-colombo-sri-palee-campus,110,"§2.2.1.1 (1), PDF p.42",Sinhala,"§2.2.1.1 (1), PDF p.42",True,True,151
 2025/2026,021L,ARTS(SAB),SABARAGAMUWA UNIVERSITY OF SRI LANKA,arts-sab,sabaragamuwa-university-of-sri-lanka,350,"§2.2.1.1 (2), PDF p.43",,"§2.2.1.1 (2), PDF p.43",False,True,151
 2025/2026,022R,MANAGEMENT STUDIES (TV),"UNIVERSITY OF VAVUNIYA, SRI LANKA",management-studies-tv,university-of-vavuniya-sri-lanka,462,"§2.2.2.5, PDF p.53",,"§2.2.2.5, PDF p.53",False,True,151
 2025/2026,022W,MANAGEMENT STUDIES (TV),"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",management-studies-tv,trincomalee-campus-eastern-university-sri-lanka,462,"§2.2.2.5, PDF p.53",,"§2.2.2.5, PDF p.53",False,True,151
@@ -1344,16 +1344,16 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2025/2026,028C,MANAGEMENT AND PUBLIC POLICY,UNIVERSITY OF SRI JAYEWARDENEPURA,management-and-public-policy,university-of-sri-jayewardenepura,100,"§2.2.2.2, PDF p.50",,"§2.2.2.2, PDF p.50",False,True,151
 2025/2026,029W,COMMUNICATION STUDIES,"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",communication-studies,trincomalee-campus-eastern-university-sri-lanka,200,"§2.2.1.1 (3), PDF p.43",English,"§2.2.1.1 (3), PDF p.43",False,True,151
 2025/2026,030G,URBAN INFORMATICS AND PLANNING,UNIVERSITY OF MORATUWA,urban-informatics-and-planning,university-of-moratuwa,88,"§2.2.8.5, PDF p.92",,"§2.2.8.5, PDF p.92",False,True,151
-2025/2026,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,,university-of-kelaniya,33,"§2.2.1.1 (4), PDF p.44",English,"§2.2.1.1 (4), PDF p.44",False,,151
-2025/2026,032A,AYURVEDA MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,,university-of-colombo,383,"§2.2.3.11, PDF p.61",English,"§2.2.3.11, PDF p.61",False,,151
-2025/2026,032P,AYURVEDA MEDICINE AND SURGERY,"GAMPAHA WICKRAMARACHCHI UNIVERSITY OF INDIGENOUS MEDICINE, SRI LANKA",,gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,383,"§2.2.3.11, PDF p.61",English,"§2.2.3.11, PDF p.61",False,,151
-2025/2026,033A,UNANI MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,,university-of-colombo,89,"§2.2.3.12, PDF p.61",English,"§2.2.3.12, PDF p.61",False,,151
+2025/2026,031D,PEACE AND CONFLICT RESOLUTION,UNIVERSITY OF KELANIYA,peace-amp-conflict-resolution,university-of-kelaniya,33,"§2.2.1.1 (4), PDF p.44",English,"§2.2.1.1 (4), PDF p.44",False,True,151
+2025/2026,032A,AYURVEDA MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,ayurveda-medicine-amp-surgery,university-of-colombo,383,"§2.2.3.11, PDF p.61",English,"§2.2.3.11, PDF p.61",False,True,151
+2025/2026,032P,AYURVEDA MEDICINE AND SURGERY,"GAMPAHA WICKRAMARACHCHI UNIVERSITY OF INDIGENOUS MEDICINE, SRI LANKA",ayurveda-medicine-amp-surgery,gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,383,"§2.2.3.11, PDF p.61",English,"§2.2.3.11, PDF p.61",False,True,151
+2025/2026,033A,UNANI MEDICINE AND SURGERY,UNIVERSITY OF COLOMBO,unani-medicine-amp-surgery,university-of-colombo,89,"§2.2.3.12, PDF p.61",English,"§2.2.3.12, PDF p.61",False,True,151
 2025/2026,034G,FASHION DESIGN & PRODUCT DEVELOPMENT,UNIVERSITY OF MORATUWA,fashion-design-amp-product-development,university-of-moratuwa,79,"§2.2.8.7, PDF p.94",,"§2.2.8.7, PDF p.94",True,True,151
 2025/2026,035B,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF PERADENIYA,food-science-amp-technology,university-of-peradeniya,220,"§2.2.3.10, PDF p.61",,"§2.2.3.10, PDF p.61",False,True,151
 2025/2026,035C,FOOD SCIENCE & TECHNOLOGY,UNIVERSITY OF SRI JAYEWARDENEPURA,food-science-amp-technology,university-of-sri-jayewardenepura,220,"§2.2.3.10, PDF p.61",,"§2.2.3.10, PDF p.61",False,True,151
 2025/2026,035L,FOOD SCIENCE & TECHNOLOGY,SABARAGAMUWA UNIVERSITY OF SRI LANKA,food-science-amp-technology,sabaragamuwa-university-of-sri-lanka,220,"§2.2.3.10, PDF p.61",,"§2.2.3.10, PDF p.61",False,True,151
-2025/2026,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,,university-of-jaffna,247,"§2.2.3.13, PDF p.62",,"§2.2.3.13, PDF p.62",False,,151
-2025/2026,036W,SIDDHA MEDICINE AND SURGERY,"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.13, PDF p.62",,"§2.2.3.13, PDF p.62",False,,151
+2025/2026,036E,SIDDHA MEDICINE AND SURGERY,UNIVERSITY OF JAFFNA,siddha-medicine-amp-surgery,university-of-jaffna,247,"§2.2.3.13, PDF p.62",,"§2.2.3.13, PDF p.62",False,True,151
+2025/2026,036W,SIDDHA MEDICINE AND SURGERY,"TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA",siddha-medicine-amp-surgery,trincomalee-campus-eastern-university-sri-lanka,247,"§2.2.3.13, PDF p.62",,"§2.2.3.13, PDF p.62",False,True,151
 2025/2026,037A,NURSING,UNIVERSITY OF COLOMBO,nursing,university-of-colombo,573,"§2.2.3.17, PDF p.64",,"§2.2.3.17, PDF p.64",False,True,151
 2025/2026,037B,NURSING,UNIVERSITY OF PERADENIYA,nursing,university-of-peradeniya,573,"§2.2.3.17, PDF p.64",,"§2.2.3.17, PDF p.64",False,True,151
 2025/2026,037C,NURSING,UNIVERSITY OF SRI JAYEWARDENEPURA,nursing,university-of-sri-jayewardenepura,573,"§2.2.3.17, PDF p.64",,"§2.2.3.17, PDF p.64",False,True,151
@@ -1363,7 +1363,7 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2025/2026,038K,INFORMATION AND COMMUNICATION TECHNOLOGY (ICT),RAJARATA UNIVERSITY OF SRI LANKA,information-and-communication-technology-ict,rajarata-university-of-sri-lanka,285,"§2.2.8.28, PDF p.109",English,"§2.2.8.28, PDF p.109",False,True,151
 2025/2026,038R,INFORMATION AND COMMUNICATION TECHNOLOGY (ICT),"UNIVERSITY OF VAVUNIYA, SRI LANKA",information-and-communication-technology-ict,university-of-vavuniya-sri-lanka,285,"§2.2.8.28, PDF p.109",English,"§2.2.8.28, PDF p.109",False,True,151
 2025/2026,039B,AGRICULTURAL TECHNOLOGY & MANAGEMENT,UNIVERSITY OF PERADENIYA,agricultural-technology-amp-management,university-of-peradeniya,221,"§2.2.3.4, PDF p.58",,"§2.2.3.4, PDF p.58",False,True,151
-2025/2026,041S,ARTS (SP) - PERFORMING ARTS,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-performing-arts,,110,"§2.2.1.1 (1), PDF p.42",Sinhala,"§2.2.1.1 (1), PDF p.42",True,,151
+2025/2026,041S,ARTS (SP) - PERFORMING ARTS,"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",arts-sp-performing-arts,university-of-colombo-sri-palee-campus,110,"§2.2.1.1 (1), PDF p.42",Sinhala,"§2.2.1.1 (1), PDF p.42",True,True,151
 2025/2026,050K,HEALTH PROMOTION,RAJARATA UNIVERSITY OF SRI LANKA,health-promotion,rajarata-university-of-sri-lanka,103,"§2.2.3.16, PDF p.64",,"§2.2.3.16, PDF p.64",False,True,152
 2025/2026,051B,PHARMACY,UNIVERSITY OF PERADENIYA,pharmacy,university-of-peradeniya,239,"§2.2.3.18, PDF p.65",,"§2.2.3.18, PDF p.65",False,True,152
 2025/2026,051C,PHARMACY,UNIVERSITY OF SRI JAYEWARDENEPURA,pharmacy,university-of-sri-jayewardenepura,239,"§2.2.3.18, PDF p.65",,"§2.2.3.18, PDF p.65",False,True,152
@@ -1390,15 +1390,15 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2025/2026,067U,ANIMAL PRODUCTION AND FOOD TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,animal-production-and-food-technology,uva-wellassa-university-of-sri-lanka,108,"§2.2.3.27, PDF p.69",English,"§2.2.3.27, PDF p.69",False,True,152
 2025/2026,068C,MUSIC,UNIVERSITY OF SRI JAYEWARDENEPURA,music,university-of-sri-jayewardenepura,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",True,True,152
 2025/2026,068E,MUSIC,UNIVERSITY OF JAFFNA,music,university-of-jaffna,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",True,True,152
-2025/2026,068Y,MUSIC,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",music,,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",True,,152
+2025/2026,068Y,MUSIC,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",music,swami-vipulananda-institute-of-aesthetic-studies,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",True,True,152
 2025/2026,068Z,MUSIC,UNIVERSITY OF THE VISUAL & PERFORMING ARTS,music,university-of-the-visual-amp-performing-arts,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46; §2.2.1.1 (11), PDF p.47",True,True,152
 2025/2026,069E,DANCE,UNIVERSITY OF JAFFNA,dance,university-of-jaffna,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46",True,True,152
-2025/2026,069Y,DANCE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",dance,,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46",True,,152
+2025/2026,069Y,DANCE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",dance,swami-vipulananda-institute-of-aesthetic-studies,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46",True,True,152
 2025/2026,069Z,DANCE,UNIVERSITY OF THE VISUAL & PERFORMING ARTS,dance,university-of-the-visual-amp-performing-arts,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.46",True,True,152
 2025/2026,070E,ART & DESIGN,UNIVERSITY OF JAFFNA,art-amp-design,university-of-jaffna,50,"§2.2.1.1 (9), PDF p.45",,"§2.2.1.1 (9), PDF p.45",True,True,152
-2025/2026,071Y,DRAMA & THEATRE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",drama-amp-theatre,,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.46",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.46",True,,152
+2025/2026,071Y,DRAMA & THEATRE,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",drama-amp-theatre,swami-vipulananda-institute-of-aesthetic-studies,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.46",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.46",True,True,152
 2025/2026,071Z,DRAMA & THEATRE,UNIVERSITY OF THE VISUAL & PERFORMING ARTS,drama-amp-theatre,university-of-the-visual-amp-performing-arts,,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.46",,"§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.46",True,True,152
-2025/2026,072Y,VISUAL & TECHNOLOGICAL ARTS,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",visual-amp-technological-arts,,94,"§2.2.1.1 (10), PDF p.46",,"§2.2.1.1 (10), PDF p.46",True,,152
+2025/2026,072Y,VISUAL & TECHNOLOGICAL ARTS,"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",visual-amp-technological-arts,swami-vipulananda-institute-of-aesthetic-studies,94,"§2.2.1.1 (10), PDF p.46",,"§2.2.1.1 (10), PDF p.46",True,True,152
 2025/2026,073U,EXPORT AGRICULTURE,UVA WELLASSA UNIVERSITY OF SRI LANKA,export-agriculture,uva-wellassa-university-of-sri-lanka,105,"§2.2.3.28, PDF p.69",English,"§2.2.3.28, PDF p.69",False,True,152
 2025/2026,075U,INDUSTRIAL INFORMATION TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,industrial-information-technology,uva-wellassa-university-of-sri-lanka,100,"§2.2.8.16, PDF p.101",English,"§2.2.8.16, PDF p.101",False,True,152
 2025/2026,076U,MINERAL RESOURCES AND TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,mineral-resources-and-technology,uva-wellassa-university-of-sri-lanka,106,"§2.2.8.17, PDF p.102",English,"§2.2.8.17, PDF p.102",False,True,153
@@ -1488,8 +1488,8 @@ academic_year,uni_code,course_raw,university_raw,course_id,university_id,course_
 2025/2026,130C,URBAN BIO RESOURCES,UNIVERSITY OF SRI JAYEWARDENEPURA,urban-bioresources,university-of-sri-jayewardenepura,50,"§2.2.3.34, PDF p.72",English,"§2.2.3.34, PDF p.72",False,True,155
 2025/2026,131C,FINANCIAL ECONOMICS,UNIVERSITY OF SRI JAYEWARDENEPURA,financial-economics,university-of-sri-jayewardenepura,50,"§2.2.8.37, PDF p.113",English,"§2.2.8.37, PDF p.113",False,True,155
 2025/2026,132U,ENGLISH LANGUAGE & APPLIED LINGUISTICS,UVA WELLASSA UNIVERSITY OF SRI LANKA,english-language-amp-applied-linguistics,uva-wellassa-university-of-sri-lanka,50,"§2.2.8.38, PDF p.114",English,"§2.2.8.38, PDF p.114",False,True,155
-2025/2026,133R,BANKING AND INSURANCE,"UNIVERSITY OF VAVUNIYA, SRI LANKA",,university-of-vavuniya-sri-lanka,50,"§2.2.2.8, PDF p.55",English,"§2.2.2.8, PDF p.55",False,,155
-2025/2026,134C,CREATIVE MUSIC TECHNOLOGY AND PRODUCTION,UNIVERSITY OF SRI JAYEWARDENEPURA,,university-of-sri-jayewardenepura,50,"§2.2.8.39, PDF p.114","Sinhala, English","§2.2.8.39, PDF p.114",False,,155
+2025/2026,133R,BANKING AND INSURANCE,"UNIVERSITY OF VAVUNIYA, SRI LANKA",banking-amp-insurance,university-of-vavuniya-sri-lanka,50,"§2.2.2.8, PDF p.55",English,"§2.2.2.8, PDF p.55",False,True,155
+2025/2026,134C,CREATIVE MUSIC TECHNOLOGY AND PRODUCTION,UNIVERSITY OF SRI JAYEWARDENEPURA,creative-music-technology-amp-production,university-of-sri-jayewardenepura,50,"§2.2.8.39, PDF p.114","Sinhala, English","§2.2.8.39, PDF p.114",False,True,155
 2025/2026,135U,PLANTATION MANAGEMENT AND TECHNOLOGY,UVA WELLASSA UNIVERSITY OF SRI LANKA,plantation-management-and-technology,uva-wellassa-university-of-sri-lanka,216,"§2.2.8.40, PDF p.115",English,"§2.2.8.40, PDF p.115",False,True,155
 2025/2026,136L,DATA SCIENCE,SABARAGAMUWA UNIVERSITY OF SRI LANKA,data-science,sabaragamuwa-university-of-sri-lanka,65,"§2.2.4.13, PDF p.82",English,"§2.2.4.13, PDF p.82",False,True,155
 2025/2026,137A,PRIMARY EDUCATION,UNIVERSITY OF COLOMBO,primary-education,university-of-colombo,125,"§2.2.8.41, PDF p.115",Sinhala,"§2.2.8.41, PDF p.115",False,True,155

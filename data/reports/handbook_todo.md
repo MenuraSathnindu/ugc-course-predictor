@@ -13,35 +13,7 @@ Nothing below was guessed or fuzzy-matched into the data.
 
 ## 2025/2026 cut-off columns without exactly one Uni-Code
 
-The cut-off PDF and the Handbook spell these differently; both spellings are given.
-The possible Handbook counterpart (same university, or same course) is a suggestion
-only and was NOT applied. To accept one, add the Handbook spelling as an alias.
-
-| Cut-off course (printed) | Cut-off university (printed) | Problem | Possible Handbook counterpart (not applied) |
-| :--- | :--- | :--- | :--- |
-| APPLIED SCIENCES (BIO.SC) | Rajarata University of Sri Lanka | unmatched | 007K APPLIED SCIENCES (BIOLOGICAL SC.) / RAJARATA UNIVERSITY OF SRI LANKA; 015K APPLIED SCIENCES (PHYSICAL SC.) / RAJARATA UNIVERSITY OF SRI LANKA |
-| APPLIED SCIENCES (BIO.SC) | Sabaragamuwa University of Sri Lanka | unmatched | 007L APPLIED SCIENCES (BIOLOGICAL SC.) / SABARAGAMUWA UNIVERSITY OF SRI LANKA; 015L APPLIED SCIENCES (PHYSICAL SC.) / SABARAGAMUWA UNIVERSITY OF SRI LANKA |
-| APPLIED SCIENCES (BIO.SC) | University of Vavuniya, Sri Lanka | unmatched | 007R APPLIED SCIENCES (BIOLOGICAL SC.) / UNIVERSITY OF VAVUNIYA, SRI LANKA; 015R APPLIED SCIENCES (PHYSICAL SC.) / UNIVERSITY OF VAVUNIYA, SRI LANKA |
-| APPLIED SCIENCES (PHY.SC) | Rajarata University of Sri Lanka | unmatched | 007K APPLIED SCIENCES (BIOLOGICAL SC.) / RAJARATA UNIVERSITY OF SRI LANKA; 015K APPLIED SCIENCES (PHYSICAL SC.) / RAJARATA UNIVERSITY OF SRI LANKA |
-| APPLIED SCIENCES (PHY.SC) | Sabaragamuwa University of Sri Lanka | unmatched | 007L APPLIED SCIENCES (BIOLOGICAL SC.) / SABARAGAMUWA UNIVERSITY OF SRI LANKA; 015L APPLIED SCIENCES (PHYSICAL SC.) / SABARAGAMUWA UNIVERSITY OF SRI LANKA |
-| APPLIED SCIENCES (PHY.SC) | Trincomalee Campus, Eastern University, Sri Lanka | unmatched | 015W APPLIED SCIENCES (PHYSICAL SC.) / TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA |
-| APPLIED SCIENCES (PHY.SC) | University of Vavuniya, Sri Lanka | unmatched | 007R APPLIED SCIENCES (BIOLOGICAL SC.) / UNIVERSITY OF VAVUNIYA, SRI LANKA; 015R APPLIED SCIENCES (PHYSICAL SC.) / UNIVERSITY OF VAVUNIYA, SRI LANKA |
-| APPLIED SCIENCES (PHY.SC) | Wayamba University of Sri Lanka | unmatched | 015M APPLIED SCIENCES (PHYSICAL SC.) / WAYAMBA UNIVERSITY OF SRI LANKA |
-| ARTS (SP) / MASS MEDIA* # | University of Colombo - Sri Palee Campus | unmatched | 020S ARTS (SP) - MASS MEDIA / SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO |
-| ARTS (SP) / PERFORMING ARTS * # | University of Colombo - Sri Palee Campus | unmatched | 041S ARTS (SP) - PERFORMING ARTS / SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO |
-| AYURVEDA MEDICINE & SURGERY | Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka | unmatched | 032P AYURVEDA MEDICINE AND SURGERY / GAMPAHA WICKRAMARACHCHI UNIVERSITY OF INDIGENOUS MEDICINE, SRI LANKA |
-| AYURVEDA MEDICINE & SURGERY | University of Colombo | unmatched | 032A AYURVEDA MEDICINE AND SURGERY / UNIVERSITY OF COLOMBO; 033A UNANI MEDICINE AND SURGERY / UNIVERSITY OF COLOMBO |
-| BANKING & INSURANCE | University of Vavuniya, Sri Lanka | unmatched | 133R BANKING AND INSURANCE / UNIVERSITY OF VAVUNIYA, SRI LANKA |
-| CREATIVE MUSIC TECHNOLOGY & PRODUCTION | University of Sri Jayewardenepura | unmatched | 134C CREATIVE MUSIC TECHNOLOGY AND PRODUCTION / UNIVERSITY OF SRI JAYEWARDENEPURA |
-| DANCE # | Swami Vipulananda Institute of Aesthetic Studies | unmatched | 069Y DANCE / SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA |
-| DRAMA & THEATRE # | Swami Vipulananda Institute of Aesthetic Studies | unmatched | 071Y DRAMA & THEATRE / SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA |
-| MUSIC # | Swami Vipulananda Institute of Aesthetic Studies | unmatched | 068Y MUSIC / SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA |
-| PEACE & CONFLICT RESOLUTION * | University of Kelaniya | unmatched | 031D PEACE AND CONFLICT RESOLUTION / UNIVERSITY OF KELANIYA |
-| REAL ESTATE MANAGEMENT & VALUATION | University of Sri Jayewardenepura | unmatched | 017C REAL ESTATE MANAGEMENT AND VALUATION / UNIVERSITY OF SRI JAYEWARDENEPURA |
-| SIDDHA MEDICINE & SURGERY | Trincomalee Campus, Eastern University, Sri Lanka | unmatched | 036W SIDDHA MEDICINE AND SURGERY / TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA |
-| SIDDHA MEDICINE & SURGERY | University of Jaffna | unmatched | 036E SIDDHA MEDICINE AND SURGERY / UNIVERSITY OF JAFFNA |
-| UNANI MEDICINE & SURGERY | University of Colombo | unmatched | 032A AYURVEDA MEDICINE AND SURGERY / UNIVERSITY OF COLOMBO; 033A UNANI MEDICINE AND SURGERY / UNIVERSITY OF COLOMBO |
-| VISUAL & TECHNOLOGICAL ARTS # | Swami Vipulananda Institute of Aesthetic Studies | unmatched | 072Y VISUAL & TECHNOLOGICAL ARTS / SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA |
+None.
 
 ## 2025/2026 Uni-Codes with no cut-off column
 
@@ -50,29 +22,6 @@ not know). `has_history` is empty where the names are not in the alias tables.
 
 | Uni-Code | Handbook course | Handbook university | course_id | university_id |
 | :--- | :--- | :--- | :--- | :--- |
-| 007K | APPLIED SCIENCES (BIOLOGICAL SC.) | RAJARATA UNIVERSITY OF SRI LANKA |  | rajarata-university-of-sri-lanka |
-| 007L | APPLIED SCIENCES (BIOLOGICAL SC.) | SABARAGAMUWA UNIVERSITY OF SRI LANKA |  | sabaragamuwa-university-of-sri-lanka |
-| 007R | APPLIED SCIENCES (BIOLOGICAL SC.) | UNIVERSITY OF VAVUNIYA, SRI LANKA |  | university-of-vavuniya-sri-lanka |
-| 015K | APPLIED SCIENCES (PHYSICAL SC.) | RAJARATA UNIVERSITY OF SRI LANKA |  | rajarata-university-of-sri-lanka |
-| 015L | APPLIED SCIENCES (PHYSICAL SC.) | SABARAGAMUWA UNIVERSITY OF SRI LANKA |  | sabaragamuwa-university-of-sri-lanka |
-| 015M | APPLIED SCIENCES (PHYSICAL SC.) | WAYAMBA UNIVERSITY OF SRI LANKA |  | wayamba-university-of-sri-lanka |
-| 015R | APPLIED SCIENCES (PHYSICAL SC.) | UNIVERSITY OF VAVUNIYA, SRI LANKA |  | university-of-vavuniya-sri-lanka |
-| 015W | APPLIED SCIENCES (PHYSICAL SC.) | TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA |  | trincomalee-campus-eastern-university-sri-lanka |
-| 017C | REAL ESTATE MANAGEMENT AND VALUATION | UNIVERSITY OF SRI JAYEWARDENEPURA |  | university-of-sri-jayewardenepura |
-| 020S | ARTS (SP) - MASS MEDIA | SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO | arts-sp-mass-media |  |
-| 041S | ARTS (SP) - PERFORMING ARTS | SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO | arts-sp-performing-arts |  |
-| 031D | PEACE AND CONFLICT RESOLUTION | UNIVERSITY OF KELANIYA |  | university-of-kelaniya |
-| 032A | AYURVEDA MEDICINE AND SURGERY | UNIVERSITY OF COLOMBO |  | university-of-colombo |
-| 032P | AYURVEDA MEDICINE AND SURGERY | GAMPAHA WICKRAMARACHCHI UNIVERSITY OF INDIGENOUS MEDICINE, SRI LANKA |  | gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka |
-| 033A | UNANI MEDICINE AND SURGERY | UNIVERSITY OF COLOMBO |  | university-of-colombo |
-| 036E | SIDDHA MEDICINE AND SURGERY | UNIVERSITY OF JAFFNA |  | university-of-jaffna |
-| 036W | SIDDHA MEDICINE AND SURGERY | TRINCOMALEE CAMPUS, EASTERN UNIVERSITY, SRI LANKA |  | trincomalee-campus-eastern-university-sri-lanka |
-| 068Y | MUSIC | SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA | music |  |
-| 069Y | DANCE | SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA | dance |  |
-| 071Y | DRAMA & THEATRE | SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA | drama-amp-theatre |  |
-| 072Y | VISUAL & TECHNOLOGICAL ARTS | SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA | visual-amp-technological-arts |  |
-| 133R | BANKING AND INSURANCE | UNIVERSITY OF VAVUNIYA, SRI LANKA |  | university-of-vavuniya-sri-lanka |
-| 134C | CREATIVE MUSIC TECHNOLOGY AND PRODUCTION | UNIVERSITY OF SRI JAYEWARDENEPURA |  | university-of-sri-jayewardenepura |
 
 ## Questions from reading the Handbooks
 
@@ -165,95 +114,12 @@ not know). `has_history` is empty where the names are not in the alias tables.
 | Year | Cut-off course (printed) | Cut-off university (printed) | Problem |
 | :--- | :--- | :--- | :--- |
 | 2019/2020 | AGRICULTURAL RESOURCE MANAGEMENT & TECHNOLOGY | University of Ruhuna | unmatched |
-| 2019/2020 | APPLIED SCIENCES (BIO.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2019/2020 | APPLIED SCIENCES (BIO.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2019/2020 | APPLIED SCIENCES (BIO.SC) | University of Jaffna - Vavuniya Campus | unmatched |
-| 2019/2020 | APPLIED SCIENCES (PHY.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2019/2020 | APPLIED SCIENCES (PHY.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2019/2020 | APPLIED SCIENCES (PHY.SC) | Eastern University - Trincomalee Campus | unmatched |
-| 2019/2020 | APPLIED SCIENCES (PHY.SC) | University of Jaffna - Vavuniya Campus | unmatched |
-| 2019/2020 | APPLIED SCIENCES (PHY.SC) | Wayamba University of Sri Lanka | unmatched |
 | 2019/2020 | AYURVEDIC MEDICINE & SURGERY | Gampaha Wickramaarachchi Ayurveda Institute | unmatched |
 | 2019/2020 | AYURVEDIC MEDICINE & SURGERY | Institute of Indigenous Medicine | unmatched |
 | 2019/2020 | MANAGEMENT (PUBLIC) SPECIAL | University of Sri Jayewardenepura | unmatched |
-| 2019/2020 | PEACE & CONFLICT RESOLUTION * | University of Kelaniya | unmatched |
-| 2019/2020 | SIDDHA MEDICINE & SURGERY | Eastern University - Trincomalee Campus | unmatched |
-| 2019/2020 | SIDDHA MEDICINE & SURGERY | University of Jaffna | unmatched |
-| 2019/2020 | UNANI MEDICINE & SURGERY | Institute of Indigenous Medicine | unmatched |
-| 2020/2021 | APPLIED SCIENCES (BIO.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2020/2021 | APPLIED SCIENCES (BIO.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2020/2021 | APPLIED SCIENCES (BIO.SC) | University of Vavuniya, Sri Lanka | unmatched |
-| 2020/2021 | APPLIED SCIENCES (PHY.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2020/2021 | APPLIED SCIENCES (PHY.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2020/2021 | APPLIED SCIENCES (PHY.SC) | Eastern University - Trincomalee Campus | unmatched |
-| 2020/2021 | APPLIED SCIENCES (PHY.SC) | University of Vavuniya, Sri Lanka | unmatched |
-| 2020/2021 | APPLIED SCIENCES (PHY.SC) | Wayamba University of Sri Lanka | unmatched |
 | 2020/2021 | AYURVEDIC MEDICINE & SURGERY | The Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka | unmatched |
 | 2020/2021 | AYURVEDIC MEDICINE & SURGERY | Institute of Indigenous Medicine | unmatched |
-| 2020/2021 | PEACE & CONFLICT RESOLUTION * | University of Kelaniya | unmatched |
-| 2020/2021 | SIDDHA MEDICINE & SURGERY | Eastern University - Trincomalee Campus | unmatched |
-| 2020/2021 | SIDDHA MEDICINE & SURGERY | University of Jaffna | unmatched |
-| 2020/2021 | UNANI MEDICINE & SURGERY | Institute of Indigenous Medicine | unmatched |
-| 2022/2023 | APPLIED SCIENCES (BIO.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2022/2023 | APPLIED SCIENCES (BIO.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2022/2023 | APPLIED SCIENCES (BIO.SC) | University of Vavuniya, Sri Lanka | unmatched |
-| 2022/2023 | APPLIED SCIENCES (PHY.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2022/2023 | APPLIED SCIENCES (PHY.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2022/2023 | APPLIED SCIENCES (PHY.SC) | Eastern University - Trincomalee Campus | unmatched |
-| 2022/2023 | APPLIED SCIENCES (PHY.SC) | University of Vavuniya, Sri Lanka | unmatched |
-| 2022/2023 | APPLIED SCIENCES (PHY.SC) | Wayamba University of Sri Lanka | unmatched |
 | 2022/2023 | AYURVEDIC MEDICINE & SURGERY | The Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka | unmatched |
 | 2022/2023 | AYURVEDIC MEDICINE & SURGERY | University of Colombo | unmatched |
-| 2022/2023 | BANKING & INSURANCE | University of Vavuniya, Sri Lanka | unmatched |
-| 2022/2023 | CREATIVE MUSIC TECHNOLOGY & PRODUCTION | University of Sri Jayewardenepura | unmatched |
-| 2022/2023 | PEACE & CONFLICT RESOLUTION * | University of Kelaniya | unmatched |
-| 2022/2023 | REAL ESTATE MANAGEMENT & VALUATION | University of Sri Jayewardenepura | unmatched |
-| 2022/2023 | SIDDHA MEDICINE & SURGERY | Eastern University - Trincomalee Campus | unmatched |
-| 2022/2023 | SIDDHA MEDICINE & SURGERY | University of Jaffna | unmatched |
-| 2022/2023 | UNANI MEDICINE & SURGERY | University of Colombo | unmatched |
-| 2023/2024 | APPLIED SCIENCES (BIO.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2023/2024 | APPLIED SCIENCES (BIO.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2023/2024 | APPLIED SCIENCES (BIO.SC) | University of Vavuniya, Sri Lanka | unmatched |
-| 2023/2024 | APPLIED SCIENCES (PHY.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2023/2024 | APPLIED SCIENCES (PHY.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2023/2024 | APPLIED SCIENCES (PHY.SC) | Eastern University - Trincomalee Campus | unmatched |
-| 2023/2024 | APPLIED SCIENCES (PHY.SC) | University of Vavuniya, Sri Lanka | unmatched |
-| 2023/2024 | APPLIED SCIENCES (PHY.SC) | Wayamba University of Sri Lanka | unmatched |
-| 2023/2024 | ARTS (SP) / MASS MEDIA* # | University of Colombo - Sri Palee Campus | unmatched |
-| 2023/2024 | ARTS (SP) / PERFORMING ARTS * # | University of Colombo - Sri Palee Campus | unmatched |
 | 2023/2024 | AYURVEDIC MEDICINE & SURGERY | The Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka | unmatched |
 | 2023/2024 | AYURVEDIC MEDICINE & SURGERY | University of Colombo | unmatched |
-| 2023/2024 | BANKING & INSURANCE | University of Vavuniya, Sri Lanka | unmatched |
-| 2023/2024 | CREATIVE MUSIC TECHNOLOGY & PRODUCTION | University of Sri Jayewardenepura | unmatched |
-| 2023/2024 | DANCE # | Swami Vipulananda Institute of Aesthetic Studies | unmatched |
-| 2023/2024 | DRAMA & THEATRE # | Swami Vipulananda Institute of Aesthetic Studies | unmatched |
-| 2023/2024 | MUSIC # | Swami Vipulananda Institute of Aesthetic Studies | unmatched |
-| 2023/2024 | PEACE & CONFLICT RESOLUTION * | University of Kelaniya | unmatched |
-| 2023/2024 | REAL ESTATE MANAGEMENT & VALUATION | University of Sri Jayewardenepura | unmatched |
-| 2023/2024 | SIDDHA MEDICINE & SURGERY | Eastern University - Trincomalee Campus | unmatched |
-| 2023/2024 | SIDDHA MEDICINE & SURGERY | University of Jaffna | unmatched |
-| 2023/2024 | UNANI MEDICINE & SURGERY | University of Colombo | unmatched |
-| 2023/2024 | VISUAL & TECHNOLOGICAL ARTS # | Swami Vipulananda Institute of Aesthetic Studies | unmatched |
-| 2024/2025 | APPLIED SCIENCES (BIO.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2024/2025 | APPLIED SCIENCES (BIO.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2024/2025 | APPLIED SCIENCES (BIO.SC) | University of Vavuniya, Sri Lanka | unmatched |
-| 2024/2025 | APPLIED SCIENCES (PHY.SC) | Rajarata University of Sri Lanka | unmatched |
-| 2024/2025 | APPLIED SCIENCES (PHY.SC) | Sabaragamuwa University of Sri Lanka | unmatched |
-| 2024/2025 | APPLIED SCIENCES (PHY.SC) | Trincomalee Campus, Eastern University, Sri Lanka | unmatched |
-| 2024/2025 | APPLIED SCIENCES (PHY.SC) | University of Vavuniya, Sri Lanka | unmatched |
-| 2024/2025 | APPLIED SCIENCES (PHY.SC) | Wayamba University of Sri Lanka | unmatched |
-| 2024/2025 | ARTS (SP) / MASS MEDIA* # | University of Colombo - Sri Palee Campus | unmatched |
-| 2024/2025 | ARTS (SP) / PERFORMING ARTS * # | University of Colombo - Sri Palee Campus | unmatched |
-| 2024/2025 | AYURVEDA MEDICINE & SURGERY | Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka | unmatched |
-| 2024/2025 | AYURVEDA MEDICINE & SURGERY | University of Colombo | unmatched |
-| 2024/2025 | BANKING & INSURANCE | University of Vavuniya, Sri Lanka | unmatched |
-| 2024/2025 | CREATIVE MUSIC TECHNOLOGY & PRODUCTION | University of Sri Jayewardenepura | unmatched |
-| 2024/2025 | DANCE # | Swami Vipulananda Institute of Aesthetic Studies | unmatched |
-| 2024/2025 | DRAMA & THEATRE # | Swami Vipulananda Institute of Aesthetic Studies | unmatched |
-| 2024/2025 | MUSIC # | Swami Vipulananda Institute of Aesthetic Studies | unmatched |
-| 2024/2025 | PEACE & CONFLICT RESOLUTION * | University of Kelaniya | unmatched |
-| 2024/2025 | REAL ESTATE MANAGEMENT & VALUATION | University of Sri Jayewardenepura | unmatched |
-| 2024/2025 | SIDDHA MEDICINE & SURGERY | Trincomalee Campus, Eastern University, Sri Lanka | unmatched |
-| 2024/2025 | SIDDHA MEDICINE & SURGERY | University of Jaffna | unmatched |
-| 2024/2025 | UNANI MEDICINE & SURGERY | University of Colombo | unmatched |
-| 2024/2025 | VISUAL & TECHNOLOGICAL ARTS # | Swami Vipulananda Institute of Aesthetic Studies | unmatched |
