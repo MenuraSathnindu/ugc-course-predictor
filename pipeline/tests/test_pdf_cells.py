@@ -48,3 +48,17 @@ def test_find_cell_ignores_markers_in_the_course_argument() -> None:
 
     assert find_cell(pdf, 4, "ARTS *", "Eastern University, Sri Lanka", "Vavuniya") == "1.0985"
     assert find_cell(pdf, 4, "ARTS", "Eastern University, Sri Lanka", "Vavuniya") == "1.0985"
+
+
+FIXTURES = REPO_ROOT / "pipeline" / "tests" / "fixtures" / "pdf"
+
+
+def test_picks_the_district_table_not_the_legend_box_on_a_rotated_page() -> None:
+    # On this /Rotate 90 page pdfplumber lists the 1-column legend box first.
+    grid = read_page_grid(FIXTURES / "rotated.pdf", page=1)
+
+    assert grid.headers == [
+        "MEDICINE (University of Colombo)",
+        "MEDICINE (University of Peradeniya)",
+    ]
+    assert grid.rows["GAMPAHA"] == ["2.2283", "2.0931"]

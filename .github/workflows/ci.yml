@@ -45,6 +45,26 @@ jobs:
       - name: Fetch reference dataset (pinned commit; PDFs for district-order and audit tests)
         run: uv run python ingest_reference.py --fetch-only
 
+      - name: Cache official UGC PDFs not in the reference dataset
+        uses: actions/cache@v6
+        with:
+          path: data/external/ugc-pdfs
+          key: ugc-pdfs-2017-2018-60831865
+
+      # Archived copy of the official file; sha256 recorded in data/sources.json.
+      # If the archive is unreachable, the 2017/18 golden tests skip; a wrong file fails.
+      - name: Fetch the 2017/18 official PDF (web.archive.org snapshot)
+        run: |
+          pdf=../data/external/ugc-pdfs/2021_COP_2017_2018-ENGLISH.pdf
+          sha=60831865b42f824c34ce29bd7f106b2d20c8aef7e469e6546a024a7692135e2e
+          mkdir -p ../data/external/ugc-pdfs
+          if [ ! -f "$pdf" ]; then
+            curl -sSfL --retry 3 --max-time 120 -o "$pdf" \
+              "https://web.archive.org/web/20180826142053id_/http://www.ugc.ac.lk:80/attachments/2021_COP_2017_2018-ENGLISH.pdf" \
+              || { echo "::warning::2017/18 PDF not fetched; its golden tests will skip"; rm -f "$pdf"; exit 0; }
+          fi
+          echo "$sha  $pdf" | sha256sum -c -
+
       - name: Pytest
         run: uv run pytest
 

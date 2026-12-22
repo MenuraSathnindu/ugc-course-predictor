@@ -1,0 +1,79 @@
+{
+  "description": "Provenance of every source PDF in data/raw/. Written by hand when a PDF is added; pipeline code never writes data/raw/.",
+  "sources": [
+    {
+      "academic_year": "2017/2018",
+      "syllabus": "combined",
+      "path": "data/raw/2017_2018/2021_COP_2017_2018-ENGLISH.pdf",
+      "kind": "cutoff_pdf",
+      "origin": "web.archive.org snapshot 20180826142053 of http://www.ugc.ac.lk/attachments/2021_COP_2017_2018-ENGLISH.pdf",
+      "url": "https://web.archive.org/web/20180826142053id_/http://www.ugc.ac.lk:80/attachments/2021_COP_2017_2018-ENGLISH.pdf",
+      "sha256": "60831865b42f824c34ce29bd7f106b2d20c8aef7e469e6546a024a7692135e2e",
+      "bytes": 157624,
+      "downloaded": "2026-12-22",
+      "matches_reference_copy": null,
+      "notes": "Official URL no longer served (https://www.ugc.ac.lk/... and https://ugc.ac.lk/... HTTP 404, http://www.ugc.ac.lk/... connection failed, 2026-12-22). Archive SHA-1 digest U32Z6SYD2T6ESDLB42JHI5UX76BFMLPJ matches the downloaded bytes and is the same for the 20180826163955 and 20181221041416 snapshots. Title checked: 'UNIVERSITY ADMISSION - ACADEMIC YEAR 2017/2018', 'G.C.E. (Advanced Level) Examination held in August, 2017'. Not in the reference dataset."
+    },
+    {
+      "academic_year": "2023/2024",
+      "syllabus": "combined",
+      "path": "data/raw/2023_2024/COP_2023_2024-ENGLISH_AR_A4.pdf",
+      "kind": "cutoff_pdf",
+      "origin": "official",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/cutoff_2024/COP_2023_2024-ENGLISH_AR_A4.pdf",
+      "sha256": "7d03c7e3e46e48fa34e8ad305a99e51c69b022dfb1844e841aadda706e466224",
+      "bytes": 952885,
+      "downloaded": "2026-12-22",
+      "matches_reference_copy": true,
+      "notes": "Downloaded from ugc.ac.lk; sha256 identical to madukamalruk/sri-lanka-ugc-cutoffs-dataset@578ee9d copy."
+    },
+    {
+      "academic_year": "2024/2025",
+      "syllabus": "combined",
+      "path": "data/raw/2024_2025/COP_2024_2025-ENGLISH_Final.pdf",
+      "kind": "cutoff_pdf",
+      "origin": "official",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/cutoff_2025/COP_2024_2025-ENGLISH_Final.pdf",
+      "sha256": "eee1dabff31ea41e619d60e372f9bd4032d79c86364babb00141ac63083bbcac",
+      "bytes": 816141,
+      "downloaded": "2026-12-22",
+      "matches_reference_copy": true,
+      "notes": "Downloaded from ugc.ac.lk; sha256 identical to madukamalruk/sri-lanka-ugc-cutoffs-dataset@578ee9d copy."
+    },
+    {
+      "academic_year": "2025/2026",
+      "syllabus": "combined",
+      "path": "data/raw/2025_2026/COP_2025_2026-ENGLISH_Final.pdf",
+      "kind": "cutoff_pdf",
+      "origin": "official",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/cutoff_2026/COP_2025_2026-ENGLISH_Final.pdf",
+      "sha256": "e1914bfbd287774c7879b7758eff9349c7a4ea40df4ca2ae9db92ac605e88ba0",
+      "bytes": 1017048,
+      "downloaded": "2026-12-22",
+      "matches_reference_copy": true,
+      "notes": "Downloaded from ugc.ac.lk; sha256 identical to madukamalruk/sri-lanka-ugc-cutoffs-dataset@578ee9d copy."
+    }
+  ],
+  "not_found": [
+    {
+      "academic_year": "2017/2018",
+      "url_tried": "https://www.ugc.ac.lk/downloads/admissions/cutoff_2018/COP_2017_2018-ENGLISH.pdf",
+      "result": "HTTP 404 on 2026-12-22"
+    },
+    {
+      "academic_year": "2017/2018",
+      "url_tried": "https://www.ugc.ac.lk/attachments/2021_COP_2017_2018-ENGLISH.pdf",
+      "result": "HTTP 404 on 2026-12-22"
+    },
+    {
+      "academic_year": "2017/2018",
+      "url_tried": "http://www.ugc.ac.lk/attachments/2021_COP_2017_2018-ENGLISH.pdf",
+      "result": "connection failed on 2026-12-22"
+    },
+    {
+      "academic_year": "2017/2018",
+      "url_tried": "https://ugc.ac.lk/attachments/2021_COP_2017_2018-ENGLISH.pdf",
+      "result": "HTTP 404 on 2026-12-22"
+    }
+  ]
+}

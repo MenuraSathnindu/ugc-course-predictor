@@ -17,8 +17,9 @@ web/                 React 18 + TS strict + Vite, Tailwind v4, shadcn/ui, Zustan
   src/components/    app components; src/components/ui = shadcn (generated)
   src/i18n/          i18next setup + locales/<lang>/common.json
   public/data/       pipeline output loaded by the app (incl. params.json)
-data/raw/            original UGC PDFs (git-ignored, NEVER edit)
-data/processed/      validated extracted tables
+data/raw/            original UGC PDFs, one folder per year (git-ignored, NEVER modified)
+data/sources.json    provenance of every PDF in data/raw (URL/origin, sha256, date)
+data/processed/      validated tables; cutoffs.parquet = merged dataset the app uses
 data/reference/      hand-checked tables (districts.csv: 25 districts, 16 EDDs;
                      ugc_order = row order in UGC PDFs, checked by test_district_order.py)
 data/reports/        extraction / audit reports
@@ -54,7 +55,8 @@ A PostToolUse hook formats edited files automatically (Prettier / ruff format).
   they clear.
 - Every results view renders `<EstimateNotice/>`.
 - Never invent cut-off numbers. Every row keeps `source_pdf` + `page`.
-- Never edit anything in `data/raw/`.
+- Never modify `data/raw/`; nothing in it is ever written by code. Record every PDF
+  added there in `data/sources.json`.
 - Cell statuses: `VALUE`, `NQC`, `NOT_OFFERED`.
 - The Uni-Code column is always named `uni_code` (never `unicode`). It is null until the
   Handbook Uni-Code list is imported; until then key courses on `(course, university)`.
@@ -62,6 +64,9 @@ A PostToolUse hook formats edited files automatically (Prettier / ruff format).
   Reference data (2016/17–2025/26, no 2017/18; 2020/21 new syllabus only) is in
   `data/processed/cutoffs_reference.parquet`; credit is in DATA_NOTICE.md.
 - Check PDF cells with `ugc_pipeline.pdf_cells` (pdfplumber grid), never `pdftotext -layout`.
+  `python -m ugc_pipeline.crosscheck` reads one cell with pdfplumber, camelot and words.
+- New year: PDF in `data/raw/<yyyy>_<yyyy>/`, then `extract_pdf --year`, `build_dataset`
+  (see pipeline/README.md). Merged data: `data/processed/cutoffs.parquet`.
 
 See `.claude/skills/ugc-data-extraction/SKILL.md` and
 `.claude/skills/prediction-engine/SKILL.md` before touching those areas. Use the
