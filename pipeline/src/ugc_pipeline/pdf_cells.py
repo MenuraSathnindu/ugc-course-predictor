@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pdfplumber
 from pdfplumber.page import Page
+from pdfplumber.utils import extract_text
 
 # A gap (in PDF points) between rotated characters wider than this is a word break.
 _WORD_GAP = 1.0
@@ -51,11 +52,15 @@ def _normalise(text: str) -> str:
     return "".join(text.split()).casefold()
 
 
-def _rotated_text(page: Page, bbox: tuple[float, float, float, float]) -> str:
-    chars = [c for c in page.crop(bbox).chars if c["text"].strip()]
+def rotated_chars_text(chars: list[dict]) -> str:
+    """Rebuild text printed rotated 90 degrees (reading bottom-to-top) from its characters.
+
+    Characters on the same vertical line share x0; lines are read left to right.
+    """
     lines: dict[int, list[dict]] = {}
     for char in chars:
-        lines.setdefault(round(char["x0"] / 3), []).append(char)
+        if char["text"].strip():
+            lines.setdefault(round(char["x0"] / 3), []).append(char)
 
     parts: list[str] = []
     for key in sorted(lines):
@@ -69,10 +74,24 @@ def _rotated_text(page: Page, bbox: tuple[float, float, float, float]) -> str:
     return " ".join(" ".join(parts).split())
 
 
-def _cell_text(page: Page, bbox: tuple[float, float, float, float] | None) -> str | None:
+def _rotated_text(page: Page, bbox: tuple[float, float, float, float]) -> str:
+    return rotated_chars_text(page.crop(bbox).chars)
+
+
+def _chars_in(chars: list[dict], bbox: tuple[float, float, float, float]) -> list[dict]:
+    """Characters whose centre lies inside bbox (each char belongs to exactly one cell)."""
+    x0, top, x1, bottom = bbox
+    return [
+        c
+        for c in chars
+        if x0 <= (c["x0"] + c["x1"]) / 2 <= x1 and top <= (c["top"] + c["bottom"]) / 2 <= bottom
+    ]
+
+
+def _cell_text(chars: list[dict], bbox: tuple[float, float, float, float] | None) -> str | None:
     if bbox is None:
         return None
-    return " ".join((page.crop(bbox).extract_text() or "").split())
+    return " ".join(extract_text(_chars_in(chars, bbox)).split())
 
 
 def read_page_table(page: Page, page_no: int) -> PageTable | None:
@@ -85,12 +104,15 @@ def read_page_table(page: Page, page_no: int) -> PageTable | None:
     if not tables:
         return None
     table = max(tables, key=lambda t: sum(len(r.cells) for r in t.rows))
+    chars = page.chars
     header_row, *body = table.rows
-    headers = [_rotated_text(page, cell) if cell else "" for cell in header_row.cells[1:]]
+    headers = [
+        rotated_chars_text(_chars_in(chars, cell)) if cell else "" for cell in header_row.cells[1:]
+    ]
     rows = []
     for row in body:
-        label = _cell_text(page, row.cells[0]) or ""
-        cells = [_cell_text(page, cell) for cell in row.cells[1:]]
+        label = _cell_text(chars, row.cells[0]) or ""
+        cells = [_cell_text(chars, cell) for cell in row.cells[1:]]
         rows.append(TableRow(label=label, cells=cells))
     return PageTable(page=page_no, headers=headers, rows=rows)
 
