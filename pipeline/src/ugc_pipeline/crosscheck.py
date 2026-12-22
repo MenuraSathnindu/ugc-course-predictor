@@ -97,13 +97,23 @@ def _is_value(text: str) -> bool:
     return text == "NQC" or bool(VALUE_RE.fullmatch(text))
 
 
+def _is_rotated(char: dict) -> bool:
+    """True for glyphs drawn sideways. Judged from the text matrix, not pdfminer's
+    `upright` flag, which float noise in real PDFs (a = d = -4e-09) sets to True."""
+    a, b, _c, _d, _e, _f = char["matrix"]
+    return abs(b) > abs(a)
+
+
 def word_cells(pdf_path: Path | str, page: int) -> CellMap:
     """Read a page from word coordinates only (no ruling lines, no table grid)."""
     ids = _district_ids()
     with pdfplumber.open(pdf_path) as pdf:
         pdf_page = pdf.pages[page - 1]
-        words = [w for w in pdf_page.extract_words() if w["upright"]]
-        rotated = [c for c in pdf_page.chars if not c["upright"] and c["text"].strip()]
+        horizontal = pdf_page.filter(
+            lambda obj: obj.get("object_type") != "char" or not _is_rotated(obj)
+        )
+        words = horizontal.extract_words()
+        rotated = [c for c in pdf_page.chars if _is_rotated(c) and c["text"].strip()]
 
     # 1. District rows: the left-most words of a line that spell a district name.
     lines: dict[int, list[dict]] = {}
