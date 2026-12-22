@@ -66,6 +66,7 @@ STREAM_COLUMNS = [
     "has_subject_prerequisite",
     "clause",
     "source_page",
+    "eligibility_uncertain",
 ]
 
 
@@ -235,7 +236,9 @@ def assemble(
     _write_csv(unicodes, reference_dir / UNICODES_CSV.name)
 
     latest = max(years, key=lambda y: year_start(y.academic_year))
-    _write_course_stream(latest, unicodes, reference_dir / COURSE_STREAM_CSV.name)
+    uncertain_csv = mappings_dir / "eligibility_uncertain.csv"
+    uncertain = set(_read_csv(uncertain_csv)["course_code"]) if uncertain_csv.exists() else set()
+    _write_course_stream(latest, unicodes, reference_dir / COURSE_STREAM_CSV.name, uncertain)
     _write_md(reports_dir / "edd_check.md", edd_report(latest))
     matched_codes = set(zip(joined["academic_year"], joined["uni_code"].fillna(""), strict=True))
     _write_md(
@@ -250,7 +253,11 @@ def assemble(
     )
 
 
-def _write_course_stream(latest: HandbookYear, unicodes: pd.DataFrame, path: Path) -> None:
+def _write_course_stream(
+    latest: HandbookYear, unicodes: pd.DataFrame, path: Path, uncertain: set[str]
+) -> None:
+    """Eligible streams per course code. `eligibility_uncertain` marks codes whose streams
+    the maintainer has not settled (mappings/eligibility_uncertain.csv)."""
     rows = unicodes[unicodes["academic_year"] == latest.academic_year]
     ids: dict[str, set[str]] = defaultdict(set)
     for code, course_id in zip(rows["uni_code"].str[:3], rows["course_id"], strict=True):
@@ -266,6 +273,7 @@ def _write_course_stream(latest: HandbookYear, unicodes: pd.DataFrame, path: Pat
                 "has_subject_prerequisite": s.has_subject_prerequisite,
                 "clause": s.clause,
                 "source_page": s.page,
+                "eligibility_uncertain": s.course_code in uncertain,
             }
             for s in latest.streams
         ],
