@@ -4,34 +4,6 @@ import pytest
 
 from ugc_pipeline.reference import District, load_districts
 
-UGC_ORDER = [
-    "Colombo",
-    "Gampaha",
-    "Kalutara",
-    "Kandy",
-    "Matale",
-    "Nuwara Eliya",
-    "Galle",
-    "Matara",
-    "Hambantota",
-    "Jaffna",
-    "Kilinochchi",
-    "Mannar",
-    "Vavuniya",
-    "Mullaitivu",
-    "Batticaloa",
-    "Ampara",
-    "Trincomalee",
-    "Kurunegala",
-    "Puttalam",
-    "Anuradhapura",
-    "Polonnaruwa",
-    "Badulla",
-    "Monaragala",
-    "Ratnapura",
-    "Kegalle",
-]
-
 EDDS = {
     "Nuwara Eliya",
     "Hambantota",
@@ -69,8 +41,8 @@ def test_edd_flags_match_the_official_list(districts: list[District]) -> None:
     assert {d.name_en for d in districts if d.is_edd} == EDDS
 
 
-def test_districts_are_in_ugc_column_order(districts: list[District]) -> None:
-    assert [d.name_en for d in districts] == UGC_ORDER
+def test_ugc_order_is_1_to_25(districts: list[District]) -> None:
+    # The actual order is checked against real UGC PDFs in test_district_order.py.
     assert [d.ugc_order for d in districts] == list(range(1, 26))
 
 
