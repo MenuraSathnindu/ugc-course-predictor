@@ -6,11 +6,14 @@ from pathlib import Path
 import pytest
 
 from ugc_pipeline.handbook import (
+    Clause,
     HandbookError,
     course_intakes,
     course_media,
     course_streams,
     extract_year,
+    intake_sources,
+    media_sources,
     read_aptitude_codes,
     read_clauses,
     read_edd_names,
@@ -173,3 +176,37 @@ def test_real_2025_26_clauses_and_edds() -> None:
         "Vavuniya", "Trincomalee", "Batticaloa", "Ampara", "Puttalam", "Anuradhapura",
         "Polonnaruwa", "Badulla", "Monaragala", "Ratnapura",
     ]  # fmt: skip
+
+
+# --- Regressions found by the data-auditor ----------------------------------------------
+
+
+def _clause(number: str, codes: list[str], lines: list[str], page: int = 9) -> Clause:
+    section = ".".join(number.split(" ")[0].split(".")[:3])
+    return Clause(number, "t", section, codes, [None] * len(codes), [], page, lines)
+
+
+def test_prerequisite_passage_is_not_cut_at_degree_programmes_in_a_sentence() -> None:
+    # 2025/26 §2.2.1.1 (1), codes 020/041: the subject conditions follow a sentence that
+    # mentions "these two degree programmes".
+    clause = _clause(
+        "2.2.1.1 (1)",
+        ["020", "041"],
+        [
+            "Required three subjects and the special requirements for these two degree",
+            "programmes are given below. Not more than one of Accounting, Economics.",
+            "Degree Programme : Bachelor of Arts",
+        ],
+    )
+    rows, _ = course_streams([clause], "2099/2100")
+    assert {r.has_subject_prerequisite for r in rows} == {True}
+
+
+def test_sources_cite_every_clause_of_a_code() -> None:
+    clauses = [
+        _clause("2.2.1.1 (8)", ["068", "069"], [], page=45),
+        _clause("2.2.1.1 (10)", ["068"], [], page=46),
+    ]
+    assert intake_sources(clauses)["068"] == "§2.2.1.1 (8), PDF p.45; §2.2.1.1 (10), PDF p.46"
+    assert intake_sources(clauses)["069"] == "§2.2.1.1 (8), PDF p.45"
+    assert media_sources(clauses)["068"] == intake_sources(clauses)["068"]
