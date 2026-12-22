@@ -396,6 +396,17 @@ def test_golden_covers_every_required_kind() -> None:
         assert all(P_MIN <= p <= P_MAX for p in ps)
 
 
+def test_golden_cases_carry_mixture_intervals() -> None:
+    cases = json.loads(GOLDEN_JSON.read_text(encoding="utf-8"))["cases"]
+    for case in cases:
+        est, q, sigma = case["prediction"]["estimate"], case["quantiles"], case["sigma"]
+        lo80, hi80 = case["interval80"]
+        lo50, hi50 = case["interval50"]
+        assert lo80 < lo50 < hi50 < hi80
+        assert lo80 == pytest.approx(est + mixture_quantile(0.1, q, sigma), abs=2e-6)
+        assert hi50 == pytest.approx(est + mixture_quantile(0.75, q, sigma), abs=2e-6)
+
+
 def test_params_carry_the_contract() -> None:
     params = json.loads(PARAMS_JSON.read_text(encoding="utf-8"))
     assert params["label_thresholds"] == {
