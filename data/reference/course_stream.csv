@@ -117,10 +117,9 @@ course_code,course_id,stream,rule_note,has_subject_prerequisite,clause,source_pa
 104,information-communication-technology,ET,"§2.2.7, PDF p.88",True,2.2.7,88,False
 105,teaching-english-as-a-second-language-tesl,ARTS,"§2.2.1.1 (7), PDF p.44",True,2.2.1.1,44,False
 106,marine-and-freshwater-sciences,OTHER,"§2.2.8.31, PDF p.111",True,2.2.8.31,111,False
-107,food-business-management,BIO,"§2.2.8.30, PDF p.110: 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",True,2.2.8.30,110,False
-107,food-business-management,COMMERCE,"§2.2.8.30, PDF p.110: 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",True,2.2.8.30,110,False
-107,food-business-management,OTHER,"§2.2.8.30, PDF p.110: 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",True,2.2.8.30,110,False
-107,food-business-management,PHYS,"§2.2.8.30, PDF p.110: 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",True,2.2.8.30,110,False
+107,food-business-management,BIO,"§2.2.8.30: Category (A) Biological or Physical Science Stream, S in three of Chemistry, Biology, Physics, Combined Mathematics, Agriculture (50%); Category (B) Commerce Stream, S in Business Studies, Economics and Accounting (50%)",True,2.2.8.30,110,False
+107,food-business-management,PHYS,"§2.2.8.30: Category (A) Biological or Physical Science Stream, S in three of Chemistry, Biology, Physics, Combined Mathematics, Agriculture (50%); Category (B) Commerce Stream, S in Business Studies, Economics and Accounting (50%)",True,2.2.8.30,110,False
+107,food-business-management,COMMERCE,"§2.2.8.30: Category (A) Biological or Physical Science Stream, S in three of Chemistry, Biology, Physics, Combined Mathematics, Agriculture (50%); Category (B) Commerce Stream, S in Business Studies, Economics and Accounting (50%)",True,2.2.8.30,110,False
 108,physical-science-ict,PHYS,"§2.2.4.10, PDF p.80",True,2.2.4.10,80,False
 109,business-science,COMMERCE,"§2.2.8.32, PDF p.111",True,2.2.8.32,111,False
 109,business-science,OTHER,"§2.2.8.32, PDF p.111",True,2.2.8.32,111,False
