@@ -76,15 +76,30 @@ All numbers come from `web/public/data/params.json` (written by
    Stream group = the course's single stream in `course_stream.csv` (for a
    stream_quota series, in `stream_quota_series.csv`), else `MULTI`; `UNKNOWN` when the
    course has no Handbook stream.
-5. **P(admit)** = F(x) at x = z − estimate, with q1..q99 from the pool:
-   - x < q1 → 0.005; x > q99 → 0.995;
-   - otherwise i = number of quantiles ≤ x; p = i/100 + (x − q_i)/(q_{i+1} − q_i)/100
-     (p = 0.99 at x = q99); clamp to `params.p_clamp` = [0.005, 0.995].
+5. **P(admit)**, with x = z − estimate and q1..q99 from the pool. First the residual CDF
+   F_e(x):
+   - x < q1 → 0; x > q99 → 1;
+   - otherwise i = number of quantiles ≤ x; F_e = i/100 + (x − q_i)/(q_{i+1} − q_i)/100
+     (F_e = 0.99 at x = q99).
+
+   **Stream-wide year shift** (when `params.stream_shift.enabled`): cut-offs in a stream
+   group move together in a year, so the pools hold course-specific residuals e and the
+   shift S ~ Normal(0, sigma_g²) is mixed in, with sigma_g =
+   `params.stream_shift.sigma[stream_group]` (else `sigma_all`):
+
+   ```
+   p = Σ_k weights[k] · F_e(x − sigma_g · nodes[k])      // 9 nodes, from params.stream_shift.quadrature
+   ```
+
+   With sigma_g = 0 (or the shift disabled), p = F_e(x). Then clamp p to
+   `params.p_clamp` = [0.005, 0.995]. Intervals (e.g. 80%) are the 10% and 90% points of
+   the same mixture, found by bisection (100 steps); with sigma_g = 0 they are q10 and q90.
    - p is never exactly 0 or 1. **The UI shows "<1%" and ">99%" at the clamps, never
      "0%" or "100%"**: past cut-offs have moved by more than 1.0 in a year.
+
 6. `web/src/engine/__fixtures__/golden.json` holds 20 cases (normal, `*`, `#`,
-   stream_quota, fallback, NQC-only, EDD) with inputs, estimate, quantiles and p at
-   several z. The TS engine must reproduce them (estimate and p to 1e-6).
+   stream_quota, fallback, NQC-only, EDD) with inputs, estimate, quantiles, sigma and p
+   at several z. The TS engine must reproduce them (estimate and p to 1e-6).
 
 ## Labels
 
