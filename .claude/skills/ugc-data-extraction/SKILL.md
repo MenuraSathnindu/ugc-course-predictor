@@ -9,6 +9,21 @@ Turns UGC "Minimum Z-scores" PDFs into one tidy row per
 (academic_year, syllabus, course, university, district). Code lives in
 `pipeline/src/ugc_pipeline/`; tests in `pipeline/tests/`.
 
+## Cutoffs schema (shared with the reference import)
+
+`academic_year, exam_year, syllabus (combined|old|new), uni_code, course, university,
+district_id, z, status, all_island_merit, aptitude_test, source, source_pdf, page,
+course_name_raw, university_raw`. The pandera schema is `CUTOFF_SCHEMA` in
+`ugc_pipeline/ingest_reference.py`; reuse it rather than writing a second one.
+
+- **`uni_code`** is the column name for the UGC Uni-Code everywhere (never `unicode`).
+  It stays **null** until it's filled from the Handbook Uni-Code list (eligibility
+  phase). Until then, rows are keyed on **(course, university)**.
+- `z` is a float rounded to 4 decimals and parsed from the printed text; `district_id`
+  is the slug from districts.csv.
+- `data/processed/cutoffs_reference.parquet` is imported from a third-party dataset
+  (see DATA_NOTICE.md). It doesn't cover 2017/18, and 2020/21 is new-syllabus only.
+
 ## Hard rules
 
 - **Never edit `data/raw/`.** Fix problems in code or in `mappings/`.
@@ -49,7 +64,7 @@ Turns UGC "Minimum Z-scores" PDFs into one tidy row per
 
 ## Cell values → status
 
-| Printed                                                | `status`      | `z_score`        |
+| Printed                                                | `status`      | `z`              |
 | ------------------------------------------------------ | ------------- | ---------------- |
 | `1.2345`                                               | `VALUE`       | `"1.2345"`       |
 | `NQC`                                                  | `NQC`         | `null` — NEVER 0 |
@@ -57,26 +72,36 @@ Turns UGC "Minimum Z-scores" PDFs into one tidy row per
 
 Anything else: raise and list it in `data/reports/`.
 
-## Course name → Uni-Code
+## Course name → canonical course (→ `uni_code`)
 
-Map header text to a Uni-Code with `mappings/course_aliases.csv`
-(`alias,uni_code,course_name_en,academic_year_from,academic_year_to,notes`).
-Normalise whitespace, case and line breaks before lookup. **An unmapped alias is an
-error**: add a row to the CSV (with the PDF page in `notes`); don't fuzzy-match silently.
+Map header text with `mappings/course_aliases.csv`
+(`alias,uni_code,course_name_en,academic_year_from,academic_year_to,notes`). `alias` is
+the printed name with `*`/`#` stripped and whitespace collapsed. The `uni_code` column is
+empty until the Handbook phase fills it. University names map through
+`mappings/university_aliases.csv`. Normalise whitespace, case and line breaks before
+lookup. **An unmapped alias is an error**: add a row to the CSV (with the PDF page in
+`notes`); don't fuzzy-match silently.
 
 ## Validation checks (pandera schema + tests)
 
 - Exactly 25 districts per (year, syllabus, course, university); ids from districts.csv.
-- `status ∈ {VALUE, NQC, NOT_OFFERED}`; `z_score` null iff status ≠ VALUE.
-- `z_score` matches `^-?\d\.\d{4}$` and is roughly in [-3, 4].
-- `*` courses: all VALUE cells in the block are equal.
+- `status ∈ {VALUE, NQC, NOT_OFFERED}`; `z` null iff status ≠ VALUE.
+- `z` was printed as `^-?\d\.\d{4}$` and is in [-3.5, 3.5].
+- `all_island_merit` / `aptitude_test` agree with the `*` / `#` in `course_name_raw`.
+- `*` courses: all VALUE cells in the block are normally equal (report exceptions).
 - No duplicate keys; `source_pdf` and `page` are non-null.
-- Uni-Code exists in the alias table for that year.
+- Once `uni_code` is filled, it exists in the alias table for that year.
 - Year-over-year jumps greater than 1.0 for the same course and district are flagged
   in the report (not auto-fixed).
+
+## Reading PDFs for checks
+
+Never trust `pdftotext -layout` for cell positions: it misplaces rows in 2016/17 and
+can't read the rotated headers. Use `ugc_pipeline.pdf_cells` (pdfplumber table grid):
+`uv run python -m ugc_pipeline.pdf_cells <pdf> <page> [district]`.
 
 ## After extracting
 
 Write `data/processed/cutoffs_<year>.parquet` and a summary report in `data/reports/`,
-then run the **data-auditor** agent (30 random cells vs `pdftotext`) and paste its
-PASS/FAIL into the PR.
+then run the **data-auditor** agent (30 random cells read from the PDF grid) and paste
+its PASS/FAIL into the PR.

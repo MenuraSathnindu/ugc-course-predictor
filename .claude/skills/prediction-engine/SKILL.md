@@ -15,6 +15,12 @@ description: Use when writing, changing or debugging the course prediction engin
   code.
 - Use the domain rules in CLAUDE.md: NQC is null and never 0, `*` courses ignore the
   district, and 2019/20 old and new syllabus series stay separate.
+- **Course identity:** identify a course by `uni_code` (the UGC Uni-Code; never call it
+  `unicode`). `uni_code` is null until the Handbook phase fills it, so until then key
+  courses on `(course, university)`. Write the key type so switching to `uni_code` is a
+  one-place change, e.g. `type CourseKey = { uniCode: string } | { course: string; university: string }`.
+- History series are per (course key, district, syllabus). Gaps (for example 2017/18,
+  which the reference dataset lacks) are missing years, not NQC.
 
 ## Probability of clearing one course
 
