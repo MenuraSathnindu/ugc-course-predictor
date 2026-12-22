@@ -36,7 +36,7 @@ export function HomeView() {
   const { t } = useTranslation()
   const id = useId()
   const profile = useProfileStore()
-  const { status, districts, params } = useDataStore()
+  const { districts, params } = useDataStore()
   const [district, setDistrict] = useState(profile.districtId ?? '')
   const [stream, setStream] = useState<string>(profile.stream ?? '')
   const [zText, setZText] = useState(profile.zText)
@@ -52,7 +52,10 @@ export function HomeView() {
   const knownDistrict = districts.some((d) => d.id === district)
   const validate = (next: { district: string; stream: string; zText: string }): Errors => {
     const e: Errors = {}
-    if (!next.district || (status === 'ready' && !districts.some((d) => d.id === next.district))) {
+    if (
+      !next.district ||
+      (districts.length > 0 && !districts.some((d) => d.id === next.district))
+    ) {
       e.district = true
     }
     if (!(STREAMS as readonly string[]).includes(next.stream)) e.stream = true
@@ -114,8 +117,8 @@ export function HomeView() {
           <select
             ref={refs.district}
             id={ids.district}
-            value={knownDistrict || status !== 'ready' ? district : ''}
-            disabled={status !== 'ready'}
+            value={knownDistrict || districts.length === 0 ? district : ''}
+            disabled={districts.length === 0}
             aria-invalid={errors.district ? true : undefined}
             aria-describedby={errors.district ? ids.districtErr : undefined}
             onChange={(e) => {
@@ -125,7 +128,7 @@ export function HomeView() {
             className={cn(fieldClass, 'border-input')}
           >
             <option value="">
-              {status === 'ready' ? t('home.districtPlaceholder') : t('home.districtLoading')}
+              {districts.length > 0 ? t('home.districtPlaceholder') : t('home.districtLoading')}
             </option>
             {districts.map((d) => (
               <option key={d.id} value={d.id}>

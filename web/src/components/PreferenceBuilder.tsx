@@ -17,17 +17,18 @@ import {
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { ArrowDown, ArrowUp, ChevronLeft, GripVertical, Trash2 } from 'lucide-react'
-import { useMemo } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { DataState } from '@/components/DataState'
 import { EstimateNotice } from '@/components/EstimateNotice'
 import { NeedInput } from '@/components/ResultsView'
 import { useDataStore } from '@/data/store'
-import { walkPreferences, type Course, type CoursePrediction, type Params } from '@/engine'
+import type { Course, CoursePrediction, Params } from '@/engine'
 import { itemName, percent } from '@/lib/format'
 import { HREF } from '@/lib/route'
 import { useStudent } from '@/lib/student'
+import { usePromise } from '@/lib/usePromise'
 import { cn } from '@/lib/utils'
 import { usePreferencesStore } from '@/store/usePreferencesStore'
 
@@ -43,7 +44,8 @@ function Row({
   params,
 }: {
   course: Course
-  prediction: CoursePrediction
+  /** undefined while the walk is being computed */
+  prediction: CoursePrediction | undefined
   p: number | null
   index: number
   count: number
@@ -101,6 +103,8 @@ function Row({
                 <span aria-hidden="true">{t('builder.placed', { p: placed.visible })}</span>
                 <span className="sr-only">{t('builder.placed', { p: placed.sr })}</span>
               </>
+            ) : prediction === undefined ? (
+              '…'
             ) : prediction.status === 'not_eligible' ? (
               t('builder.notEligible')
             ) : (
@@ -143,7 +147,7 @@ function Row({
 
 export function PreferenceBuilder() {
   const { t } = useTranslation()
-  const { status, engine, params } = useDataStore()
+  const { status, predictor, courses, params } = useDataStore()
   const student = useStudent()
   const allCodes = usePreferencesStore((s) => s.codes)
   const move = usePreferencesStore((s) => s.move)
@@ -151,13 +155,22 @@ export function PreferenceBuilder() {
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   )
-  const codes = useMemo(
-    () => (engine ? allCodes.filter((c) => engine.courses.has(c)) : []),
-    [engine, allCodes],
+  const codes = useMemo(() => allCodes.filter((c) => courses.has(c)), [courses, allCodes])
+  // The walk runs in the engine worker. P(no placement) does not depend on the order, and a
+  // slot's chance updates a moment after a reorder.
+  const { value: walk } = usePromise(
+    predictor && student ? () => predictor.walk(student, codes) : null,
+    [predictor, student, codes],
   )
-  const walk = useMemo(
-    () => (engine && student ? walkPreferences(engine, student, codes) : null),
-    [engine, student, codes],
+  const byCode = useMemo(
+    () =>
+      new Map(
+        (walk?.predictions ?? []).map((pr, i) => [
+          pr.uniCode,
+          { prediction: pr, p: walk?.slots[i]?.p ?? null },
+        ]),
+      ),
+    [walk],
   )
 
   const heading = (
@@ -181,27 +194,22 @@ export function PreferenceBuilder() {
     </a>
   )
 
-  if (status !== 'ready' || !engine || !params) {
-    return (
-      <div className="space-y-4">
+  // One header for every state, so the h1 is never re-mounted (focus stays on it).
+  const frame = (body: ReactNode) => (
+    <div className="space-y-4">
+      <div>
+        {back}
         {heading}
-        <EstimateNotice />
-        <DataState />
       </div>
-    )
-  }
-  if (!student || !walk) {
-    return (
-      <div className="space-y-4">
-        {heading}
-        <EstimateNotice />
-        <NeedInput />
-      </div>
-    )
-  }
+      <EstimateNotice />
+      {body}
+    </div>
+  )
+  if (status !== 'ready' || !predictor || !params) return frame(<DataState />)
+  if (!student) return frame(<NeedInput />)
 
   const nameOf = (id: UniqueIdentifier) => {
-    const c = engine.courses.get(String(id))
+    const c = courses.get(String(id))
     return c ? itemName(c) : String(id)
   }
   const pos = (id: UniqueIdentifier | undefined) =>
@@ -223,15 +231,10 @@ export function PreferenceBuilder() {
     if (!over || active.id === over.id) return
     move(codes.indexOf(String(active.id)), codes.indexOf(String(over.id)))
   }
-  const none = percent(t, walk.none, params.p_clamp)
+  const none = walk ? percent(t, walk.none, params.p_clamp) : null
 
-  return (
-    <div className="space-y-4">
-      <div>
-        {back}
-        {heading}
-      </div>
-      <EstimateNotice />
+  return frame(
+    <>
       <aside
         role="note"
         aria-labelledby="ugc-advice"
@@ -273,9 +276,9 @@ export function PreferenceBuilder() {
                 {codes.map((code, i) => (
                   <Row
                     key={code}
-                    course={engine.courses.get(code)!}
-                    prediction={walk.predictions[i]!}
-                    p={walk.slots[i]?.p ?? null}
+                    course={courses.get(code)!}
+                    prediction={byCode.get(code)?.prediction}
+                    p={byCode.get(code)?.p ?? null}
                     index={i}
                     count={codes.length}
                     params={params}
@@ -285,14 +288,16 @@ export function PreferenceBuilder() {
             </SortableContext>
           </DndContext>
           <div className="rounded-xl border border-line bg-card p-4">
-            <p className="tabular text-lg font-semibold text-ink">
-              <span aria-hidden="true">{t('builder.none', { p: none.visible })}</span>
-              <span className="sr-only">{t('builder.none', { p: none.sr })}</span>
-            </p>
+            {none && (
+              <p className="tabular text-lg font-semibold text-ink">
+                <span aria-hidden="true">{t('builder.none', { p: none.visible })}</span>
+                <span className="sr-only">{t('builder.none', { p: none.sr })}</span>
+              </p>
+            )}
             <p className="mt-1 text-sm text-ink-2">{t('builder.approxNote')}</p>
           </div>
         </>
       )}
-    </div>
+    </>,
   )
 }

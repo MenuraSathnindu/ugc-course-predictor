@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronLeft } from 'lucide-react'
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CourseCard, NoHistoryCard } from '@/components/CourseCard'
@@ -12,7 +12,6 @@ import { z4 } from '@/lib/format'
 import {
   NO_FILTERS,
   applyFilters,
-  buildResults,
   filterOptions,
   labelCounts,
   shownCount,
@@ -20,6 +19,7 @@ import {
 } from '@/lib/results'
 import { HREF } from '@/lib/route'
 import { useStudent } from '@/lib/student'
+import { usePromise } from '@/lib/usePromise'
 
 export function NeedInput() {
   const { t } = useTranslation()
@@ -38,46 +38,24 @@ export function NeedInput() {
 
 export function ResultsView() {
   const { t } = useTranslation()
-  const { status, engine, params, districts } = useDataStore()
+  const { status, predictor, params, districts } = useDataStore()
   const student = useStudent()
   const [filters, setFilters] = useState<Filters>(NO_FILTERS)
   const [showUnlikely, setShowUnlikely] = useState(false)
   const id = useId()
 
-  const results = useMemo(
-    () => (engine && student ? buildResults(engine, student) : null),
-    [engine, student],
+  // Scored in the engine worker; the UI only groups, filters and displays.
+  const { value: results, error } = usePromise(
+    predictor && student ? () => predictor.results(student) : null,
+    [predictor, student],
   )
   const shown = useMemo(() => (results ? applyFilters(results, filters) : null), [results, filters])
 
-  const heading = (
-    <h1 tabIndex={-1} className="text-[26px] leading-tight font-bold text-ink">
-      {t('results.heading')}
-    </h1>
-  )
-  if (status !== 'ready' || !engine || !params) {
-    return (
-      <div className="space-y-4">
-        {heading}
-        <EstimateNotice />
-        <DataState />
-      </div>
-    )
-  }
-  if (!student || !results || !shown) {
-    return (
-      <div className="space-y-4">
-        {heading}
-        <EstimateNotice />
-        <NeedInput />
-      </div>
-    )
-  }
-  const district = districts.find((d) => d.id === student.district)?.name_en ?? student.district
-  const unlikelyOpen = showUnlikely || filters.labels.includes('Unlikely')
-  const nothing = shownCount(shown) === 0
-
-  return (
+  const district = student
+    ? (districts.find((d) => d.id === student.district)?.name_en ?? student.district)
+    : null
+  // One header for every state, so the h1 is never re-mounted (focus stays on it).
+  const frame = (body: ReactNode) => (
     <div className="space-y-4">
       <div>
         <a
@@ -87,16 +65,33 @@ export function ResultsView() {
           <ChevronLeft aria-hidden="true" className="size-4" />
           {t('results.edit')}
         </a>
-        {heading}
-        <p className="tabular mt-1 text-sm text-ink-2">
-          {t('results.summary', {
-            stream: t(`streams.${student.stream}`),
-            district,
-            z: z4(student.z),
-          })}
-        </p>
+        <h1 tabIndex={-1} className="text-[26px] leading-tight font-bold text-ink">
+          {t('results.heading')}
+        </h1>
+        {student && district && (
+          <p className="tabular mt-1 text-sm text-ink-2">
+            {t('results.summary', {
+              stream: t(`streams.${student.stream}`),
+              district,
+              z: z4(student.z),
+            })}
+          </p>
+        )}
       </div>
       <EstimateNotice />
+      {body}
+    </div>
+  )
+  if (status !== 'ready' || !predictor || !params) return frame(<DataState />)
+  if (!student) return frame(<NeedInput />)
+  if (!results || !shown) {
+    return frame(error ? <p role="alert">{t('app.loadError')}</p> : <DataState />)
+  }
+  const unlikelyOpen = showUnlikely || filters.labels.includes('Unlikely')
+  const nothing = shownCount(shown) === 0
+
+  return frame(
+    <>
       <ResultsFilters
         filters={filters}
         onChange={setFilters}
@@ -174,6 +169,6 @@ export function ResultsView() {
         </section>
       )}
       <MyListBar />
-    </div>
+    </>,
   )
 }
