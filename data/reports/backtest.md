@@ -33,6 +33,7 @@ Limits:
 - Synthetic students sit close to the cut-off (±0.02 to ±0.3), where estimates are hardest. Real applicants are spread more widely, so these figures describe the close calls rather than a typical applicant.
 - Five back-test years are few. Courses with little history (new courses, NQC-only series) use fallback estimates that are much less reliable.
 - Each course is scored alone; the preference walk assumes independence between courses, which is not exactly true.
+- Engineering Technology cut-offs rose ~0.15 in each of 2024/25 and 2025/26; ET estimates may run low while this trend continues.
 
 ## Stream-wide year shift
 

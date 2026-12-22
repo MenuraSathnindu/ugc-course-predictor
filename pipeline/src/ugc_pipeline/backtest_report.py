@@ -335,6 +335,8 @@ def _summary(run: Run) -> list[str]:
         "NQC-only series) use fallback estimates that are much less reliable.",
         "- Each course is scored alone; the preference walk assumes independence between "
         "courses, which is not exactly true.",
+        "- Engineering Technology cut-offs rose ~0.15 in each of 2024/25 and 2025/26; "
+        "ET estimates may run low while this trend continues.",
     ]
     return out
 
