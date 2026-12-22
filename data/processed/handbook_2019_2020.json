@@ -2350,32 +2350,32 @@
   {
    "course_code": "083",
    "stream": "ARTS",
-   "rule_note": "§2.2.8.24, PDF p.97",
-   "has_subject_prerequisite": false,
+   "rule_note": "§2.2.8.24, PDF p.97; see §2.2.1.1",
+   "has_subject_prerequisite": true,
    "clause": "2.2.8.24",
    "page": 97
   },
   {
    "course_code": "083",
    "stream": "BIO",
-   "rule_note": "§2.2.8.24, PDF p.97",
-   "has_subject_prerequisite": false,
+   "rule_note": "§2.2.8.24, PDF p.97; see §2.2.1.1",
+   "has_subject_prerequisite": true,
    "clause": "2.2.8.24",
    "page": 97
   },
   {
    "course_code": "083",
    "stream": "OTHER",
-   "rule_note": "§2.2.8.24, PDF p.97",
-   "has_subject_prerequisite": false,
+   "rule_note": "§2.2.8.24, PDF p.97; see §2.2.1.1",
+   "has_subject_prerequisite": true,
    "clause": "2.2.8.24",
    "page": 97
   },
   {
    "course_code": "083",
    "stream": "PHYS",
-   "rule_note": "§2.2.8.24, PDF p.97",
-   "has_subject_prerequisite": false,
+   "rule_note": "§2.2.8.24, PDF p.97; see §2.2.1.1",
+   "has_subject_prerequisite": true,
    "clause": "2.2.8.24",
    "page": 97
   },
@@ -2446,7 +2446,7 @@
   {
    "course_code": "092",
    "stream": "ARTS",
-   "rule_note": "§2.2.8.26, PDF p.98",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
    "has_subject_prerequisite": true,
    "clause": "2.2.8.26",
    "page": 98
@@ -2454,7 +2454,7 @@
   {
    "course_code": "092",
    "stream": "BIO",
-   "rule_note": "§2.2.8.26, PDF p.98",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
    "has_subject_prerequisite": true,
    "clause": "2.2.8.26",
    "page": 98
@@ -2462,7 +2462,7 @@
   {
    "course_code": "092",
    "stream": "COMMERCE",
-   "rule_note": "§2.2.8.26, PDF p.98",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
    "has_subject_prerequisite": true,
    "clause": "2.2.8.26",
    "page": 98
@@ -2470,7 +2470,7 @@
   {
    "course_code": "092",
    "stream": "OTHER",
-   "rule_note": "§2.2.8.26, PDF p.98",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
    "has_subject_prerequisite": true,
    "clause": "2.2.8.26",
    "page": 98
@@ -2478,7 +2478,7 @@
   {
    "course_code": "092",
    "stream": "PHYS",
-   "rule_note": "§2.2.8.26, PDF p.98",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
    "has_subject_prerequisite": true,
    "clause": "2.2.8.26",
    "page": 98
@@ -2678,40 +2678,40 @@
   {
    "course_code": "111",
    "stream": "ARTS",
-   "rule_note": "§2.2.8.37, PDF p.106",
-   "has_subject_prerequisite": false,
+   "rule_note": "§2.2.8.37, PDF p.106; see §2.2.1.1",
+   "has_subject_prerequisite": true,
    "clause": "2.2.8.37",
    "page": 106
   },
   {
    "course_code": "111",
    "stream": "BIO",
-   "rule_note": "§2.2.8.37, PDF p.106",
-   "has_subject_prerequisite": false,
+   "rule_note": "§2.2.8.37, PDF p.106; see §2.2.1.1",
+   "has_subject_prerequisite": true,
    "clause": "2.2.8.37",
    "page": 106
   },
   {
    "course_code": "111",
    "stream": "OTHER",
-   "rule_note": "§2.2.8.37, PDF p.106",
-   "has_subject_prerequisite": false,
+   "rule_note": "§2.2.8.37, PDF p.106; see §2.2.1.1",
+   "has_subject_prerequisite": true,
    "clause": "2.2.8.37",
    "page": 106
   },
   {
    "course_code": "111",
    "stream": "PHYS",
-   "rule_note": "§2.2.8.37, PDF p.106",
-   "has_subject_prerequisite": false,
+   "rule_note": "§2.2.8.37, PDF p.106; see §2.2.1.1",
+   "has_subject_prerequisite": true,
    "clause": "2.2.8.37",
    "page": 106
   },
   {
    "course_code": "112",
    "stream": "ARTS",
-   "rule_note": "§2.2.1.2, PDF p.46",
-   "has_subject_prerequisite": false,
+   "rule_note": "§2.2.1.2, PDF p.46; see §2.2.1.1",
+   "has_subject_prerequisite": true,
    "clause": "2.2.1.2",
    "page": 46
   },

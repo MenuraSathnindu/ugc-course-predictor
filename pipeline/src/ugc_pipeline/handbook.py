@@ -522,9 +522,21 @@ def requirement_text(c: Clause) -> str:
     return text[start.start() : end.start() if end else len(text)]
 
 
+CLAUSE_POINTER = re.compile(r"(?:Section|§|clause)\s*(2\.2\.\d+(?:\.\d+)*)", re.IGNORECASE)
+
+
+def clause_pointers(c: Clause) -> list[str]:
+    """Other section 2.2 clauses the eligibility passage refers to (e.g. 2.2.1.1)."""
+    own = c.number.split(" ")[0]
+    found = CLAUSE_POINTER.findall(requirement_text(c))
+    return [n for n in dict.fromkeys(n.rstrip(".") for n in found) if n != own]
+
+
 def _has_subject_prerequisite(c: Clause) -> bool:
-    """True when the eligibility passage names a specific A/L subject."""
-    return bool(SUBJECTS.search(requirement_text(c)))
+    """True when the eligibility passage names a specific A/L subject, or takes its subject
+    conditions from another clause ("according to the conditions specified in the Section
+    2.2.1.1"; approved in PR #3)."""
+    return bool(SUBJECTS.search(requirement_text(c))) or bool(clause_pointers(c))
 
 
 def _quota_note(c: Clause) -> str:
@@ -593,6 +605,8 @@ def course_streams(clauses: list[Clause], academic_year: str) -> tuple[list[Stre
         quota = _quota_note(c)
         if quota:
             note += f": {quota}"
+        for pointer in clause_pointers(c):
+            note += f"; see §{pointer}"
         for code in c.codes:
             for stream in streams:
                 found[code].setdefault(stream, c)
