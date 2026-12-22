@@ -1,4 +1,16 @@
 {
+  "accuracy": {
+    "cov80_held_out": 0.831635,
+    "et_shift": {
+      "2024/2025": 0.144893,
+      "2025/2026": 0.165956
+    },
+    "held_out_year": "2025/2026",
+    "mae_held_out": 0.097756,
+    "safe_admitted_held_out": 0.919334,
+    "safe_admitted_tuning": 0.909964,
+    "unlikely_admitted_held_out": 0.049672
+  },
   "confidence": {
     "high_min_own_years": 3,
     "medium_min_own_years": 1
@@ -19,7 +31,7 @@
     "f2: median of other universities' value for the same course, stream_quota and district in their latest year, plus the university offset",
     "f3: median of the course over all universities and districts in its latest year"
   ],
-  "generated_at": "2026-12-22T11:50:15+00:00",
+  "generated_at": "2026-12-22T12:48:34+00:00",
   "label_thresholds": {
     "Borderline": 0.3,
     "Likely": 0.7,
