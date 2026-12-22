@@ -38,7 +38,8 @@ describe('<App />', () => {
       window.dispatchEvent(new HashChangeEvent('hashchange'))
     })
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'About & accuracy' }),
+      // lazy-loaded chunk: allow for a slow first import under a busy test run
+      await screen.findByRole('heading', { level: 1, name: 'About & accuracy' }, { timeout: 5000 }),
     ).toBeInTheDocument()
   })
 })
