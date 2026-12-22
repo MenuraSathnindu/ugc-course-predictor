@@ -209,11 +209,35 @@ def test_districts_csv_edds_match_the_2025_26_handbook() -> None:
 
 def test_every_stream_quota_label_has_members(cutoffs: pd.DataFrame) -> None:
     members = pd.read_csv(REFERENCE / "stream_quota_members.csv", dtype=str)
-    assert list(members.columns) == ["stream_quota", "stream", "evidence"]
+    assert list(members.columns) == ["stream_quota", "stream", "evidence", "rule_note"]
     assert not members.duplicated(["stream_quota", "stream"]).any()
-    assert set(members["stream"]) <= STREAMS
+    assert set(members["stream"]) <= STREAMS | {"*REST*"}
     assert set(cutoffs["stream_quota"].dropna()) <= set(members["stream_quota"])
     by_label = members.groupby("stream_quota")["stream"].agg(set)
     assert by_label["ANY"] == STREAMS
     assert by_label["BIO+PHYS"] == {"BIO", "PHYS"}
+    # OTHER is a rule, not a fixed list (maintainer decision, PR #3).
+    assert by_label["OTHER"] == {"*REST*"}
+    rest = members[members["stream"] == "*REST*"]
+    assert rest["rule_note"].str.contains("§2.2.8.2", regex=False).all()
+    assert rest["rule_note"].str.contains("other relevant subject combinations").all()
     assert members["evidence"].str.len().gt(0).all()
+
+
+def test_stream_quota_series_resolve_every_split_series(cutoffs: pd.DataFrame) -> None:
+    series = pd.read_csv(REFERENCE / "stream_quota_series.csv", dtype=str)
+    assert list(series.columns) == ["course_code", "course_id", "stream_quota", "stream", "rule"]
+    assert set(series["stream"]) <= STREAMS
+    split = cutoffs.dropna(subset=["stream_quota"])
+    expected = set(zip(split["course_id"], split["stream_quota"], strict=True))
+    assert set(zip(series["course_id"], series["stream_quota"], strict=True)) == expected
+
+
+def test_mit_series_cover_its_eligible_streams_without_overlap(streams: pd.DataFrame) -> None:
+    series = pd.read_csv(REFERENCE / "stream_quota_series.csv", dtype=str)
+    mit = series[series["course_code"] == "027"]
+    by_quota = mit.groupby("stream_quota")["stream"].agg(set)
+    assert set(by_quota.index) == {"BIO", "OTHER"}
+    assert by_quota["BIO"].isdisjoint(by_quota["OTHER"])
+    eligible = set(streams.loc[streams["course_code"] == "027", "stream"])
+    assert by_quota["BIO"] | by_quota["OTHER"] == eligible
