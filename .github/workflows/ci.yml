@@ -65,6 +65,26 @@ jobs:
           fi
           echo "$sha  $pdf" | sha256sum -c -
 
+      - name: Cache the 2025/26 UGC Student Handbook
+        uses: actions/cache@v6
+        with:
+          path: data/external/ugc-handbooks
+          key: ugc-handbook-2025-2026-8b9cc7b2
+
+      # The UGC holds sole publishing rights to the Handbook: it is never committed, only
+      # fetched from its official URL (sha256 in data/sources.json) for the golden tests.
+      - name: Fetch the 2025/26 Handbook (official URL)
+        run: |
+          pdf=../data/external/ugc-handbooks/2025_2026.pdf
+          sha=8b9cc7b24ed2a10ed19c22a1e12d0a9336c0db15f1623ea2aca35334e005c93d
+          mkdir -p ../data/external/ugc-handbooks
+          if [ ! -f "$pdf" ]; then
+            curl -sSfL --retry 3 --max-time 300 -o "$pdf" \
+              "https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf" \
+              || { echo "::warning::2025/26 Handbook not fetched; its golden tests will skip"; rm -f "$pdf"; exit 0; }
+          fi
+          echo "$sha  $pdf" | sha256sum -c -
+
       - name: Pytest
         run: uv run pytest
 

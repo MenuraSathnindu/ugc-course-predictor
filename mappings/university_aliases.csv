@@ -1,31 +1,33 @@
-alias,university_name_en,notes
-Eastern University - Trincomalee Campus,"Trincomalee Campus, Eastern University, Sri Lanka",from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-Eastern University -Trincomalee Campus,"Trincomalee Campus, Eastern University, Sri Lanka",from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-"Eastern University, Sri Lanka","Eastern University, Sri Lanka",from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-Gampaha Wickramaarachchi Ayurveda Institute,"Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka",from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-"Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka","Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka",from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-Institute of Indigenous Medicine,Institute of Indigenous Medicine,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-Rajarata University of Sri Lanka,Rajarata University of Sri Lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-Ramanathan Academy of Fine Arts,Ramanathan Academy of Fine Arts,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-Sabaragamuwa University of Sri Lanka,Sabaragamuwa University of Sri Lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-South Eastern University of Sri Lanka,South Eastern University of Sri Lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-Swami Vipulananda Institute of Aesthetic Studies,Swami Vipulananda Institute of Aesthetic Studies,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-"The Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka","Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka",from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-"Trincomalee Campus, Eastern University, Sri Lanka","Trincomalee Campus, Eastern University, Sri Lanka",from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Colombo,University of Colombo,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Colombo - Sri Palee Campus,University of Colombo - Sri Palee Campus,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Colombo School of Computing,University of Colombo School of Computing,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Colomobo,University of Colombo,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Jaffna,University of Jaffna,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Jaffna - Vavuniya Campus,"University of Vavuniya, Sri Lanka",from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Jayewardenepura,University of Sri Jayewardenepura,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Kelaniya,University of Kelaniya,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Moratuwa,University of Moratuwa,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Peradeniya,University of Peradeniya,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Ruhuna,University of Ruhuna,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Sabaragamuwa,Sabaragamuwa University of Sri Lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of Sri Jayewardenepura,University of Sri Jayewardenepura,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-"University of Vavuniya, Sri Lanka","University of Vavuniya, Sri Lanka",from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-University of the Visual & Performing Arts,University of the Visual & Performing Arts,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-Uva Wellassa University of Sri Lanka,Uva Wellassa University of Sri Lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
-Wayamba University of Sri Lanka,Wayamba University of Sri Lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+alias,university_name_en,university_id,notes
+Eastern University - Trincomalee Campus,"Trincomalee Campus, Eastern University, Sri Lanka",trincomalee-campus-eastern-university-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+Eastern University -Trincomalee Campus,"Trincomalee Campus, Eastern University, Sri Lanka",trincomalee-campus-eastern-university-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+"Eastern University, Sri Lanka","Eastern University, Sri Lanka",eastern-university-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+Gampaha Wickramaarachchi Ayurveda Institute,"Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka",gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+"Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka","Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka",gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+Institute of Indigenous Medicine,Institute of Indigenous Medicine,institute-of-indigenous-medicine,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+Rajarata University of Sri Lanka,Rajarata University of Sri Lanka,rajarata-university-of-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+Ramanathan Academy of Fine Arts,Ramanathan Academy of Fine Arts,ramanathan-academy-of-fine-arts,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+Sabaragamuwa University of Sri Lanka,Sabaragamuwa University of Sri Lanka,sabaragamuwa-university-of-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+South Eastern University of Sri Lanka,South Eastern University of Sri Lanka,south-eastern-university-of-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+Swami Vipulananda Institute of Aesthetic Studies,Swami Vipulananda Institute of Aesthetic Studies,swami-vipulananda-institute-of-aesthetic-studies,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+"The Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka","Gampaha Wickramarachchi University of Indigenous Medicine, Sri Lanka",gampaha-wickramarachchi-university-of-indigenous-medicine-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+"Trincomalee Campus, Eastern University, Sri Lanka","Trincomalee Campus, Eastern University, Sri Lanka",trincomalee-campus-eastern-university-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Colombo,University of Colombo,university-of-colombo,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Colombo - Sri Palee Campus,University of Colombo - Sri Palee Campus,university-of-colombo-sri-palee-campus,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Colombo School of Computing,University of Colombo School of Computing,university-of-colombo-school-of-computing,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Colomobo,University of Colombo,university-of-colombo,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Jaffna,University of Jaffna,university-of-jaffna,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Jaffna - Vavuniya Campus,"University of Vavuniya, Sri Lanka",university-of-vavuniya-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Jayewardenepura,University of Sri Jayewardenepura,university-of-sri-jayewardenepura,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Kelaniya,University of Kelaniya,university-of-kelaniya,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Moratuwa,University of Moratuwa,university-of-moratuwa,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Peradeniya,University of Peradeniya,university-of-peradeniya,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Ruhuna,University of Ruhuna,university-of-ruhuna,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Sabaragamuwa,Sabaragamuwa University of Sri Lanka,sabaragamuwa-university-of-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of Sri Jayewardenepura,University of Sri Jayewardenepura,university-of-sri-jayewardenepura,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+"University of Vavuniya, Sri Lanka","University of Vavuniya, Sri Lanka",university-of-vavuniya-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+University of the Visual & Performing Arts,University of the Visual & Performing Arts,university-of-the-visual-amp-performing-arts,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+Uva Wellassa University of Sri Lanka,Uva Wellassa University of Sri Lanka,uva-wellassa-university-of-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+Wayamba University of Sri Lanka,Wayamba University of Sri Lanka,wayamba-university-of-sri-lanka,from madukamalruk/sri-lanka-ugc-cutoffs-dataset
+"SRIPALEE CAMPUS, UNIVERSITY OF COLOMBO",University of Colombo - Sri Palee Campus,university-of-colombo-sri-palee-campus,"Handbook spelling (Uni-Code list, Handbook 2025/26 PDF p.151; printed in 2023/2024, 2024/2025, 2025/2026); COP_2025_2026-ENGLISH_Final.pdf p.4 prints 'University of Colombo - Sri Palee Campus'. Checked in both PDFs; approved in PR #3"
+"SWAMY VIPULANANDA INSTITUTE OF AESTHETIC STUDIES, EASTERN UNIVERSITY, SRI LANKA",Swami Vipulananda Institute of Aesthetic Studies,swami-vipulananda-institute-of-aesthetic-studies,"Handbook spelling (Uni-Code list, Handbook 2025/26 PDF p.152; printed in 2023/2024, 2024/2025, 2025/2026); COP_2025_2026-ENGLISH_Final.pdf p.10 prints 'Swami Vipulananda Institute of Aesthetic Studies'. Checked in both PDFs; approved in PR #3"

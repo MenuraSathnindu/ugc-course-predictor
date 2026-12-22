@@ -1,0 +1,2806 @@
+{
+ "academic_year": "2019/2020",
+ "pdf": "ENGLISH_HANDBOOK.pdf",
+ "sha256": "555735ac3b6b42851ae0d53424d0b1d3dc64d2d3d12524c4f9daf173ccdb6375",
+ "stated_total": 225,
+ "stated_total_page": 109,
+ "unicodes": [
+  {
+   "uni_code": "001A",
+   "course_raw": "MEDICINE",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 138
+  },
+  {
+   "uni_code": "001B",
+   "course_raw": "MEDICINE",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 138
+  },
+  {
+   "uni_code": "001C",
+   "course_raw": "MEDICINE",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 138
+  },
+  {
+   "uni_code": "001D",
+   "course_raw": "MEDICINE",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 138
+  },
+  {
+   "uni_code": "001E",
+   "course_raw": "MEDICINE",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 138
+  },
+  {
+   "uni_code": "001F",
+   "course_raw": "MEDICINE",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 138
+  },
+  {
+   "uni_code": "001G",
+   "course_raw": "MEDICINE",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 138
+  },
+  {
+   "uni_code": "001H",
+   "course_raw": "MEDICINE",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "001K",
+   "course_raw": "MEDICINE",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "001L",
+   "course_raw": "MEDICINE",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "001M",
+   "course_raw": "MEDICINE",
+   "university_raw": "WAYAMBA UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "002B",
+   "course_raw": "DENTAL SURGERY",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 138
+  },
+  {
+   "uni_code": "003B",
+   "course_raw": "VETERINARY SCIENCE",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 138
+  },
+  {
+   "uni_code": "004E",
+   "course_raw": "AGRICULTURE",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 138
+  },
+  {
+   "uni_code": "004H",
+   "course_raw": "AGRICULTURE",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "004K",
+   "course_raw": "AGRICULTURE",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "004L",
+   "course_raw": "AGRICULTURE",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "004M",
+   "course_raw": "AGRICULTURE",
+   "university_raw": "WAYAMBA UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "005M",
+   "course_raw": "FOOD SCIENCE & NUTRITION",
+   "university_raw": "WAYAMBA UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "006A",
+   "course_raw": "BIOLOGICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 138
+  },
+  {
+   "uni_code": "006B",
+   "course_raw": "BIOLOGICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 138
+  },
+  {
+   "uni_code": "006C",
+   "course_raw": "BIOLOGICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 138
+  },
+  {
+   "uni_code": "006D",
+   "course_raw": "BIOLOGICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 138
+  },
+  {
+   "uni_code": "006E",
+   "course_raw": "BIOLOGICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 138
+  },
+  {
+   "uni_code": "006F",
+   "course_raw": "BIOLOGICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 138
+  },
+  {
+   "uni_code": "006H",
+   "course_raw": "BIOLOGICAL SCIENCE",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "006J",
+   "course_raw": "BIOLOGICAL SCIENCE",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "007K",
+   "course_raw": "APPLIED SCIENCES (BIOLOGICAL SC.)",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "007L",
+   "course_raw": "APPLIED SCIENCES (BIOLOGICAL SC.)",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "007R",
+   "course_raw": "APPLIED SCIENCES (BIOLOGICAL SC.)",
+   "university_raw": "UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS)",
+   "page": 138
+  },
+  {
+   "uni_code": "008B",
+   "course_raw": "ENGINEERING",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 138
+  },
+  {
+   "uni_code": "008C",
+   "course_raw": "ENGINEERING",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 138
+  },
+  {
+   "uni_code": "008E",
+   "course_raw": "ENGINEERING",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 138
+  },
+  {
+   "uni_code": "008F",
+   "course_raw": "ENGINEERING",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 138
+  },
+  {
+   "uni_code": "008G",
+   "course_raw": "ENGINEERING",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 138
+  },
+  {
+   "uni_code": "008J",
+   "course_raw": "ENGINEERING",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 138
+  },
+  {
+   "uni_code": "009G",
+   "course_raw": "ENGINEERING (EM)",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 138
+  },
+  {
+   "uni_code": "010G",
+   "course_raw": "ENGINEERING (TM)",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 138
+  },
+  {
+   "uni_code": "011G",
+   "course_raw": "QUANTITY SURVEYING",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 138
+  },
+  {
+   "uni_code": "012D",
+   "course_raw": "COMPUTER SCIENCE",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 138
+  },
+  {
+   "uni_code": "012E",
+   "course_raw": "COMPUTER SCIENCE",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 138
+  },
+  {
+   "uni_code": "012F",
+   "course_raw": "COMPUTER SCIENCE",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 138
+  },
+  {
+   "uni_code": "012T",
+   "course_raw": "COMPUTER SCIENCE",
+   "university_raw": "UNIVERSITY OF COLOMBO SCHOOL OF COMPUTING",
+   "page": 138
+  },
+  {
+   "uni_code": "012W",
+   "course_raw": "COMPUTER SCIENCE",
+   "university_raw": "EASTERN UNIVERSITY (TRINCOMALEE CAMPUS)",
+   "page": 138
+  },
+  {
+   "uni_code": "013A",
+   "course_raw": "PHYSICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 138
+  },
+  {
+   "uni_code": "013B",
+   "course_raw": "PHYSICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 138
+  },
+  {
+   "uni_code": "013C",
+   "course_raw": "PHYSICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 139
+  },
+  {
+   "uni_code": "013D",
+   "course_raw": "PHYSICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 139
+  },
+  {
+   "uni_code": "013E",
+   "course_raw": "PHYSICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 139
+  },
+  {
+   "uni_code": "013F",
+   "course_raw": "PHYSICAL SCIENCE",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 139
+  },
+  {
+   "uni_code": "013H",
+   "course_raw": "PHYSICAL SCIENCE",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "013J",
+   "course_raw": "PHYSICAL SCIENCE",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "014L",
+   "course_raw": "SURVEYING SCIENCE",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "015K",
+   "course_raw": "APPLIED SCIENCES (PHYSICAL SC.)",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "015L",
+   "course_raw": "APPLIED SCIENCES (PHYSICAL SC.)",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "015M",
+   "course_raw": "APPLIED SCIENCES (PHYSICAL SC.)",
+   "university_raw": "WAYAMBA UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "015R",
+   "course_raw": "APPLIED SCIENCES (PHYSICAL SC.)",
+   "university_raw": "UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS)",
+   "page": 139
+  },
+  {
+   "uni_code": "015W",
+   "course_raw": "APPLIED SCIENCES (PHYSICAL SC.)",
+   "university_raw": "EASTERN UNIVERSITY (TRINCOMALEE CAMPUS)",
+   "page": 139
+  },
+  {
+   "uni_code": "016A",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 139
+  },
+  {
+   "uni_code": "016B",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 139
+  },
+  {
+   "uni_code": "016C",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 139
+  },
+  {
+   "uni_code": "016D",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 139
+  },
+  {
+   "uni_code": "016E",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 139
+  },
+  {
+   "uni_code": "016F",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 139
+  },
+  {
+   "uni_code": "016H",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "016J",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "016K",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "016L",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "016M",
+   "course_raw": "MANAGEMENT",
+   "university_raw": "WAYAMBA UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "017C",
+   "course_raw": "ESTATE MANAGEMENT & VALUATION",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 139
+  },
+  {
+   "uni_code": "018C",
+   "course_raw": "COMMERCE",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 139
+  },
+  {
+   "uni_code": "018D",
+   "course_raw": "COMMERCE",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 139
+  },
+  {
+   "uni_code": "018E",
+   "course_raw": "COMMERCE",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 139
+  },
+  {
+   "uni_code": "018H",
+   "course_raw": "COMMERCE",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "018J",
+   "course_raw": "COMMERCE",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "019A",
+   "course_raw": "ARTS",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 139
+  },
+  {
+   "uni_code": "019B",
+   "course_raw": "ARTS",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 139
+  },
+  {
+   "uni_code": "019C",
+   "course_raw": "ARTS",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 139
+  },
+  {
+   "uni_code": "019D",
+   "course_raw": "ARTS",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 139
+  },
+  {
+   "uni_code": "019E",
+   "course_raw": "ARTS",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 139
+  },
+  {
+   "uni_code": "019F",
+   "course_raw": "ARTS",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 139
+  },
+  {
+   "uni_code": "019H",
+   "course_raw": "ARTS",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "019J",
+   "course_raw": "ARTS",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "019K",
+   "course_raw": "ARTS",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "020S",
+   "course_raw": "ARTS (SP) - MASS MEDIA",
+   "university_raw": "UNIVERSITY OF COLOMBO (SRIPALEE CAMPUS)",
+   "page": 139
+  },
+  {
+   "uni_code": "041S",
+   "course_raw": "ARTS (SP) - PERFORMING ARTS",
+   "university_raw": "UNIVERSITY OF COLOMBO (SRIPALEE CAMPUS)",
+   "page": 139
+  },
+  {
+   "uni_code": "021L",
+   "course_raw": "ARTS(SAB)",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 139
+  },
+  {
+   "uni_code": "022W",
+   "course_raw": "MANAGEMENT STUDIES (TV)",
+   "university_raw": "EASTERN UNIVERSITY (TRINCOMALEE CAMPUS)",
+   "page": 139
+  },
+  {
+   "uni_code": "022R",
+   "course_raw": "MANAGEMENT STUDIES (TV)",
+   "university_raw": "UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS)",
+   "page": 139
+  },
+  {
+   "uni_code": "023G",
+   "course_raw": "ARCHITECTURE",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 139
+  },
+  {
+   "uni_code": "024G",
+   "course_raw": "DESIGN",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 139
+  },
+  {
+   "uni_code": "025A",
+   "course_raw": "LAW",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 139
+  },
+  {
+   "uni_code": "025B",
+   "course_raw": "LAW",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 139
+  },
+  {
+   "uni_code": "025E",
+   "course_raw": "LAW",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 139
+  },
+  {
+   "uni_code": "026G",
+   "course_raw": "INFORMATION TECHNOLOGY (IT)",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 139
+  },
+  {
+   "uni_code": "027D",
+   "course_raw": "MANAGEMENT AND INFORMATION TECHNOLOGY (MIT)",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 139
+  },
+  {
+   "uni_code": "028C",
+   "course_raw": "MANAGEMENT (PUBLIC) SPECIAL",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 140
+  },
+  {
+   "uni_code": "029W",
+   "course_raw": "COMMUNICATION STUDIES",
+   "university_raw": "EASTERN UNIVERSITY (TRINCOMALEE CAMPUS)",
+   "page": 140
+  },
+  {
+   "uni_code": "030G",
+   "course_raw": "TOWN & COUNTRY PLANNING",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 140
+  },
+  {
+   "uni_code": "031D",
+   "course_raw": "PEACE AND CONFLICT RESOLUTION",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "032N",
+   "course_raw": "AYURVEDIC MEDICINE AND SURGERY",
+   "university_raw": "INSTITUTE OF INDIGENOUS MEDICINE",
+   "page": 140
+  },
+  {
+   "uni_code": "032P",
+   "course_raw": "AYURVEDIC MEDICINE AND SURGERY",
+   "university_raw": "GAMPAHA WICKRAMARACHCHI AYURVEDA INSTITUTE",
+   "page": 140
+  },
+  {
+   "uni_code": "033N",
+   "course_raw": "UNANI MEDICINE AND SURGERY",
+   "university_raw": "INSTITUTE OF INDIGENOUS MEDICINE",
+   "page": 140
+  },
+  {
+   "uni_code": "034G",
+   "course_raw": "FASHION DESIGN & PRODUCT DEVELOPMENT",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 140
+  },
+  {
+   "uni_code": "035B",
+   "course_raw": "FOOD SCIENCE & TECHNOLOGY",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "035C",
+   "course_raw": "FOOD SCIENCE & TECHNOLOGY",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 140
+  },
+  {
+   "uni_code": "035L",
+   "course_raw": "FOOD SCIENCE & TECHNOLOGY",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 140
+  },
+  {
+   "uni_code": "036E",
+   "course_raw": "SIDDHA MEDICINE AND SURGERY",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 140
+  },
+  {
+   "uni_code": "036W",
+   "course_raw": "SIDDHA MEDICINE AND SURGERY",
+   "university_raw": "EASTERN UNIVERSITY (TRINCOMALEE CAMPUS)",
+   "page": 140
+  },
+  {
+   "uni_code": "037A",
+   "course_raw": "NURSING",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 140
+  },
+  {
+   "uni_code": "037B",
+   "course_raw": "NURSING",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "037C",
+   "course_raw": "NURSING",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 140
+  },
+  {
+   "uni_code": "037E",
+   "course_raw": "NURSING",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 140
+  },
+  {
+   "uni_code": "037F",
+   "course_raw": "NURSING",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 140
+  },
+  {
+   "uni_code": "037H",
+   "course_raw": "NURSING",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 140
+  },
+  {
+   "uni_code": "038K",
+   "course_raw": "INFORMATION AND COMMUNICATION TECHNOLOGY (ICT)",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 140
+  },
+  {
+   "uni_code": "038R",
+   "course_raw": "INFORMATION AND COMMUNICATION TECHNOLOGY (ICT)",
+   "university_raw": "UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS)",
+   "page": 140
+  },
+  {
+   "uni_code": "039B",
+   "course_raw": "AGRICULTURAL TECHNOLOGY & MANAGEMENT",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "050K",
+   "course_raw": "HEALTH PROMOTION",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 140
+  },
+  {
+   "uni_code": "051B",
+   "course_raw": "PHARMACY",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "051C",
+   "course_raw": "PHARMACY",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 140
+  },
+  {
+   "uni_code": "051E",
+   "course_raw": "PHARMACY",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 140
+  },
+  {
+   "uni_code": "051F",
+   "course_raw": "PHARMACY",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 140
+  },
+  {
+   "uni_code": "052B",
+   "course_raw": "MEDICAL LABORATORY SCIENCES",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "052C",
+   "course_raw": "MEDICAL LABORATORY SCIENCES",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 140
+  },
+  {
+   "uni_code": "052E",
+   "course_raw": "MEDICAL LABORATORY SCIENCES",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 140
+  },
+  {
+   "uni_code": "052F",
+   "course_raw": "MEDICAL LABORATORY SCIENCES",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 140
+  },
+  {
+   "uni_code": "053B",
+   "course_raw": "RADIOGRAPHY",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "054A",
+   "course_raw": "PHYSIOTHERAPY",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 140
+  },
+  {
+   "uni_code": "054B",
+   "course_raw": "PHYSIOTHERAPY",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "055D",
+   "course_raw": "ENVIRONMENTAL CONSERVATION & MANAGEMENT",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "056G",
+   "course_raw": "FACILITIES MANAGEMENT",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 140
+  },
+  {
+   "uni_code": "057G",
+   "course_raw": "TRANSPORT & LOGISTICS MANAGEMENT",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 140
+  },
+  {
+   "uni_code": "058A",
+   "course_raw": "MOLECULAR BIOLOGY & BIOCHEMISTRY",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 140
+  },
+  {
+   "uni_code": "059A",
+   "course_raw": "INDUSTRIAL STATISTICS & MATHEMATICAL FINANCE",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 140
+  },
+  {
+   "uni_code": "060B",
+   "course_raw": "STATISTICS & OPERATIONS RESEARCH",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "061B",
+   "course_raw": "COMPUTATION & MANAGEMENT",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 140
+  },
+  {
+   "uni_code": "062F",
+   "course_raw": "FISHERIES & MARINE SCIENCES",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 140
+  },
+  {
+   "uni_code": "063J",
+   "course_raw": "ISLAMIC STUDIES",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 140
+  },
+  {
+   "uni_code": "064U",
+   "course_raw": "SCIENCE AND TECHNOLOGY",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 140
+  },
+  {
+   "uni_code": "065U",
+   "course_raw": "COMPUTER SCIENCE & TECHNOLOGY",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "066U",
+   "course_raw": "ENTREPRENEURSHIP & MANAGEMENT",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "067U",
+   "course_raw": "ANIMAL SCIENCE",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "068X",
+   "course_raw": "MUSIC",
+   "university_raw": "RAMANATHAN ACADEMY OF FINE ARTS",
+   "page": 141
+  },
+  {
+   "uni_code": "068Y",
+   "course_raw": "MUSIC",
+   "university_raw": "SWAMI VIPULANANDA INSTITUTE OF AESTHETIC STUDIES",
+   "page": 141
+  },
+  {
+   "uni_code": "068Z",
+   "course_raw": "MUSIC",
+   "university_raw": "UNIVERSITY OF THE VISUAL & PERFORMING ARTS",
+   "page": 141
+  },
+  {
+   "uni_code": "069X",
+   "course_raw": "DANCE",
+   "university_raw": "RAMANATHAN ACADEMY OF FINE ARTS",
+   "page": 141
+  },
+  {
+   "uni_code": "069Y",
+   "course_raw": "DANCE",
+   "university_raw": "SWAMI VIPULANANDA INSTITUTE OF AESTHETIC STUDIES",
+   "page": 141
+  },
+  {
+   "uni_code": "069Z",
+   "course_raw": "DANCE",
+   "university_raw": "UNIVERSITY OF THE VISUAL & PERFORMING ARTS",
+   "page": 141
+  },
+  {
+   "uni_code": "070X",
+   "course_raw": "ART & DESIGN",
+   "university_raw": "RAMANATHAN ACADEMY OF FINE ARTS",
+   "page": 141
+  },
+  {
+   "uni_code": "071Y",
+   "course_raw": "DRAMA & THEATRE",
+   "university_raw": "SWAMI VIPULANANDA INSTITUTE OF AESTHETIC STUDIES",
+   "page": 141
+  },
+  {
+   "uni_code": "071Z",
+   "course_raw": "DRAMA & THEATRE",
+   "university_raw": "UNIVERSITY OF THE VISUAL & PERFORMING ARTS",
+   "page": 141
+  },
+  {
+   "uni_code": "072Y",
+   "course_raw": "VISUAL & TECHNOLOGICAL ARTS",
+   "university_raw": "SWAMI VIPULANANDA INSTITUTE OF AESTHETIC STUDIES",
+   "page": 141
+  },
+  {
+   "uni_code": "073U",
+   "course_raw": "EXPORT AGRICULTURE",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "074U",
+   "course_raw": "TEA TECHNOLOGY & VALUE ADDITION",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "075U",
+   "course_raw": "INDUSTRIAL INFORMATION TECHNOLOGY",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "076U",
+   "course_raw": "MINERAL RESOURCES AND TECHNOLOGY",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "077C",
+   "course_raw": "BUSINESS INFORMATION SYSTEMS (SPECIAL) (BIS)",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 141
+  },
+  {
+   "uni_code": "079J",
+   "course_raw": "MANAGEMENT AND INFORMATION TECHNOLOGY(SEUSL)",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "080L",
+   "course_raw": "COMPUTING & INFORMATION SYSTEMS",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "081L",
+   "course_raw": "PHYSICAL EDUCATION",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "082C",
+   "course_raw": "SPORTS SCIENCE & MANAGEMENT",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 141
+  },
+  {
+   "uni_code": "082L",
+   "course_raw": "SPORTS SCIENCE & MANAGEMENT",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "083D",
+   "course_raw": "SPEECH AND HEARING SCIENCES",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 141
+  },
+  {
+   "uni_code": "084J",
+   "course_raw": "ARABIC LANGUAGE",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "085Z",
+   "course_raw": "VISUAL ARTS",
+   "university_raw": "UNIVERSITY OF THE VISUAL & PERFORMING ARTS",
+   "page": 141
+  },
+  {
+   "uni_code": "086B",
+   "course_raw": "ANIMAL SCIENCE & FISHERIES",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 141
+  },
+  {
+   "uni_code": "087M",
+   "course_raw": "FOOD PRODUCTION & TECHNOLOGY MANAGEMENT",
+   "university_raw": "WAYAMBA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "088U",
+   "course_raw": "AQUATIC RESOURCES TECHNOLOGY",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "089U",
+   "course_raw": "PALM AND LATEX TECHNOLOGY & VALUE ADDITION",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "090U",
+   "course_raw": "HOSPITALITY, TOURISM AND EVENTS MANAGEMENT",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "091G",
+   "course_raw": "INFORMATION TECHNOLOGY & MANAGEMENT",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 141
+  },
+  {
+   "uni_code": "092K",
+   "course_raw": "TOURISM & HOSPITALITY MANAGEMENT",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "092L",
+   "course_raw": "TOURISM & HOSPITALITY MANAGEMENT",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 141
+  },
+  {
+   "uni_code": "093F",
+   "course_raw": "AGRICULTURAL RESOURCE MANAGEMENT AND TECHNOLOGY",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 141
+  },
+  {
+   "uni_code": "094F",
+   "course_raw": "AGRIBUSINESS MANAGEMENT",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 141
+  },
+  {
+   "uni_code": "095F",
+   "course_raw": "GREEN TECHNOLOGY",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 141
+  },
+  {
+   "uni_code": "096T",
+   "course_raw": "INFORMATION SYSTEMS",
+   "university_raw": "UNIVERSITY OF COLOMBO SCHOOL OF COMPUTING",
+   "page": 141
+  },
+  {
+   "uni_code": "097G",
+   "course_raw": "LANDSCAPE ARCHITECTURE",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 141
+  },
+  {
+   "uni_code": "098D",
+   "course_raw": "TRANSLATION STUDIES",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 141
+  },
+  {
+   "uni_code": "098E",
+   "course_raw": "TRANSLATION STUDIES",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 142
+  },
+  {
+   "uni_code": "098H",
+   "course_raw": "TRANSLATION STUDIES",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "098L",
+   "course_raw": "TRANSLATION STUDIES",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "099D",
+   "course_raw": "SOFTWARE ENGINEERING",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 142
+  },
+  {
+   "uni_code": "099L",
+   "course_raw": "SOFTWARE ENGINEERING",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "100D",
+   "course_raw": "FILM & TELEVISION STUDIES",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 142
+  },
+  {
+   "uni_code": "101R",
+   "course_raw": "PROJECT MANAGEMENT",
+   "university_raw": "UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS)",
+   "page": 142
+  },
+  {
+   "uni_code": "102A",
+   "course_raw": "ENGINEERING TECHNOLOGY (ET)",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 142
+  },
+  {
+   "uni_code": "102C",
+   "course_raw": "ENGINEERING TECHNOLOGY(ET)",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 142
+  },
+  {
+   "uni_code": "102D",
+   "course_raw": "ENGINEERING TECHNOLOGY (ET)",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 142
+  },
+  {
+   "uni_code": "102E",
+   "course_raw": "ENGINEERING TECHNOLOGY (ET)",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 142
+  },
+  {
+   "uni_code": "102F",
+   "course_raw": "ENGINEERING TECHNOLOGY (ET)",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 142
+  },
+  {
+   "uni_code": "102K",
+   "course_raw": "ENGINEERING TECHNOLOGY (ET)",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "102L",
+   "course_raw": "ENGINEERING TECHNOLOGY (ET)",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "102M",
+   "course_raw": "ENGINEERING TECHNOLOGY (ET)",
+   "university_raw": "WAYAMBA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "102U",
+   "course_raw": "ENGINEERING TECHNOLOGY (ET)",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "103A",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 142
+  },
+  {
+   "uni_code": "103C",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 142
+  },
+  {
+   "uni_code": "103E",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "UNIVERSITY OF JAFFNA",
+   "page": 142
+  },
+  {
+   "uni_code": "103F",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 142
+  },
+  {
+   "uni_code": "103H",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "EASTERN UNIVERSITY, SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "103J",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "103K",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "103L",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "103M",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "WAYAMBA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "103U",
+   "course_raw": "BIOSYSTEMS TECHNOLOGY (BST)",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "104A",
+   "course_raw": "INFORMATION COMMUNICATION TECHNOLOGY",
+   "university_raw": "UNIVERSITY OF COLOMBO",
+   "page": 142
+  },
+  {
+   "uni_code": "104C",
+   "course_raw": "INFORMATION COMMUNICATION TECHNOLOGY",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 142
+  },
+  {
+   "uni_code": "104D",
+   "course_raw": "INFORMATION COMMUNICATION TECHNOLOGY",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 142
+  },
+  {
+   "uni_code": "104F",
+   "course_raw": "INFORMATION COMMUNICATION TECHNOLOGY",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 142
+  },
+  {
+   "uni_code": "104J",
+   "course_raw": "INFORMATION COMMUNICATION TECHNOLOGY",
+   "university_raw": "SOUTH EASTERN UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "104K",
+   "course_raw": "INFORMATION COMMUNICATION TECHNOLOGY",
+   "university_raw": "RAJARATA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "104R",
+   "course_raw": "INFORMATION COMMUNICATION TECHNOLOGY",
+   "university_raw": "UNIVERSITY OF JAFFNA (VAVUNIYA CAMPUS)",
+   "page": 142
+  },
+  {
+   "uni_code": "104U",
+   "course_raw": "INFORMATION COMMUNICATION TECHNOLOGY",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "105D",
+   "course_raw": "TEACHING ENGLISH AS A SECOND LANGUAGE (TESL)",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 142
+  },
+  {
+   "uni_code": "106F",
+   "course_raw": "MARINE AND FRESHWATER SCIENCES",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 142
+  },
+  {
+   "uni_code": "107L",
+   "course_raw": "FOOD BUSINESS MANAGEMENT",
+   "university_raw": "SABARAGAMUWA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  },
+  {
+   "uni_code": "108C",
+   "course_raw": "PHYSICAL SCIENCE -ICT",
+   "university_raw": "UNIVERSITY OF SRI JAYEWARDENEPURA",
+   "page": 142
+  },
+  {
+   "uni_code": "108D",
+   "course_raw": "PHYSICAL SCIENCE -ICT",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 142
+  },
+  {
+   "uni_code": "109G",
+   "course_raw": "BUSINESS SCIENCE",
+   "university_raw": "UNIVERSITY OF MORATUWA",
+   "page": 142
+  },
+  {
+   "uni_code": "110D",
+   "course_raw": "FINANCIAL ENGINEERING",
+   "university_raw": "UNIVERSITY OF KELANIYA",
+   "page": 142
+  },
+  {
+   "uni_code": "111B",
+   "course_raw": "GEOGRAPHICAL INFORMATION SCIENCE",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 142
+  },
+  {
+   "uni_code": "112B",
+   "course_raw": "SOCIAL WORK",
+   "university_raw": "UNIVERSITY OF PERADENIYA",
+   "page": 142
+  },
+  {
+   "uni_code": "113F",
+   "course_raw": "FINANCIAL MATHEMATICS AND INDUSTRIAL STATISTICS",
+   "university_raw": "UNIVERSITY OF RUHUNA",
+   "page": 142
+  },
+  {
+   "uni_code": "114U",
+   "course_raw": "HUMAN RESOURCE DEVELOPMENT",
+   "university_raw": "UVA WELLASSA UNIVERSITY OF SRI LANKA",
+   "page": 142
+  }
+ ],
+ "aptitude": {
+  "020S": 144,
+  "041S": 144,
+  "023G": 144,
+  "024G": 144,
+  "027D": 144,
+  "034G": 144,
+  "038K": 144,
+  "038R": 144,
+  "065U": 144,
+  "066U": 144,
+  "068X": 144,
+  "068Y": 144,
+  "068Z": 144,
+  "069X": 144,
+  "069Y": 144,
+  "069Z": 144,
+  "070X": 144,
+  "071Y": 144,
+  "071Z": 144,
+  "072Y": 144,
+  "075U": 144,
+  "081L": 144,
+  "082C": 144,
+  "082L": 144,
+  "083D": 144,
+  "085Z": 144,
+  "090U": 144,
+  "096T": 144,
+  "097G": 144,
+  "098D": 144,
+  "098E": 144,
+  "098H": 144,
+  "098L": 144,
+  "100D": 144,
+  "110D": 144
+ },
+ "intakes": {
+  "019": 6300,
+  "020": 100,
+  "041": 100,
+  "021": 281,
+  "029": 200,
+  "031": 35,
+  "063": 275,
+  "084": 225,
+  "105": 50,
+  "068": null,
+  "069": null,
+  "071": null,
+  "085": 110,
+  "070": 35,
+  "072": 70,
+  "112": 50,
+  "016": 4790,
+  "028": 85,
+  "017": 60,
+  "018": 740,
+  "022": 325,
+  "077": 50,
+  "001": 1590,
+  "002": 90,
+  "003": 100,
+  "039": 200,
+  "004": 760,
+  "005": 110,
+  "035": 170,
+  "032": 300,
+  "033": 60,
+  "036": 150,
+  "006": 1440,
+  "007": 320,
+  "050": 75,
+  "037": 450,
+  "051": 190,
+  "052": 190,
+  "053": 45,
+  "054": 70,
+  "058": 60,
+  "062": 100,
+  "055": 60,
+  "086": 50,
+  "087": 85,
+  "093": 150,
+  "094": 55,
+  "095": 50,
+  "067": 75,
+  "073": 75,
+  "088": 75,
+  "008": 2083,
+  "009": 50,
+  "010": 70,
+  "013": 2015,
+  "012": 525,
+  "015": 580,
+  "057": 60,
+  "059": 120,
+  "060": 50,
+  "080": 100,
+  "108": 120,
+  "102": 1052,
+  "103": 945,
+  "104": 785,
+  "026": 200,
+  "027": 100,
+  "011": 125,
+  "014": 110,
+  "030": 55,
+  "023": 75,
+  "034": 50,
+  "097": 50,
+  "024": 60,
+  "025": 385,
+  "056": 50,
+  "061": 50,
+  "079": 120,
+  "064": 65,
+  "065": 100,
+  "066": 80,
+  "074": 65,
+  "075": 100,
+  "076": 65,
+  "089": 65,
+  "090": 80,
+  "081": 50,
+  "082": 105,
+  "083": 50,
+  "091": 100,
+  "092": 130,
+  "096": 100,
+  "098": 115,
+  "100": 50,
+  "101": 75,
+  "038": 200,
+  "099": 100,
+  "107": 80,
+  "106": 60,
+  "109": 100,
+  "110": 50,
+  "111": 50,
+  "113": 50,
+  "114": 65
+ },
+ "intake_sources": {
+  "019": "§2.2.1.1, PDF p.37",
+  "020": "§2.2.1.1 (1), PDF p.40",
+  "041": "§2.2.1.1 (1), PDF p.40",
+  "021": "§2.2.1.1 (2), PDF p.41",
+  "029": "§2.2.1.1 (3), PDF p.42",
+  "031": "§2.2.1.1 (4), PDF p.43",
+  "063": "§2.2.1.1 (5), PDF p.43",
+  "084": "§2.2.1.1 (6), PDF p.43",
+  "105": "§2.2.1.1 (7), PDF p.44",
+  "068": "§2.2.1.1 (8), PDF p.44; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.45",
+  "069": "§2.2.1.1 (8), PDF p.44; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.45",
+  "071": "§2.2.1.1 (8), PDF p.44; §2.2.1.1 (10), PDF p.45",
+  "085": "§2.2.1.1 (8), PDF p.44",
+  "070": "§2.2.1.1 (9), PDF p.45",
+  "072": "§2.2.1.1 (10), PDF p.45",
+  "112": "§2.2.1.2, PDF p.46",
+  "016": "§2.2.2.1, PDF p.48",
+  "028": "§2.2.2.2, PDF p.48",
+  "017": "§2.2.2.3, PDF p.48",
+  "018": "§2.2.2.4, PDF p.48",
+  "022": "§2.2.2.5, PDF p.50",
+  "077": "§2.2.2.6, PDF p.51",
+  "001": "§2.2.3.1, PDF p.53",
+  "002": "§2.2.3.1, PDF p.53",
+  "003": "§2.2.3.1, PDF p.53",
+  "039": "§2.2.3.2, PDF p.54",
+  "004": "§2.2.3.3, PDF p.54",
+  "005": "§2.2.3.4, PDF p.54",
+  "035": "§2.2.3.5, PDF p.55",
+  "032": "§2.2.3.6, PDF p.55",
+  "033": "§2.2.3.7, PDF p.56",
+  "036": "§2.2.3.8, PDF p.56",
+  "006": "§2.2.3.9, PDF p.56",
+  "007": "§2.2.3.10, PDF p.57",
+  "050": "§2.2.3.11, PDF p.58",
+  "037": "§2.2.3.12, PDF p.58",
+  "051": "§2.2.3.13, PDF p.59",
+  "052": "§2.2.3.14, PDF p.59",
+  "053": "§2.2.3.15, PDF p.60",
+  "054": "§2.2.3.16, PDF p.60",
+  "058": "§2.2.3.17, PDF p.61",
+  "062": "§2.2.3.18, PDF p.61",
+  "055": "§2.2.3.19, PDF p.61",
+  "086": "§2.2.3.20, PDF p.62",
+  "087": "§2.2.3.21, PDF p.62",
+  "093": "§2.2.3.22, PDF p.63",
+  "094": "§2.2.3.23, PDF p.63",
+  "095": "§2.2.3.24, PDF p.63",
+  "067": "§2.2.3.25, PDF p.64",
+  "073": "§2.2.3.26, PDF p.64",
+  "088": "§2.2.3.27, PDF p.65",
+  "008": "§2.2.4.1, PDF p.67",
+  "009": "§2.2.4.2, PDF p.68",
+  "010": "§2.2.4.3, PDF p.68",
+  "013": "§2.2.4.4, PDF p.68",
+  "012": "§2.2.4.5, PDF p.69",
+  "015": "§2.2.4.6, PDF p.70",
+  "057": "§2.2.4.7, PDF p.71",
+  "059": "§2.2.4.8, PDF p.71",
+  "060": "§2.2.4.9, PDF p.72",
+  "080": "§2.2.4.10, PDF p.72",
+  "108": "§2.2.4.11, PDF p.73",
+  "102": "§2.2.5.1, PDF p.75",
+  "103": "§2.2.6.1, PDF p.77",
+  "104": "§2.2.7, PDF p.79",
+  "026": "§2.2.8.1, PDF p.81",
+  "027": "§2.2.8.2, PDF p.81",
+  "011": "§2.2.8.3, PDF p.82",
+  "014": "§2.2.8.4, PDF p.83",
+  "030": "§2.2.8.5, PDF p.83",
+  "023": "§2.2.8.6, PDF p.84",
+  "034": "§2.2.8.7, PDF p.85",
+  "097": "§2.2.8.8, PDF p.86",
+  "024": "§2.2.8.9, PDF p.87",
+  "025": "§2.2.8.10, PDF p.88",
+  "056": "§2.2.8.11, PDF p.89",
+  "061": "§2.2.8.12, PDF p.90",
+  "079": "§2.2.8.13, PDF p.90",
+  "064": "§2.2.8.14, PDF p.91",
+  "065": "§2.2.8.15, PDF p.92",
+  "066": "§2.2.8.16, PDF p.93",
+  "074": "§2.2.8.17, PDF p.93",
+  "075": "§2.2.8.18, PDF p.94",
+  "076": "§2.2.8.19, PDF p.94",
+  "089": "§2.2.8.20, PDF p.95",
+  "090": "§2.2.8.21, PDF p.95",
+  "081": "§2.2.8.22, PDF p.96",
+  "082": "§2.2.8.23, PDF p.96",
+  "083": "§2.2.8.24, PDF p.97",
+  "091": "§2.2.8.25, PDF p.97",
+  "092": "§2.2.8.26, PDF p.98",
+  "096": "§2.2.8.27, PDF p.99",
+  "098": "§2.2.8.28, PDF p.100",
+  "100": "§2.2.8.29, PDF p.100",
+  "101": "§2.2.8.30, PDF p.101",
+  "038": "§2.2.8.31, PDF p.101",
+  "099": "§2.2.8.32, PDF p.103",
+  "107": "§2.2.8.33, PDF p.103",
+  "106": "§2.2.8.34, PDF p.104",
+  "109": "§2.2.8.35, PDF p.105",
+  "110": "§2.2.8.36, PDF p.105",
+  "111": "§2.2.8.37, PDF p.106",
+  "113": "§2.2.8.38, PDF p.106",
+  "114": "§2.2.8.39, PDF p.107"
+ },
+ "media": {
+  "029": "English",
+  "031": "English",
+  "105": "English",
+  "112": "English",
+  "032": "Sinhala",
+  "033": "English",
+  "062": "English",
+  "067": "English",
+  "073": "English",
+  "088": "English",
+  "012": "English",
+  "064": "English",
+  "065": "English",
+  "066": "English",
+  "074": "English",
+  "075": "English",
+  "076": "English",
+  "089": "English",
+  "090": "English",
+  "082": "English",
+  "083": "English",
+  "091": "English",
+  "092": "English",
+  "096": "English",
+  "101": "English",
+  "038": "English",
+  "099": "English",
+  "106": "English",
+  "109": "English",
+  "110": "English",
+  "111": "English",
+  "113": "English",
+  "114": "English"
+ },
+ "media_sources": {
+  "019": "§2.2.1.1, PDF p.37",
+  "020": "§2.2.1.1 (1), PDF p.40",
+  "041": "§2.2.1.1 (1), PDF p.40",
+  "021": "§2.2.1.1 (2), PDF p.41",
+  "029": "§2.2.1.1 (3), PDF p.42",
+  "031": "§2.2.1.1 (4), PDF p.43",
+  "063": "§2.2.1.1 (5), PDF p.43",
+  "084": "§2.2.1.1 (6), PDF p.43",
+  "105": "§2.2.1.1 (7), PDF p.44",
+  "068": "§2.2.1.1 (8), PDF p.44; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.45",
+  "069": "§2.2.1.1 (8), PDF p.44; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.45",
+  "071": "§2.2.1.1 (8), PDF p.44; §2.2.1.1 (10), PDF p.45",
+  "085": "§2.2.1.1 (8), PDF p.44",
+  "070": "§2.2.1.1 (9), PDF p.45",
+  "072": "§2.2.1.1 (10), PDF p.45",
+  "112": "§2.2.1.2, PDF p.46",
+  "016": "§2.2.2.1, PDF p.48",
+  "028": "§2.2.2.2, PDF p.48",
+  "017": "§2.2.2.3, PDF p.48",
+  "018": "§2.2.2.4, PDF p.48",
+  "022": "§2.2.2.5, PDF p.50",
+  "077": "§2.2.2.6, PDF p.51",
+  "001": "§2.2.3.1, PDF p.53",
+  "002": "§2.2.3.1, PDF p.53",
+  "003": "§2.2.3.1, PDF p.53",
+  "039": "§2.2.3.2, PDF p.54",
+  "004": "§2.2.3.3, PDF p.54",
+  "005": "§2.2.3.4, PDF p.54",
+  "035": "§2.2.3.5, PDF p.55",
+  "032": "§2.2.3.6, PDF p.55",
+  "033": "§2.2.3.7, PDF p.56",
+  "036": "§2.2.3.8, PDF p.56",
+  "006": "§2.2.3.9, PDF p.56",
+  "007": "§2.2.3.10, PDF p.57",
+  "050": "§2.2.3.11, PDF p.58",
+  "037": "§2.2.3.12, PDF p.58",
+  "051": "§2.2.3.13, PDF p.59",
+  "052": "§2.2.3.14, PDF p.59",
+  "053": "§2.2.3.15, PDF p.60",
+  "054": "§2.2.3.16, PDF p.60",
+  "058": "§2.2.3.17, PDF p.61",
+  "062": "§2.2.3.18, PDF p.61",
+  "055": "§2.2.3.19, PDF p.61",
+  "086": "§2.2.3.20, PDF p.62",
+  "087": "§2.2.3.21, PDF p.62",
+  "093": "§2.2.3.22, PDF p.63",
+  "094": "§2.2.3.23, PDF p.63",
+  "095": "§2.2.3.24, PDF p.63",
+  "067": "§2.2.3.25, PDF p.64",
+  "073": "§2.2.3.26, PDF p.64",
+  "088": "§2.2.3.27, PDF p.65",
+  "008": "§2.2.4.1, PDF p.67",
+  "009": "§2.2.4.2, PDF p.68",
+  "010": "§2.2.4.3, PDF p.68",
+  "013": "§2.2.4.4, PDF p.68",
+  "012": "§2.2.4.5, PDF p.69",
+  "015": "§2.2.4.6, PDF p.70",
+  "057": "§2.2.4.7, PDF p.71",
+  "059": "§2.2.4.8, PDF p.71",
+  "060": "§2.2.4.9, PDF p.72",
+  "080": "§2.2.4.10, PDF p.72",
+  "108": "§2.2.4.11, PDF p.73",
+  "102": "§2.2.5.1, PDF p.75",
+  "103": "§2.2.6.1, PDF p.77",
+  "104": "§2.2.7, PDF p.79",
+  "026": "§2.2.8.1, PDF p.81",
+  "027": "§2.2.8.2, PDF p.81",
+  "011": "§2.2.8.3, PDF p.82",
+  "014": "§2.2.8.4, PDF p.83",
+  "030": "§2.2.8.5, PDF p.83",
+  "023": "§2.2.8.6, PDF p.84",
+  "034": "§2.2.8.7, PDF p.85",
+  "097": "§2.2.8.8, PDF p.86",
+  "024": "§2.2.8.9, PDF p.87",
+  "025": "§2.2.8.10, PDF p.88",
+  "056": "§2.2.8.11, PDF p.89",
+  "061": "§2.2.8.12, PDF p.90",
+  "079": "§2.2.8.13, PDF p.90",
+  "064": "§2.2.8.14, PDF p.91",
+  "065": "§2.2.8.15, PDF p.92",
+  "066": "§2.2.8.16, PDF p.93",
+  "074": "§2.2.8.17, PDF p.93",
+  "075": "§2.2.8.18, PDF p.94",
+  "076": "§2.2.8.19, PDF p.94",
+  "089": "§2.2.8.20, PDF p.95",
+  "090": "§2.2.8.21, PDF p.95",
+  "081": "§2.2.8.22, PDF p.96",
+  "082": "§2.2.8.23, PDF p.96",
+  "083": "§2.2.8.24, PDF p.97",
+  "091": "§2.2.8.25, PDF p.97",
+  "092": "§2.2.8.26, PDF p.98",
+  "096": "§2.2.8.27, PDF p.99",
+  "098": "§2.2.8.28, PDF p.100",
+  "100": "§2.2.8.29, PDF p.100",
+  "101": "§2.2.8.30, PDF p.101",
+  "038": "§2.2.8.31, PDF p.101",
+  "099": "§2.2.8.32, PDF p.103",
+  "107": "§2.2.8.33, PDF p.103",
+  "106": "§2.2.8.34, PDF p.104",
+  "109": "§2.2.8.35, PDF p.105",
+  "110": "§2.2.8.36, PDF p.105",
+  "111": "§2.2.8.37, PDF p.106",
+  "113": "§2.2.8.38, PDF p.106",
+  "114": "§2.2.8.39, PDF p.107"
+ },
+ "streams": [
+  {
+   "course_code": "001",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.1, PDF p.53",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.1",
+   "page": 53
+  },
+  {
+   "course_code": "002",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.1, PDF p.53",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.1",
+   "page": 53
+  },
+  {
+   "course_code": "003",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.1, PDF p.53",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.1",
+   "page": 53
+  },
+  {
+   "course_code": "004",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.3, PDF p.54",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.3",
+   "page": 54
+  },
+  {
+   "course_code": "005",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.4, PDF p.54",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.4",
+   "page": 54
+  },
+  {
+   "course_code": "006",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.9, PDF p.56",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.9",
+   "page": 56
+  },
+  {
+   "course_code": "007",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.10, PDF p.57",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.10",
+   "page": 57
+  },
+  {
+   "course_code": "008",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.1, PDF p.67",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.1",
+   "page": 67
+  },
+  {
+   "course_code": "009",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.2, PDF p.68",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.2",
+   "page": 68
+  },
+  {
+   "course_code": "010",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.3, PDF p.68",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.3",
+   "page": 68
+  },
+  {
+   "course_code": "011",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.3, PDF p.82",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.3",
+   "page": 82
+  },
+  {
+   "course_code": "012",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.5, PDF p.69",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.5",
+   "page": 69
+  },
+  {
+   "course_code": "013",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.4, PDF p.68",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.4",
+   "page": 68
+  },
+  {
+   "course_code": "014",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.4, PDF p.83",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.4",
+   "page": 83
+  },
+  {
+   "course_code": "015",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.6, PDF p.70",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.6",
+   "page": 70
+  },
+  {
+   "course_code": "016",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.2.1, PDF p.48",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.2.1",
+   "page": 48
+  },
+  {
+   "course_code": "017",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.2.3, PDF p.48",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.2.3",
+   "page": 48
+  },
+  {
+   "course_code": "018",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.2.4, PDF p.48",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.2.4",
+   "page": 48
+  },
+  {
+   "course_code": "019",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1, PDF p.37",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 37
+  },
+  {
+   "course_code": "020",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (1), PDF p.40",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 40
+  },
+  {
+   "course_code": "021",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (2), PDF p.41: ...stream students to seek admissions to this course of study, of the total number of seats available (281), 55% is allocated from the Arts stream and balance is allocated from the Commerce stream.",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.1.1",
+   "page": 41
+  },
+  {
+   "course_code": "021",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.1.1 (2), PDF p.41: ...stream students to seek admissions to this course of study, of the total number of seats available (281), 55% is allocated from the Arts stream and balance is allocated from the Commerce stream.",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.1.1",
+   "page": 41
+  },
+  {
+   "course_code": "022",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.2.5, PDF p.50: ...Campus of the University of Jaffna However, when selecting students, it will be ensured that at least 60% of the intake to the Vavuniya Campus of the University of Jaffna and at least 40% of the intak...",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.2.5",
+   "page": 50
+  },
+  {
+   "course_code": "023",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.6, PDF p.84",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.6",
+   "page": 84
+  },
+  {
+   "course_code": "024",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.9, PDF p.87",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.9",
+   "page": 87
+  },
+  {
+   "course_code": "025",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.10, PDF p.88",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.10",
+   "page": 88
+  },
+  {
+   "course_code": "026",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.1, PDF p.81",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.1",
+   "page": 81
+  },
+  {
+   "course_code": "027",
+   "stream": "BIO",
+   "rule_note": "§2.2.8.2, PDF p.81",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.2",
+   "page": 81
+  },
+  {
+   "course_code": "027",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.2, PDF p.81",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.2",
+   "page": 81
+  },
+  {
+   "course_code": "027",
+   "stream": "PHYS",
+   "rule_note": "§2.2.8.2, PDF p.81",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.2",
+   "page": 81
+  },
+  {
+   "course_code": "028",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.2.2, PDF p.48",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.2.2",
+   "page": 48
+  },
+  {
+   "course_code": "029",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (3), PDF p.42",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 42
+  },
+  {
+   "course_code": "030",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.5, PDF p.83",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.5",
+   "page": 83
+  },
+  {
+   "course_code": "031",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (4), PDF p.43",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.1.1",
+   "page": 43
+  },
+  {
+   "course_code": "032",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.6, PDF p.55",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.6",
+   "page": 55
+  },
+  {
+   "course_code": "033",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.7, PDF p.56",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.7",
+   "page": 56
+  },
+  {
+   "course_code": "034",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.7, PDF p.85",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.7",
+   "page": 85
+  },
+  {
+   "course_code": "035",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.5, PDF p.55",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.5",
+   "page": 55
+  },
+  {
+   "course_code": "036",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.8, PDF p.56",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.8",
+   "page": 56
+  },
+  {
+   "course_code": "037",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.12, PDF p.58",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.12",
+   "page": 58
+  },
+  {
+   "course_code": "038",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.31, PDF p.101",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.31",
+   "page": 101
+  },
+  {
+   "course_code": "039",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.2, PDF p.54",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.2",
+   "page": 54
+  },
+  {
+   "course_code": "041",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (1), PDF p.40",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 40
+  },
+  {
+   "course_code": "050",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.11, PDF p.58",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.11",
+   "page": 58
+  },
+  {
+   "course_code": "051",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.13, PDF p.59",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.13",
+   "page": 59
+  },
+  {
+   "course_code": "052",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.14, PDF p.59",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.14",
+   "page": 59
+  },
+  {
+   "course_code": "053",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.15, PDF p.60",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.15",
+   "page": 60
+  },
+  {
+   "course_code": "054",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.16, PDF p.60",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.16",
+   "page": 60
+  },
+  {
+   "course_code": "055",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.19, PDF p.61",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.19",
+   "page": 61
+  },
+  {
+   "course_code": "056",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.11, PDF p.89",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.11",
+   "page": 89
+  },
+  {
+   "course_code": "057",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.7, PDF p.71",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.7",
+   "page": 71
+  },
+  {
+   "course_code": "058",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.17, PDF p.61",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.17",
+   "page": 61
+  },
+  {
+   "course_code": "059",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.8, PDF p.71",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.8",
+   "page": 71
+  },
+  {
+   "course_code": "060",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.9, PDF p.72",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.9",
+   "page": 72
+  },
+  {
+   "course_code": "061",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.12, PDF p.90",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.12",
+   "page": 90
+  },
+  {
+   "course_code": "062",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.18, PDF p.61",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.18",
+   "page": 61
+  },
+  {
+   "course_code": "063",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (5), PDF p.43",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 43
+  },
+  {
+   "course_code": "064",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.14, PDF p.91",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.14",
+   "page": 91
+  },
+  {
+   "course_code": "065",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.15, PDF p.92",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.15",
+   "page": 92
+  },
+  {
+   "course_code": "066",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.16, PDF p.93",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.8.16",
+   "page": 93
+  },
+  {
+   "course_code": "067",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.25, PDF p.64",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.25",
+   "page": 64
+  },
+  {
+   "course_code": "068",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (8), PDF p.44; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.45",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 44
+  },
+  {
+   "course_code": "069",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (8), PDF p.44; §2.2.1.1 (9), PDF p.45; §2.2.1.1 (10), PDF p.45",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 44
+  },
+  {
+   "course_code": "070",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (9), PDF p.45",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 45
+  },
+  {
+   "course_code": "071",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (8), PDF p.44; §2.2.1.1 (10), PDF p.45",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 44
+  },
+  {
+   "course_code": "072",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (10), PDF p.45",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 45
+  },
+  {
+   "course_code": "073",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.26, PDF p.64",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.26",
+   "page": 64
+  },
+  {
+   "course_code": "074",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.17, PDF p.93",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.17",
+   "page": 93
+  },
+  {
+   "course_code": "075",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.18, PDF p.94",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.8.18",
+   "page": 94
+  },
+  {
+   "course_code": "076",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.19, PDF p.94",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.19",
+   "page": 94
+  },
+  {
+   "course_code": "077",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.2.6, PDF p.51",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.2.6",
+   "page": 51
+  },
+  {
+   "course_code": "079",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.13, PDF p.90",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.8.13",
+   "page": 90
+  },
+  {
+   "course_code": "080",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.10, PDF p.72",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.10",
+   "page": 72
+  },
+  {
+   "course_code": "081",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.22, PDF p.96",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.8.22",
+   "page": 96
+  },
+  {
+   "course_code": "082",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.23, PDF p.96",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.8.23",
+   "page": 96
+  },
+  {
+   "course_code": "083",
+   "stream": "ARTS",
+   "rule_note": "§2.2.8.24, PDF p.97; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.24",
+   "page": 97
+  },
+  {
+   "course_code": "083",
+   "stream": "BIO",
+   "rule_note": "§2.2.8.24, PDF p.97; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.24",
+   "page": 97
+  },
+  {
+   "course_code": "083",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.24, PDF p.97; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.24",
+   "page": 97
+  },
+  {
+   "course_code": "083",
+   "stream": "PHYS",
+   "rule_note": "§2.2.8.24, PDF p.97; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.24",
+   "page": 97
+  },
+  {
+   "course_code": "084",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (6), PDF p.43",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 43
+  },
+  {
+   "course_code": "085",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (8), PDF p.44",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 44
+  },
+  {
+   "course_code": "086",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.20, PDF p.62",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.20",
+   "page": 62
+  },
+  {
+   "course_code": "087",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.21, PDF p.62",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.21",
+   "page": 62
+  },
+  {
+   "course_code": "088",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.27, PDF p.65",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.27",
+   "page": 65
+  },
+  {
+   "course_code": "089",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.20, PDF p.95",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.20",
+   "page": 95
+  },
+  {
+   "course_code": "090",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.21, PDF p.95",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.8.21",
+   "page": 95
+  },
+  {
+   "course_code": "091",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.25, PDF p.97",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.25",
+   "page": 97
+  },
+  {
+   "course_code": "092",
+   "stream": "ARTS",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.26",
+   "page": 98
+  },
+  {
+   "course_code": "092",
+   "stream": "BIO",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.26",
+   "page": 98
+  },
+  {
+   "course_code": "092",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.26",
+   "page": 98
+  },
+  {
+   "course_code": "092",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.26",
+   "page": 98
+  },
+  {
+   "course_code": "092",
+   "stream": "PHYS",
+   "rule_note": "§2.2.8.26, PDF p.98; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.26",
+   "page": 98
+  },
+  {
+   "course_code": "093",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.22, PDF p.63",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.22",
+   "page": 63
+  },
+  {
+   "course_code": "094",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.23, PDF p.63",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.23",
+   "page": 63
+  },
+  {
+   "course_code": "095",
+   "stream": "BIO",
+   "rule_note": "§2.2.3.24, PDF p.63",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.3.24",
+   "page": 63
+  },
+  {
+   "course_code": "096",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.27, PDF p.99",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.27",
+   "page": 99
+  },
+  {
+   "course_code": "097",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.8, PDF p.86",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.8",
+   "page": 86
+  },
+  {
+   "course_code": "098",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.28, PDF p.100",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.28",
+   "page": 100
+  },
+  {
+   "course_code": "099",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.32, PDF p.103",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.32",
+   "page": 103
+  },
+  {
+   "course_code": "100",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.29, PDF p.100",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.8.29",
+   "page": 100
+  },
+  {
+   "course_code": "101",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.30, PDF p.101",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.8.30",
+   "page": 101
+  },
+  {
+   "course_code": "102",
+   "stream": "ET",
+   "rule_note": "§2.2.5.1, PDF p.75",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.5.1",
+   "page": 75
+  },
+  {
+   "course_code": "103",
+   "stream": "BST",
+   "rule_note": "§2.2.6.1, PDF p.77",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.6.1",
+   "page": 77
+  },
+  {
+   "course_code": "104",
+   "stream": "BST",
+   "rule_note": "§2.2.7, PDF p.79",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.7",
+   "page": 79
+  },
+  {
+   "course_code": "104",
+   "stream": "ET",
+   "rule_note": "§2.2.7, PDF p.79",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.7",
+   "page": 79
+  },
+  {
+   "course_code": "105",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.1 (7), PDF p.44",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.1",
+   "page": 44
+  },
+  {
+   "course_code": "106",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.34, PDF p.104",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.34",
+   "page": 104
+  },
+  {
+   "course_code": "107",
+   "stream": "BIO",
+   "rule_note": "§2.2.8.33, PDF p.103: From the academic year 2021/2022 onwards, 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.33",
+   "page": 103
+  },
+  {
+   "course_code": "107",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.8.33, PDF p.103: From the academic year 2021/2022 onwards, 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.33",
+   "page": 103
+  },
+  {
+   "course_code": "107",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.33, PDF p.103: From the academic year 2021/2022 onwards, 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.33",
+   "page": 103
+  },
+  {
+   "course_code": "107",
+   "stream": "PHYS",
+   "rule_note": "§2.2.8.33, PDF p.103: From the academic year 2021/2022 onwards, 50% of the total number of students admitted for this programme will be selected from Category (A) where as remaining 50% will be selected from category (B).",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.33",
+   "page": 103
+  },
+  {
+   "course_code": "108",
+   "stream": "PHYS",
+   "rule_note": "§2.2.4.11, PDF p.73",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.4.11",
+   "page": 73
+  },
+  {
+   "course_code": "109",
+   "stream": "COMMERCE",
+   "rule_note": "§2.2.8.35, PDF p.105",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.35",
+   "page": 105
+  },
+  {
+   "course_code": "109",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.35, PDF p.105",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.35",
+   "page": 105
+  },
+  {
+   "course_code": "109",
+   "stream": "PHYS",
+   "rule_note": "§2.2.8.35, PDF p.105",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.35",
+   "page": 105
+  },
+  {
+   "course_code": "110",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.36, PDF p.105",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.36",
+   "page": 105
+  },
+  {
+   "course_code": "111",
+   "stream": "ARTS",
+   "rule_note": "§2.2.8.37, PDF p.106; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.37",
+   "page": 106
+  },
+  {
+   "course_code": "111",
+   "stream": "BIO",
+   "rule_note": "§2.2.8.37, PDF p.106; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.37",
+   "page": 106
+  },
+  {
+   "course_code": "111",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.37, PDF p.106; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.37",
+   "page": 106
+  },
+  {
+   "course_code": "111",
+   "stream": "PHYS",
+   "rule_note": "§2.2.8.37, PDF p.106; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.37",
+   "page": 106
+  },
+  {
+   "course_code": "112",
+   "stream": "ARTS",
+   "rule_note": "§2.2.1.2, PDF p.46; see §2.2.1.1",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.1.2",
+   "page": 46
+  },
+  {
+   "course_code": "113",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.38, PDF p.106",
+   "has_subject_prerequisite": true,
+   "clause": "2.2.8.38",
+   "page": 106
+  },
+  {
+   "course_code": "114",
+   "stream": "OTHER",
+   "rule_note": "§2.2.8.39, PDF p.107",
+   "has_subject_prerequisite": false,
+   "clause": "2.2.8.39",
+   "page": 107
+  }
+ ],
+ "edd": [
+  "Nuwara Eliya",
+  "Hambantota",
+  "Jaffna",
+  "Kilinochchi",
+  "Mannar",
+  "Mullaitivu",
+  "Vavuniya",
+  "Trincomalee",
+  "Batticaloa",
+  "Ampara",
+  "Puttalam",
+  "Anuradhapura",
+  "Polonnaruwa",
+  "Badulla",
+  "Monaragala",
+  "Ratnapura"
+ ],
+ "edd_page": 16,
+ "todo": [
+  {
+   "academic_year": "2019/2020",
+   "page": 44,
+   "question": "Course code 068 appears in 3 clauses (§2.2.1.1 (8) p.44: 275; §2.2.1.1 (9) p.45: 100; §2.2.1.1 (10) p.45: 80); no single course total is printed. Which intake applies?"
+  },
+  {
+   "academic_year": "2019/2020",
+   "page": 44,
+   "question": "Course code 069 appears in 3 clauses (§2.2.1.1 (8) p.44: 275; §2.2.1.1 (9) p.45: 75; §2.2.1.1 (10) p.45: 70); no single course total is printed. Which intake applies?"
+  },
+  {
+   "academic_year": "2019/2020",
+   "page": 44,
+   "question": "Course code 071 appears in 2 clauses (§2.2.1.1 (8) p.44: 55; §2.2.1.1 (10) p.45: 70); no single course total is printed. Which intake applies?"
+  },
+  {
+   "academic_year": "2019/2020",
+   "page": 41,
+   "question": "§2.2.1.1 (2) (codes 021): medium stated per university or per subject, not applied to the course: Economics - (English & Sinhala medium) 2; Statistics - (English & Sinhala medium) 3; Geography - (English & Sinhala medium) 4"
+  },
+  {
+   "academic_year": "2019/2020",
+   "page": 44,
+   "question": "§2.2.1.1 (8) (codes 068, 069, 071, 085): medium stated per university or per subject, not applied to the course: The medium of instructions for all degree programm"
+  },
+  {
+   "academic_year": "2019/2020",
+   "page": 45,
+   "question": "§2.2.1.1 (9) (codes 068, 069, 070): medium stated per university or per subject, not applied to the course: The medium of instructions for all degree programm"
+  },
+  {
+   "academic_year": "2019/2020",
+   "page": 45,
+   "question": "§2.2.1.1 (10) (codes 068, 069, 071, 072): medium stated per university or per subject, not applied to the course: The medium of instructions for all degree programm"
+  },
+  {
+   "academic_year": "2019/2020",
+   "page": 56,
+   "question": "§2.2.3.8 (codes 036): medium stated per university or per subject, not applied to the course: Medium : University of Jaffna - Tamil"
+  },
+  {
+   "academic_year": "2019/2020",
+   "page": 70,
+   "question": "§2.2.4.6 (codes 015): medium stated per university or per subject, not applied to the course: (General) Degree (English Medium, 03 years) B; (Joint Major) Degree in Major 1 and Major 2 † (English Medium, 04 years) B; (Special) Degree in Applied Electronics (English Medium, 04 years) B"
+  },
+  {
+   "academic_year": "2019/2020",
+   "page": 79,
+   "question": "§2.2.7 (Information Communication Technology) names required subjects, not a stream; streams ['BST', 'ET'] are read from the subjects it requires. Confirm."
+  }
+ ]
+}

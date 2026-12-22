@@ -1,0 +1,16 @@
+stream_quota,stream,evidence
+ARTS,ARTS,Arts (SAB) - A '[Arts Stream]' (COP_2025_2026 p.4); Handbook 2025/26 §2.2.1.1 (2) p.43: 55% from the Arts Stream
+COMMERCE,COMMERCE,"'[Commerce Stream]' headers: Arts (SAB) - B, Management Studies (TV) - A, Food Business Management (COP_2025_2026 pp.4,5,7); Handbook 2025/26 §2.2.1.1 (2) p.43, §2.2.2.5 p.53, §2.2.8.30 p.110"
+BIO,BIO,MIT '(BIO SCIENCE STREAM)' (COP_2025_2026 p.5); Handbook 2025/26 §2.2.8.2 p.90: 40% from the Biological Science Stream
+PHYS,PHYS,"The Physical Science Stream itself; allowed label, not printed alone on any 2016/17-2025/26 cut-off column"
+BIO+PHYS,BIO,Food Business Management '[Biological / Physical Science Stream]' (COP_2025_2026 p.7); Handbook 2025/26 §2.2.8.30 p.110: Category (A) Biological Science Stream or Physical Science Stream
+BIO+PHYS,PHYS,Food Business Management '[Biological / Physical Science Stream]' (COP_2025_2026 p.7); Handbook 2025/26 §2.2.8.30 p.110: Category (A) Biological Science Stream or Physical Science Stream
+ANY,ARTS,Management Studies (TV) - B '[Any subject combination]' (COP_2025_2026 p.5; '[All Streams]' in 2016/17-2017/18); Handbook 2025/26 §2.2.2.5 p.53: candidates having offered any three subjects
+ANY,COMMERCE,Management Studies (TV) - B '[Any subject combination]' (COP_2025_2026 p.5; '[All Streams]' in 2016/17-2017/18); Handbook 2025/26 §2.2.2.5 p.53: candidates having offered any three subjects
+ANY,BIO,Management Studies (TV) - B '[Any subject combination]' (COP_2025_2026 p.5; '[All Streams]' in 2016/17-2017/18); Handbook 2025/26 §2.2.2.5 p.53: candidates having offered any three subjects
+ANY,PHYS,Management Studies (TV) - B '[Any subject combination]' (COP_2025_2026 p.5; '[All Streams]' in 2016/17-2017/18); Handbook 2025/26 §2.2.2.5 p.53: candidates having offered any three subjects
+ANY,ET,Management Studies (TV) - B '[Any subject combination]' (COP_2025_2026 p.5; '[All Streams]' in 2016/17-2017/18); Handbook 2025/26 §2.2.2.5 p.53: candidates having offered any three subjects
+ANY,BST,Management Studies (TV) - B '[Any subject combination]' (COP_2025_2026 p.5; '[All Streams]' in 2016/17-2017/18); Handbook 2025/26 §2.2.2.5 p.53: candidates having offered any three subjects
+ANY,OTHER,Management Studies (TV) - B '[Any subject combination]' (COP_2025_2026 p.5; '[All Streams]' in 2016/17-2017/18); Handbook 2025/26 §2.2.2.5 p.53: candidates having offered any three subjects
+OTHER,PHYS,"MIT '(OTHER STREAM)' (COP_2025_2026 p.5); Handbook 2025/26 §2.2.8.2 p.90: the rest of the intake 'from other relevant subject combinations', i.e. MIT-eligible students not in the Biological Science Stream (Physical Science Stream or the subject combinations of §2.2.8.2). Interpretation: confirm in PR #3"
+OTHER,OTHER,"MIT '(OTHER STREAM)' (COP_2025_2026 p.5); Handbook 2025/26 §2.2.8.2 p.90: the rest of the intake 'from other relevant subject combinations', i.e. MIT-eligible students not in the Biological Science Stream (Physical Science Stream or the subject combinations of §2.2.8.2). Interpretation: confirm in PR #3"

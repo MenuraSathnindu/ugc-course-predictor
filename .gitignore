@@ -51,6 +51,10 @@ htmlcov/
 # ---------- Data ----------
 # Source PDFs are large and redistributable only from ugc.ac.lk; keep them local.
 data/raw/**/*.pdf
+# UGC Student Handbooks: the UGC holds sole publishing rights. Never commit the PDFs,
+# page renders or crops; only the derived tables in data/reference/ are committed.
+data/raw/handbooks/
+*.handbook-render.png
 
 # ---------- Claude Code (personal) ----------
 .claude/settings.local.json

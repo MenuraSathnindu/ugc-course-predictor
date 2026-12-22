@@ -13,14 +13,40 @@ description: Use when writing, changing or debugging the course prediction engin
 - All tunable numbers come from **`web/public/data/params.json`** (produced by the
   pipeline). Pass the parsed params into the functions; never hard-code them in engine
   code.
-- Use the domain rules in CLAUDE.md: NQC is null and never 0, `*` courses ignore the
-  district, and 2019/20 old and new syllabus series stay separate.
+- Use the domain rules in CLAUDE.md: NQC is null and never 0, `*` courses use the
+  per-district value like any other course (it can differ by district; never collapse
+  it), and 2019/20 old and new syllabus series stay separate.
 - **Course identity:** identify a course by `uni_code` (the UGC Uni-Code; never call it
-  `unicode`). `uni_code` is null until the Handbook phase fills it, so until then key
-  courses on `(course, university)`. Write the key type so switching to `uni_code` is a
-  one-place change, e.g. `type CourseKey = { uniCode: string } | { course: string; university: string }`.
-- History series are per (course key, district, syllabus). Gaps (for example 2017/18,
-  which the reference dataset lacks) are missing years, not NQC.
+  `unicode`). It is filled for years with a readable Handbook and null for the others
+  (2016/17–2018/19, 2021/22); across all years `(course_id, university_id)` names the
+  same course, so join history on those and show the latest `uni_code`. Write the key
+  type so this is a one-place change.
+- **Stream quotas:** some Uni-Codes split their intake by A/L stream and publish one
+  cut-off series per stream (e.g. 021L ARTS (SAB): `ARTS` and `COMMERCE`; 022R/022W
+  `COMMERCE` and `ANY`; 027D `BIO` and `OTHER`; 107L `BIO+PHYS` and `COMMERCE`). Those
+  rows carry `stream_quota` (null elsewhere). `data/reference/stream_quota_members.csv`
+  maps each label to the streams it admits (`ANY` = all streams, `BIO+PHYS` = BIO and
+  PHYS, `OTHER` = PHYS and OTHER for MIT). A student is eligible for **every** series
+  whose members include their stream. If more than one matches (e.g. a Commerce student
+  for Management Studies (TV) A `COMMERCE` and B `ANY`), compute the probability for
+  each and use the **higher** one, and say in the result which series it came from.
+  Reason: the quota is a reserved minimum, not a cap — Handbook 2025/26 §2.2.2.5 (PDF
+  p.53): "at least 60% of the intake to the University of Vavuniya … and at least 40%
+  … Trincomalee Campus" come from the Commerce Stream, while the rest is open to any
+  subject combination, so a Commerce student competes for both. Never average or merge
+  two series; if no series matches, return `null` with a reason.
+- History series are per (course key, stream_quota, district, syllabus). Gaps (for
+  example 2017/18 before it was added, or a course's first year) are missing years, not
+  NQC.
+- **Eligibility:** `data/reference/course_stream.csv` lists the eligible streams per
+  course code (first 3 digits of the Uni-Code). `has_subject_prerequisite = true` means
+  the Handbook names specific A/L subjects: show a "check subject requirements" badge
+  (i18n key) rather than deciding eligibility from the stream alone.
+- **Uncertain eligibility:** rows with `eligibility_uncertain = true` (029 Communication
+  Studies, 118 Applied Chemistry; see `mappings/eligibility_uncertain.csv`) have streams
+  the maintainer has not settled. Show these courses to **every** stream with a "check
+  eligibility in the UGC Handbook" warning (i18n key); never hide them silently and
+  never drop them from the preference walk.
 
 ## Probability of clearing one course
 
@@ -66,7 +92,8 @@ p = null is skipped in the product and flagged in the output.
 
 - **Every bug fix starts with a failing test** that reproduces it.
 - Table-driven tests: label boundaries (0.1, 0.3, 0.7, 0.9 exactly), ECDF ties,
-  empty residuals, NQC histories, `*` courses that ignore the district, and
+  empty residuals, NQC histories, `*` courses whose cut-off differs by district,
+  stream-quota Uni-Codes (each stream picks its own series), and
   preference walks where p = 1 early (later P(k) must be 0).
 - Every results view renders `<EstimateNotice/>`. Add a component test whenever you
   add a view.
