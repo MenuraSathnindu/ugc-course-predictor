@@ -110,7 +110,8 @@ def test_uncertain_eligibility_flags_only_codes_in_the_mapping(streams: pd.DataF
     assert list(uncertain.columns) == ["course_code", "reason", "decided"]
     assert set(streams["eligibility_uncertain"].unique()) <= {True, False}
     flagged = set(streams.loc[streams["eligibility_uncertain"], "course_code"])
-    assert flagged == set(uncertain["course_code"]) == {"118"}
+    # No code is uncertain after PR #3; the file stays (header only) for future years.
+    assert flagged == set(uncertain["course_code"]) == set()
 
 
 def test_029_communication_studies_is_open_to_every_stream(streams: pd.DataFrame) -> None:
@@ -125,6 +126,18 @@ def test_029_communication_studies_is_open_to_every_stream(streams: pd.DataFrame
         "C in English at O/L (English medium)"
     }
     assert set(rows["clause"].astype(str)) == {"2.2.1.1"}
+
+
+def test_118_applied_chemistry_is_bio_and_phys(streams: pd.DataFrame) -> None:
+    # Maintainer decision in PR #3 (mappings/course_stream_decisions.csv).
+    rows = streams[streams["course_code"] == "118"]
+    assert sorted(rows["stream"]) == ["BIO", "PHYS"]
+    assert rows["has_subject_prerequisite"].all()
+    assert not rows["eligibility_uncertain"].any()
+    assert set(rows["rule_note"]) == {
+        "§2.2.3.32: S in Chemistry and Physics + Biology / Combined Mathematics / "
+        "Mathematics / Higher Mathematics / Agricultural Science"
+    }
 
 
 def test_every_2025_26_pair_has_exactly_one_uni_code(cutoffs: pd.DataFrame) -> None:
