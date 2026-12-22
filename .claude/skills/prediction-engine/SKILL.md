@@ -9,7 +9,12 @@ description: Use when writing, changing or debugging the course prediction engin
 
 - **Pure functions only.** No fetch, no React, no Zustand, no `Date.now()`, no
   randomness. Inputs in, outputs out. That keeps the engine deterministic and easy to
-  test. Suggested home: `web/src/engine/`.
+  test. Code: `web/src/engine/` (`index.ts` exports it). The app loads
+  `web/public/data/{params,courses,series,districts}.json` and calls `createEngine` once;
+  `createEngine` refuses files whose `data_version` differs from params.json's. The data
+  is written by `uv run python -m ugc_pipeline.export_web` (after `ugc_pipeline.backtest`).
+- In `series.json` a row's z list is aligned to `years`: a number is a published cut-off,
+  `null` is NQC (never 0) and `"-"` means the series was not published that year.
 - All tunable numbers come from **`web/public/data/params.json`** (produced by the
   pipeline). Pass the parsed params into the functions; never hard-code them in engine
   code.
@@ -66,8 +71,9 @@ All numbers come from `web/public/data/params.json` (written by
    - f1: median over all districts of the same course, university and stream_quota in
      their latest year;
    - f2: median of the other universities' values for the same course, stream_quota and
-     district in their latest year, plus `params.university_offsets[university_id]`
-     (0 if absent);
+     district in their latest year, plus the university offset (0 if absent). The
+     engine computes the offsets from `series.json` exactly as Python does; they match
+     `params.university_offsets` (stored rounded to 6 decimals) to 1e-6;
    - f3: median of the course over all universities and districts in its latest year;
    - none: return `null` with a reason. Never return 0 as a stand-in.
 4. **Residual pool:** try `"{stream_group}|{apt|noapt}|{confidence}"`, then
@@ -80,7 +86,8 @@ All numbers come from `web/public/data/params.json` (written by
    F_e(x):
    - x < q1 → 0; x > q99 → 1;
    - otherwise i = number of quantiles ≤ x; F_e = i/100 + (x − q_i)/(q_{i+1} − q_i)/100
-     (F_e = 0.99 at x = q99).
+     (F_e = 0.99 at x = q99). The TS engine computes it as (i + frac)/100: equal to
+     ~1e-17, and monotonic in floating point too.
 
    **Stream-wide year shift** (when `params.stream_shift.enabled`): cut-offs in a stream
    group move together in a year, so the pools hold course-specific residuals e and the
@@ -97,9 +104,19 @@ All numbers come from `web/public/data/params.json` (written by
    - p is never exactly 0 or 1. **The UI shows "<1%" and ">99%" at the clamps, never
      "0%" or "100%"**: past cut-offs have moved by more than 1.0 in a year.
 
-6. `web/src/engine/__fixtures__/golden.json` holds 20 cases (normal, `*`, `#`,
-   stream_quota, fallback, NQC-only, EDD) with inputs, estimate, quantiles, sigma and p
-   at several z. The TS engine must reproduce them (estimate and p to 1e-6).
+6. Fixtures the TS engine must reproduce to 1e-6 (written by the pipeline, checked by
+   `golden.test.ts` and `preferenceWalk.test.ts`):
+   - `golden.json`: 20 cases (normal, `*`, `#`, stream_quota, fallback, NQC-only, EDD)
+     with inputs, estimate, quantiles, sigma, p at several z and the 80%/50% intervals;
+   - `estimates.json`: every fallback series (f1, f2, f3, none) plus 300 own-history ones;
+   - `walks.json`: 3 full preference walks (split courses, an ineligible course).
+7. **Split course:** the course card and the walk both use the series with the higher
+   p (the first on a tie) and record it in `seriesUsed`, with every candidate's p.
+8. **Notes** (i18n keys `notes.*`): aptitude test, subject prerequisite, all-island
+   merit, low confidence, eligibility uncertain, the ET trend caution (stream group in
+   `TREND_CAUTION_GROUPS`) and the medium: "Taught in <medium>; check the UGC Handbook"
+   when the course's medium is known and differs from the student's. The medium never
+   hides a course.
 
 ## Labels
 
@@ -116,15 +133,23 @@ The thresholds are inclusive at each lower bound. Show labels through i18n keys.
 ## Preference walk
 
 The student gives an ordered list of courses 1..n. Selection goes to the highest
-preference whose cut-off they clear. Treating each course as independent:
+preference whose cut-off they clear. Cut-offs in a stream group move together, so the
+walk conditions on the shared shock: at each quadrature node k, every course's shift is
+S_g = sigma_g × nodes[k] (one node for all groups), each p_j is the **unclamped**
+F_e(x_j − S_g), and the walk runs as if the courses were independent given the shock:
 
 ```
-P(k) = p_k · Π_{j<k} (1 − p_j)
-P(none) = Π_j (1 − p_j)
+P_k(j)    = p_jk · Π_{i<j} (1 − p_ik)
+P(j)      = Σ_k weights[k] · P_k(j)
+P(none)   = Σ_k weights[k] · Π_j (1 − p_jk)
 ```
 
-Σ P(k) + P(none) = 1 (assert this in tests with a tolerance of 1e-9). A course with
-p = null is skipped in the product and flagged in the output.
+Σ P(j) + P(none) = 1 (tests: 1e-9). A one-course list gives that course its unclamped
+mixture p. A course with no estimate or not eligible is skipped and flagged (slot p =
+null). The output carries `approximate: true`.
+
+**The clamp is a display rule for walk outputs**: slot probabilities and P(none) can be
+0 or 1, and `formatP` shows them as "<1%" / ">99%", never "0%" or "100%".
 
 ## Testing
 

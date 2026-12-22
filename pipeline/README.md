@@ -119,3 +119,26 @@ thresholds, P clamp, `data_version` = sha256 of a canonical CSV of `cutoffs.parq
 held out and only reported. Tuning-set coverage, Brier and labels are leave-one-origin-out.
 Rerun it whenever `cutoffs.parquet` changes: `test_backtest.py` checks that the
 committed golden fixture and `data_version` match the data.
+
+## Web data export
+
+```bash
+uv run python -m ugc_pipeline.export_web
+```
+
+Run it after the back-test. Writes, stamped with params.json's `data_version`:
+
+- `web/public/data/courses.json`: the 2025/26 Uni-Codes with course and university
+  names, eligible streams and the cut-off series of split courses (resolved from
+  `course_stream.csv` and `stream_quota_series.csv`), prerequisites, rule note,
+  aptitude test, all-island merit, media, proposed intake, `has_history` and the
+  Handbook year and page;
+- `web/public/data/series.json`: every cut-off series (old-syllabus 2019/20 dropped),
+  one row per line; z per year is a number, `null` (NQC) or `"-"` (not published);
+- `web/public/data/{districts,universities,streams}.json`;
+- `web/src/engine/__fixtures__/{walks,estimates}.json`: Python reference results the
+  TS engine must reproduce.
+
+Size (gzip -9): series 179 KiB, courses 9 KiB, params 9 KiB, the rest under 2 KiB:
+199 KiB in all. `test_export_web.py` fails above 1.5 MB and when a committed file differs
+from a regeneration.
