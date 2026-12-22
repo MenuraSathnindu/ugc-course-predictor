@@ -14,11 +14,14 @@ beforeEach(() => {
   resetStores()
 })
 
-function setup(codes: string[]) {
+/** The walk comes from the engine asynchronously (a Web Worker in the browser). */
+async function setup(codes: string[]) {
   const engine = loadTestData()
   setStudent({ district: 'colombo', stream: 'PHYS', z: '1.6' })
   usePreferencesStore.setState({ codes })
   render(<PreferenceBuilder />)
+  if (codes.length > 0) await screen.findAllByText(/^No placement: /)
+  else await screen.findByText(/Your list is empty/)
   return engine
 }
 
@@ -27,8 +30,8 @@ function rows() {
 }
 
 describe('<PreferenceBuilder />', () => {
-  it('shows P(placed) per slot and P(no placement) from the walk, marked approximate', () => {
-    const engine = setup(['008G', '012T', '013A'])
+  it('shows P(placed) per slot and P(no placement) from the walk, marked approximate', async () => {
+    const engine = await setup(['008G', '012T', '013A'])
     const walk = walkPreferences(engine, student, ['008G', '012T', '013A'])
     const items = rows()
     expect(items).toHaveLength(3)
@@ -51,7 +54,7 @@ describe('<PreferenceBuilder />', () => {
   })
 
   it('reorders with the keyboard-accessible move buttons and removes', async () => {
-    setup(['008G', '012T', '013A'])
+    await setup(['008G', '012T', '013A'])
     const user = userEvent.setup()
     const second = rows()[1]!
     const name = within(second).getByRole('heading', { level: 3 }).textContent!
@@ -63,20 +66,20 @@ describe('<PreferenceBuilder />', () => {
     expect(within(rows()[1]!).getByRole('button', { name: /down$/ })).toBeDisabled()
   })
 
-  it('each row has a drag handle that keyboard users can reach', () => {
-    setup(['008G', '012T'])
+  it('each row has a drag handle that keyboard users can reach', async () => {
+    await setup(['008G', '012T'])
     const handle = within(rows()[0]!).getByRole('button', { name: /^Drag to reorder / })
     expect(handle).toHaveAttribute('aria-roledescription', 'sortable')
     expect(handle).toHaveAttribute('tabindex', '0')
   })
 
-  it('flags a course that is not eligible for the stream instead of scoring it', () => {
-    setup(['008G', '019A'])
+  it('flags a course that is not eligible for the stream instead of scoring it', async () => {
+    await setup(['008G', '019A'])
     expect(rows()[1]).toHaveTextContent('Skipped — not eligible for your stream')
   })
 
-  it('has an empty state', () => {
-    setup([])
+  it('has an empty state', async () => {
+    await setup([])
     expect(screen.getByText(/Your list is empty/)).toBeInTheDocument()
   })
 })

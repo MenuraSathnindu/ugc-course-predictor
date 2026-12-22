@@ -13,23 +13,27 @@ beforeEach(() => {
   resetStores()
 })
 
-function renderPhys() {
+/** Results come from the engine asynchronously (a Web Worker in the browser). */
+const ready = () => screen.findByText(/^Showing \d+ of \d+ courses$/)
+
+async function renderPhys() {
   const engine = loadTestData()
   setStudent({ district: 'colombo', stream: 'PHYS', z: '1.6' })
   render(<ResultsView />)
+  await ready()
   return buildResults(engine, { district: 'colombo', stream: 'PHYS', z: 1.6 })
 }
 
 describe('<ResultsView />', () => {
-  it('always shows the estimate notice', () => {
-    renderPhys()
+  it('always shows the estimate notice', async () => {
+    await renderPhys()
     expect(screen.getByRole('note', { name: /unofficial estimate/i })).toHaveTextContent(
       'Not an official UGC decision',
     )
   })
 
-  it('renders cards sorted by probability with label, p, distance and the 2026/27 range', () => {
-    const r = renderPhys()
+  it('renders cards sorted by probability with label, p, distance and the 2026/27 range', async () => {
+    const r = await renderPhys()
     const list = screen.getByRole('list', { name: 'Estimated options' })
     const cards = within(list).getAllByRole('article')
     expect(cards).toHaveLength(r.scored.length)
@@ -47,7 +51,7 @@ describe('<ResultsView />', () => {
   })
 
   it('collapses Unlikely courses into their own section, never hiding them', async () => {
-    const r = renderPhys()
+    const r = await renderPhys()
     const user = userEvent.setup()
     expect(
       screen.getByText(
@@ -65,7 +69,7 @@ describe('<ResultsView />', () => {
   })
 
   it('filters by label and search, with counts', async () => {
-    const r = renderPhys()
+    const r = await renderPhys()
     const user = userEvent.setup()
     const total = r.scored.length + r.unlikely.length + r.noHistory.length
     expect(screen.getByText(`Showing ${total} of ${total} courses`)).toBeInTheDocument()
@@ -79,7 +83,7 @@ describe('<ResultsView />', () => {
     expect(screen.getByText('No courses match these filters.')).toBeInTheDocument()
   })
 
-  it('shows courses without past cut-offs in their own section, not scored', () => {
+  it('shows courses without past cut-offs in their own section, not scored', async () => {
     const fake = {
       ...coursesData.courses.find((c) => c.uni_code === '013A')!,
       uni_code: '999Z',
@@ -89,21 +93,23 @@ describe('<ResultsView />', () => {
     loadTestData({ ...coursesData, courses: [...coursesData.courses, fake] })
     setStudent({ district: 'colombo', stream: 'PHYS', z: '1.6' })
     render(<ResultsView />)
+    await ready()
     const section = screen.getByRole('region', { name: 'New course — no past cut-offs' })
     expect(within(section).getByText(/brand new course/i)).toBeInTheDocument()
     expect(within(section).getByText('Not scored')).toBeInTheDocument()
   })
 
-  it('says which cut-off series a split course used', () => {
+  it('says which cut-off series a split course used', async () => {
     loadTestData()
     setStudent({ district: 'colombo', stream: 'COMMERCE', z: '1.25' })
     render(<ResultsView />)
+    await ready()
     const card = screen.getByRole('article', { name: /management studies \(tv\).*022R/i })
     expect(card).toHaveTextContent(/Cut-off series: (Commerce|Any stream) quota/)
   })
 
   it('adds and removes a course from my list', async () => {
-    const r = renderPhys()
+    const r = await renderPhys()
     const user = userEvent.setup()
     const first = r.scored[0]!
     const card = screen.getAllByRole('article')[0]!
