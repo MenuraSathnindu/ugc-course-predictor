@@ -7,16 +7,22 @@ data/processed/cutoffs.parquet =
   + our extracted years that the reference lacks (e.g. 2017/18, 2020/21 old syllabus)
   - reference cells replaced by PDF-confirmed overrides (overrides_<year>.parquet).
 
-Every row keeps `source`, so each row's origin stays visible. Also writes
+Every row keeps `source`, so each row's origin stays visible. Rows are then joined with
+the Handbook tables (`ugc_pipeline.handbook`): `course_id` and `university_id` from the
+alias tables, `uni_code` from data/reference/unicodes.csv on (academic_year, course_id,
+university_id), and `stream_quota` for stream-split columns from mappings/stream_quota.csv.
+A cut-off series is keyed on (uni_code, stream_quota, district_id). Also writes
 data/reports/coverage.md with the final row counts per year and syllabus.
 """
 
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
+import pandera.pandas as pa
 
 from ugc_pipeline.extract_pdf import PROCESSED_DIR, RAW_DIR, REPORTS_DIR
 from ugc_pipeline.ingest_reference import CUTOFF_SCHEMA, OUTPUT_COLUMNS
@@ -24,6 +30,37 @@ from ugc_pipeline.ingest_reference import OUTPUT_PARQUET as REFERENCE_PARQUET
 from ugc_pipeline.reference import REPO_ROOT
 
 CUTOFFS_PARQUET = PROCESSED_DIR / "cutoffs.parquet"
+MAPPINGS_DIR = REPO_ROOT / "mappings"
+UNICODES_CSV = REPO_ROOT / "data" / "reference" / "unicodes.csv"
+HANDBOOK_COLUMNS = ["course_id", "university_id", "stream_quota"]
+MERGED_COLUMNS = [
+    *OUTPUT_COLUMNS[: OUTPUT_COLUMNS.index("uni_code") + 1],
+    *HANDBOOK_COLUMNS,
+    *OUTPUT_COLUMNS[OUTPUT_COLUMNS.index("uni_code") + 1 :],
+]
+STREAM_QUOTAS = ["ARTS", "COMMERCE", "BIO", "PHYS", "OTHER", "ANY", "BIO+PHYS"]
+MERGED_SCHEMA = pa.DataFrameSchema(
+    {
+        **{
+            name: CUTOFF_SCHEMA.columns[name]
+            for name in OUTPUT_COLUMNS[: OUTPUT_COLUMNS.index("uni_code")]
+        },
+        "uni_code": pa.Column(
+            str, pa.Check.str_matches(r"^\d{3}[A-Z]$"), nullable=True, coerce=True
+        ),
+        "course_id": pa.Column(str, nullable=True, coerce=True),
+        "university_id": pa.Column(str, nullable=True, coerce=True),
+        "stream_quota": pa.Column(str, pa.Check.isin(STREAM_QUOTAS), nullable=True, coerce=True),
+        **{
+            name: CUTOFF_SCHEMA.columns[name]
+            for name in OUTPUT_COLUMNS[OUTPUT_COLUMNS.index("uni_code") + 1 :]
+        },
+    },
+    checks=CUTOFF_SCHEMA.checks,
+    strict=True,
+    ordered=True,
+    unique=CUTOFF_SCHEMA.unique,
+)
 COVERAGE_MD = REPORTS_DIR / "coverage.md"
 SOURCES_JSON = REPO_ROOT / "data" / "sources.json"
 KEYS = ["academic_year", "syllabus", "course", "university", "district_id"]
@@ -66,6 +103,100 @@ def build_cutoffs(
     merged = order[OUTPUT_COLUMNS].reset_index(drop=True)
     CUTOFF_SCHEMA.validate(merged)
     return merged
+
+
+# ---------------------------------------------------------------------------
+# Handbook join
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class JoinProblem:
+    academic_year: str
+    course: str
+    university: str
+    problem: str
+    course_name_raw: str = ""
+    university_raw: str = ""
+
+
+def attach_handbook(
+    cutoffs: pd.DataFrame,
+    unicodes: pd.DataFrame,
+    course_ids: dict[str, str],
+    university_ids: dict[str, str],
+    stream_quota: dict[str, str],
+) -> tuple[pd.DataFrame, list[JoinProblem]]:
+    """Add course_id, university_id and stream_quota; fill uni_code from the Handbook.
+
+    A (year, course, university) pair takes the Uni-Code listed for its (year, course_id,
+    university_id), only when exactly one is listed. Years without a Handbook keep
+    uni_code null and are not problems."""
+    out = cutoffs.copy()
+    out["course_id"] = out["course"].map(course_ids)
+    out["university_id"] = out["university"].map(university_ids)
+    out["stream_quota"] = out["course"].map(stream_quota)
+    for column in HANDBOOK_COLUMNS:
+        out[column] = out[column].astype(object).where(out[column].notna(), None)
+    codes: dict[tuple[str, str, str], list[str]] = {}
+    listed = unicodes.dropna(subset=["course_id", "university_id"])
+    for key, group in listed.groupby(["academic_year", "course_id", "university_id"]):
+        codes[key] = sorted(group["uni_code"])  # type: ignore[index]
+    years = set(unicodes["academic_year"])
+    problems: list[JoinProblem] = []
+    filled: dict[tuple[str, str, str], str] = {}
+    pairs = out.drop_duplicates(["academic_year", "course", "university"])
+    for row in pairs.itertuples(index=False):
+        if row.academic_year not in years:
+            continue
+        found = codes.get((row.academic_year, row.course_id, row.university_id), [])
+        if len(found) == 1:
+            filled[(row.academic_year, row.course, row.university)] = found[0]
+            continue
+        problems.append(
+            JoinProblem(
+                row.academic_year,
+                row.course,
+                row.university,
+                "unmatched" if not found else f"ambiguous: {', '.join(found)}",
+                row.course_name_raw,
+                row.university_raw,
+            )
+        )
+    keys = list(zip(out["academic_year"], out["course"], out["university"], strict=True))
+    out["uni_code"] = pd.Series([filled.get(k) for k in keys], index=out.index, dtype=object)
+    return out[MERGED_COLUMNS], problems
+
+
+def course_id_map(mappings_dir: Path = MAPPINGS_DIR) -> dict[str, str]:
+    aliases = pd.read_csv(mappings_dir / "course_aliases.csv", dtype=str, keep_default_na=False)
+    if "course_id" not in aliases:
+        return {}
+    pairs = aliases[aliases["course_id"] != ""][["course_name_en", "course_id"]]
+    return dict(pairs.drop_duplicates().itertuples(index=False, name=None))
+
+
+def university_id_map(mappings_dir: Path = MAPPINGS_DIR) -> dict[str, str]:
+    aliases = pd.read_csv(mappings_dir / "university_aliases.csv", dtype=str, keep_default_na=False)
+    if "university_id" not in aliases:
+        return {}
+    pairs = aliases[aliases["university_id"] != ""][["university_name_en", "university_id"]]
+    return dict(pairs.drop_duplicates().itertuples(index=False, name=None))
+
+
+def stream_quota_map(mappings_dir: Path = MAPPINGS_DIR) -> dict[str, str]:
+    path = mappings_dir / "stream_quota.csv"
+    if not path.exists():
+        return {}
+    table = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return dict(zip(table["course"], table["stream_quota"], strict=True))
+
+
+def load_unicodes(path: Path = UNICODES_CSV) -> pd.DataFrame:
+    if not path.exists():
+        return pd.DataFrame(columns=["academic_year", "uni_code", "course_id", "university_id"])
+    table = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return table.replace("", None)
 
 
 # ---------------------------------------------------------------------------
@@ -144,19 +275,39 @@ def _coverage_notes(cutoffs: pd.DataFrame, overrides: pd.DataFrame, raw_dir: Pat
         "2023/2024-2025/2026 were re-extracted from the official PDFs and reconciled with "
         "the reference cell by cell (see reconcile_<year>.md)."
     )
-    notes.append("`uni_code` is null until the Handbook Uni-Code list is imported.")
+    notes.extend(_handbook_notes(cutoffs))
     return notes
+
+
+def _handbook_notes(cutoffs: pd.DataFrame) -> list[str]:
+    sources = json.loads(SOURCES_JSON.read_text("utf-8")) if SOURCES_JSON.exists() else {}
+    handbooks = [s for s in sources.get("sources", []) if s.get("kind") == "handbook"]
+    if not handbooks:
+        return ["`uni_code` is null: no UGC Student Handbook is recorded in data/sources.json."]
+    lines = []
+    for entry in sorted(handbooks, key=lambda e: e["academic_year"]):
+        year = entry["academic_year"]
+        rows = cutoffs[cutoffs["academic_year"] == year]
+        pairs = rows.drop_duplicates(["syllabus", "course", "university"])
+        if not entry.get("text_layer"):
+            state = "found, image-only scan (no text layer); not read, `uni_code` null"
+        elif pairs["uni_code"].notna().any():
+            state = (
+                f"read; `uni_code` filled for {pairs['uni_code'].notna().sum()} of "
+                f"{len(pairs)} cut-off columns (see handbook_todo.md for the rest)"
+            )
+        else:
+            state = "read; no cut-off columns matched"
+        lines.append(f"UGC Student Handbook {year} (English, data/sources.json): {state}.")
+    return lines
 
 
 def _extracted_tables(processed_dir: Path) -> list[pd.DataFrame]:
     return [pd.read_parquet(p) for p in sorted(processed_dir.glob("cutoffs_extracted_*.parquet"))]
 
 
-def run(
-    processed_dir: Path = PROCESSED_DIR,
-    reports_dir: Path = REPORTS_DIR,
-    raw_dir: Path = RAW_DIR,
-) -> pd.DataFrame:
+def load_base(processed_dir: Path = PROCESSED_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The merged cut-offs before the Handbook join, and the overrides applied."""
     reference = pd.read_parquet(REFERENCE_PARQUET)
     reference_tables = set(zip(reference["academic_year"], reference["syllabus"], strict=True))
     extra = [
@@ -170,7 +321,19 @@ def run(
         if override_files
         else pd.DataFrame(columns=OUTPUT_COLUMNS)
     )
-    cutoffs = build_cutoffs(reference, extra=extra, overrides=overrides)
+    return build_cutoffs(reference, extra=extra, overrides=overrides), overrides
+
+
+def run(
+    processed_dir: Path = PROCESSED_DIR,
+    reports_dir: Path = REPORTS_DIR,
+    raw_dir: Path = RAW_DIR,
+) -> pd.DataFrame:
+    base, overrides = load_base(processed_dir)
+    cutoffs, _ = attach_handbook(
+        base, load_unicodes(), course_id_map(), university_id_map(), stream_quota_map()
+    )
+    MERGED_SCHEMA.validate(cutoffs)
     cutoffs.to_parquet(processed_dir / CUTOFFS_PARQUET.name, index=False)
     (reports_dir / COVERAGE_MD.name).write_text(
         coverage_markdown(cutoffs, _coverage_notes(cutoffs, overrides, raw_dir)),
