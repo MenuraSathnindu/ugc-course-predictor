@@ -19,7 +19,8 @@ web/                 React 18 + TS strict + Vite, Tailwind v4, shadcn/ui, Zustan
   public/data/       pipeline output loaded by the app (incl. params.json)
 data/raw/            original UGC PDFs (git-ignored, NEVER edit)
 data/processed/      validated extracted tables
-data/reference/      hand-checked tables (districts.csv: 25 districts, 16 EDDs)
+data/reference/      hand-checked tables (districts.csv: 25 districts, 16 EDDs;
+                     ugc_order = row order in UGC PDFs, checked by test_district_order.py)
 data/reports/        extraction / audit reports
 mappings/            course_aliases.csv and other alias tables
 .claude/             skills (ugc-data-extraction, prediction-engine), agents (data-auditor), hooks

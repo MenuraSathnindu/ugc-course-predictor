@@ -23,7 +23,9 @@ Turns UGC "Minimum Z-scores" PDFs into one tidy row per
 ## How the PDFs are laid out
 
 - Each table block = **course columns** across the top, **25 district rows** down the
-  side, in the order of `data/reference/districts.csv` (`ugc_order`).
+  side, in the order of `data/reference/districts.csv` (`ugc_order`). That order is read
+  from real PDFs by `pipeline/tests/test_district_order.py`; never hand-edit it. (It
+  starts Colombo, Gampaha, Kalutara, **Matale, Kandy**: not alphabetical, not by province.)
 - Column header = course name + university, sometimes with the Uni-Code, plus markers:
   - `*` → 100% all-island merit. Store `merit_basis = 'ALL_ISLAND'`; the district is
     ignored when predicting (all 25 cells normally repeat one value).
