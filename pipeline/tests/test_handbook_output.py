@@ -246,14 +246,25 @@ def test_mit_series_cover_its_eligible_streams_without_overlap(streams: pd.DataF
 def test_handbook_years_without_a_uni_code_are_only_the_known_open_columns(
     cutoffs: pd.DataFrame,
 ) -> None:
-    # Ayurvedic Medicine & Surgery 2019/20-2023/24 joins via approved spelling aliases
-    # (PR #3); these two remain open questions in handbook_todo.md.
+    # Ayurvedic Medicine & Surgery 2019/20-2023/24 and Management (Public) Special 2019/20
+    # join via approved aliases (PR #3); this one remains open in handbook_todo.md.
     years = {"2019/2020", "2020/2021", "2022/2023", "2023/2024", "2024/2025", "2025/2026"}
     open_cols = cutoffs[cutoffs["academic_year"].isin(years) & cutoffs["uni_code"].isna()]
     assert set(zip(open_cols["academic_year"], open_cols["course"], strict=True)) == {
-        ("2019/2020", "MANAGEMENT (PUBLIC) SPECIAL"),
         ("2019/2020", "AGRICULTURAL RESOURCE MANAGEMENT & TECHNOLOGY"),
     }
+
+
+def test_2019_20_management_public_special_has_the_special_course_id(
+    unicodes: pd.DataFrame,
+) -> None:
+    # Its name key collides with MANAGEMENT (PUBLIC) (SPECIAL); an explicit Handbook alias
+    # (mappings/handbook_course_aliases.csv) resolves it (PR #3).
+    aliases = pd.read_csv(MAPPINGS / "course_aliases.csv", dtype=str, keep_default_na=False)
+    special = set(aliases.loc[aliases["alias"] == "MANAGEMENT (PUBLIC) (SPECIAL)", "course_id"])
+    row = unicodes[(unicodes["academic_year"] == "2019/2020") & (unicodes["uni_code"] == "028C")]
+    assert len(row) == 1
+    assert set(row["course_id"]) == special == {"management-public-special"}
 
 
 def test_split_course_streams_equal_the_union_of_their_series(streams: pd.DataFrame) -> None:
