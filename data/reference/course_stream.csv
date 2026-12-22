@@ -21,7 +21,13 @@ course_code,course_id,stream,rule_note,has_subject_prerequisite,clause,source_pa
 020,arts-sp-mass-media,ARTS,"§2.2.1.1 (1), PDF p.42",True,2.2.1.1,42,False
 021,arts-sab,ARTS,"§2.2.1.1 (2), PDF p.43: ...Streams students to seek admissions to this course of study, of the total number of seats available (350), 55% is allocated from the Arts Stream and balance is allocated from the Commerce Stream.",False,2.2.1.1,43,False
 021,arts-sab,COMMERCE,"§2.2.1.1 (2), PDF p.43: ...Streams students to seek admissions to this course of study, of the total number of seats available (350), 55% is allocated from the Arts Stream and balance is allocated from the Commerce Stream.",False,2.2.1.1,43,False
-022,management-studies-tv,COMMERCE,"§2.2.2.5, PDF p.53: ...of the Eastern University, Sri Lanka However, when selecting students, it will be ensured that at least 60% of the intake to the University of Vavuniya, Sri Lanka and at least 40% of the intake to the...",False,2.2.2.5,53,False
+022,management-studies-tv,ARTS,§2.2.2.5: any three subjects; at least 60% (University of Vavuniya) / 40% (Trincomalee Campus) of the intake from the Commerce Stream; series B printed '[Any subject combination]',False,2.2.2.5,53,False
+022,management-studies-tv,COMMERCE,§2.2.2.5: any three subjects; at least 60% (University of Vavuniya) / 40% (Trincomalee Campus) of the intake from the Commerce Stream; series B printed '[Any subject combination]',False,2.2.2.5,53,False
+022,management-studies-tv,BIO,§2.2.2.5: any three subjects; at least 60% (University of Vavuniya) / 40% (Trincomalee Campus) of the intake from the Commerce Stream; series B printed '[Any subject combination]',False,2.2.2.5,53,False
+022,management-studies-tv,PHYS,§2.2.2.5: any three subjects; at least 60% (University of Vavuniya) / 40% (Trincomalee Campus) of the intake from the Commerce Stream; series B printed '[Any subject combination]',False,2.2.2.5,53,False
+022,management-studies-tv,ET,§2.2.2.5: any three subjects; at least 60% (University of Vavuniya) / 40% (Trincomalee Campus) of the intake from the Commerce Stream; series B printed '[Any subject combination]',False,2.2.2.5,53,False
+022,management-studies-tv,BST,§2.2.2.5: any three subjects; at least 60% (University of Vavuniya) / 40% (Trincomalee Campus) of the intake from the Commerce Stream; series B printed '[Any subject combination]',False,2.2.2.5,53,False
+022,management-studies-tv,OTHER,§2.2.2.5: any three subjects; at least 60% (University of Vavuniya) / 40% (Trincomalee Campus) of the intake from the Commerce Stream; series B printed '[Any subject combination]',False,2.2.2.5,53,False
 023,architecture,OTHER,"§2.2.8.6, PDF p.93",True,2.2.8.6,93,False
 024,design,OTHER,"§2.2.8.9, PDF p.96",True,2.2.8.9,96,False
 025,law,OTHER,"§2.2.8.10, PDF p.97",True,2.2.8.10,97,False
