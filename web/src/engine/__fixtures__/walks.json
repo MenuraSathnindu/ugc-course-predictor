@@ -14,7 +14,10 @@
           ],
           "confidence": "high",
           "estimate": 1.7686,
-          "interval80": [1.68596, 1.851497],
+          "interval80": [
+            1.68596,
+            1.851497
+          ],
           "label": "Unlikely",
           "method": "own",
           "p": 0.005,
@@ -38,7 +41,10 @@
           ],
           "confidence": "high",
           "estimate": 1.2116,
-          "interval80": [1.12896, 1.294497],
+          "interval80": [
+            1.12896,
+            1.294497
+          ],
           "label": "Likely",
           "method": "own",
           "p": 0.890184,
@@ -58,7 +64,10 @@
           ],
           "confidence": "high",
           "estimate": 1.628,
-          "interval80": [1.54536, 1.710897],
+          "interval80": [
+            1.54536,
+            1.710897
+          ],
           "label": "Unlikely",
           "method": "own",
           "p": 0.005,
@@ -78,7 +87,10 @@
           ],
           "confidence": "high",
           "estimate": 1.1842,
-          "interval80": [1.10156, 1.267097],
+          "interval80": [
+            1.10156,
+            1.267097
+          ],
           "label": "Safe",
           "method": "own",
           "p": 0.937708,
@@ -98,7 +110,10 @@
           ],
           "confidence": "high",
           "estimate": 1.2221,
-          "interval80": [1.077109, 1.374147],
+          "interval80": [
+            1.077109,
+            1.374147
+          ],
           "label": "Likely",
           "method": "own",
           "p": 0.745982,
@@ -116,7 +131,14 @@
       ],
       "id": "walk-1",
       "none": 0.008181616,
-      "preferences": ["016A", "022R", "018C", "021L", "029W", "019A"],
+      "preferences": [
+        "016A",
+        "022R",
+        "018C",
+        "021L",
+        "029W",
+        "019A"
+      ],
       "slots": [
         {
           "p": 0.0,
@@ -162,7 +184,10 @@
           ],
           "confidence": "high",
           "estimate": 1.7354,
-          "interval80": [1.602551, 1.868104],
+          "interval80": [
+            1.602551,
+            1.868104
+          ],
           "label": "Unlikely",
           "method": "own",
           "p": 0.026476,
@@ -182,7 +207,10 @@
           ],
           "confidence": "high",
           "estimate": 1.4791,
-          "interval80": [1.346251, 1.611804],
+          "interval80": [
+            1.346251,
+            1.611804
+          ],
           "label": "Borderline",
           "method": "own",
           "p": 0.628925,
@@ -202,7 +230,10 @@
           ],
           "confidence": "high",
           "estimate": 0.9355,
-          "interval80": [0.790509, 1.087547],
+          "interval80": [
+            0.790509,
+            1.087547
+          ],
           "label": "Safe",
           "method": "own",
           "p": 0.995,
@@ -222,7 +253,10 @@
           ],
           "confidence": "high",
           "estimate": 1.5372,
-          "interval80": [1.392209, 1.689247],
+          "interval80": [
+            1.392209,
+            1.689247
+          ],
           "label": "Borderline",
           "method": "own",
           "p": 0.414208,
@@ -242,7 +276,10 @@
           ],
           "confidence": "medium",
           "estimate": 1.8744,
-          "interval80": [1.678814, 2.082738],
+          "interval80": [
+            1.678814,
+            2.082738
+          ],
           "label": "Unlikely",
           "method": "own",
           "p": 0.032322,
@@ -262,7 +299,10 @@
           ],
           "confidence": "high",
           "estimate": 1.2143,
-          "interval80": [1.081451, 1.347004],
+          "interval80": [
+            1.081451,
+            1.347004
+          ],
           "label": "Safe",
           "method": "own",
           "p": 0.987537,
@@ -275,8 +315,15 @@
         }
       ],
       "id": "walk-2",
-      "none": 2.761e-6,
-      "preferences": ["001E", "027D", "107L", "118D", "142F", "006E"],
+      "none": 2.761e-06,
+      "preferences": [
+        "001E",
+        "027D",
+        "107L",
+        "118D",
+        "142F",
+        "006E"
+      ],
       "slots": [
         {
           "p": 0.026476298,
@@ -291,15 +338,15 @@
           "uni_code": "107L"
         },
         {
-          "p": 1.555e-6,
+          "p": 1.555e-06,
           "uni_code": "118D"
         },
         {
-          "p": 4.56e-7,
+          "p": 4.56e-07,
           "uni_code": "142F"
         },
         {
-          "p": 2.9292e-5,
+          "p": 2.9292e-05,
           "uni_code": "006E"
         }
       ],
@@ -322,7 +369,10 @@
           ],
           "confidence": "high",
           "estimate": 2.0573,
-          "interval80": [1.920252, 2.189689],
+          "interval80": [
+            1.920252,
+            2.189689
+          ],
           "label": "Unlikely",
           "method": "own",
           "p": 0.005,
@@ -342,7 +392,10 @@
           ],
           "confidence": "medium",
           "estimate": 1.9599,
-          "interval80": [1.75281, 2.222244],
+          "interval80": [
+            1.75281,
+            2.222244
+          ],
           "label": "Unlikely",
           "method": "own",
           "p": 0.048852,
@@ -362,7 +415,10 @@
           ],
           "confidence": "high",
           "estimate": 1.4587,
-          "interval80": [1.313709, 1.610747],
+          "interval80": [
+            1.313709,
+            1.610747
+          ],
           "label": "Safe",
           "method": "own",
           "p": 0.943175,
@@ -382,7 +438,10 @@
           ],
           "confidence": "high",
           "estimate": 1.6085,
-          "interval80": [1.463509, 1.760547],
+          "interval80": [
+            1.463509,
+            1.760547
+          ],
           "label": "Likely",
           "method": "own",
           "p": 0.711552,
@@ -402,7 +461,10 @@
           ],
           "confidence": "high",
           "estimate": 1.6652,
-          "interval80": [1.528152, 1.797589],
+          "interval80": [
+            1.528152,
+            1.797589
+          ],
           "label": "Borderline",
           "method": "own",
           "p": 0.503911,
@@ -420,7 +482,14 @@
       ],
       "id": "walk-3",
       "none": 0.013939961,
-      "preferences": ["008G", "143B", "027D", "118D", "012T", "102A"],
+      "preferences": [
+        "008G",
+        "143B",
+        "027D",
+        "118D",
+        "012T",
+        "102A"
+      ],
       "slots": [
         {
           "p": 0.0043002,
