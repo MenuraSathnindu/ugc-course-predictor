@@ -117,8 +117,21 @@ export interface Quadrature {
   weights: number[]
 }
 
+/** Back-test numbers for the About page (params.accuracy, written by the back-test). */
+export interface Accuracy {
+  held_out_year: string
+  mae_held_out: number
+  cov80_held_out: number
+  safe_admitted_tuning: number | null
+  safe_admitted_held_out: number | null
+  unlikely_admitted_held_out: number | null
+  et_shift: Record<string, number | null>
+}
+
 export interface Params {
   data_version: string
+  generated_at: string
+  accuracy: Accuracy
   target_year: string
   estimator: EstimatorParams
   confidence: { high_min_own_years: number; medium_min_own_years: number }
