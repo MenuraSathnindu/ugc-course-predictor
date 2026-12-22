@@ -7,6 +7,7 @@ data/sources.json.
 | Academic year | Syllabus | Course-university pairs | Rows | VALUE | NQC | NOT_OFFERED | Source |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | 2016/2017 | combined | 213 | 5,325 | 4,179 | 1,146 | 0 | reference dataset (5,325 rows) |
+| 2017/2018 | combined | 219 | 5,475 | 4,320 | 1,155 | 0 | our PDF extraction (5,475 rows) |
 | 2018/2019 | combined | 222 | 5,550 | 4,382 | 1,168 | 0 | reference dataset (5,550 rows) |
 | 2019/2020 | old | 228 | 5,700 | 4,006 | 1,694 | 0 | reference dataset (5,700 rows) |
 | 2019/2020 | new | 228 | 5,700 | 4,270 | 1,430 | 0 | reference dataset (5,700 rows) |
@@ -17,11 +18,11 @@ data/sources.json.
 | 2024/2025 | combined | 266 | 6,650 | 5,583 | 1,067 | 0 | reference dataset (6,650 rows) |
 | 2025/2026 | combined | 260 | 6,500 | 5,474 | 1,026 | 0 | reference dataset (6,500 rows) |
 
-Totals: 61,050 rows (49,280 VALUE, 11,770 NQC, 0 NOT_OFFERED).
+Totals: 66,525 rows (53,600 VALUE, 12,925 NQC, 0 NOT_OFFERED).
 
 ## Notes
 
-- 2017/2018 is missing: no official PDF in data/raw/2017_2018/ yet (tried https://www.ugc.ac.lk/downloads/admissions/cutoff_2018/COP_2017_2018-ENGLISH.pdf: HTTP 404 on 2026-12-22).
+- 2017/2018 comes from our extraction of `2021_COP_2017_2018-ENGLISH.pdf` (origin: web.archive.org snapshot 20180826142053 of http://www.ugc.ac.lk/attachments/2021_COP_2017_2018-ENGLISH.pdf; sha256 `60831865b42f...`; every cell cross-checked with camelot, see crosscheck_2017_2018.md).
 - 2020/2021: no separate old-syllabus 2020/21 table found (data/raw/2020_2021_old/ is empty or missing); only the new syllabus is covered.
 - 2019/2020 has separate old- and new-syllabus tables; they are never mixed.
 - Reference cells replaced by PDF-confirmed overrides: 0 (see overrides.md).
