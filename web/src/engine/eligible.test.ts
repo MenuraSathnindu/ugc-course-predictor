@@ -1,0 +1,105 @@
+import { describe, expect, it } from 'vitest'
+
+import { course, coursesData, districtsData, params, seriesData } from './__fixtures__/load'
+import { eligibility } from './eligible'
+import { createEngine, predictCourse } from './engine'
+import { STREAMS, type Course, type Stream, type Student } from './types'
+
+const engine = createEngine({
+  params,
+  series: seriesData,
+  courses: coursesData,
+  districts: districtsData,
+})
+
+function student(stream: Stream, z = 1.5, district = 'colombo'): Student {
+  return { district, stream, z }
+}
+
+describe('eligibility by stream (course_stream + stream_quota_series)', () => {
+  it('Management Studies (TV) shows for a Bio student via series B (any combination)', () => {
+    const e = eligibility(course('022R'), 'BIO')
+    expect(e.shown).toBe(true)
+    expect(e.series.map((s) => s.stream_quota)).toEqual(['ANY'])
+    const p = predictCourse(engine, course('022R'), student('BIO'))
+    expect(p.status).toBe('scored')
+    expect(p.seriesUsed).toBe('ANY')
+  })
+
+  it('a Commerce student competes in both TV series and gets the higher p', () => {
+    const p = predictCourse(engine, course('022R'), student('COMMERCE', 1.25))
+    expect(p.candidates.map((c) => c.stream_quota).sort()).toEqual(['ANY', 'COMMERCE'])
+    const best = Math.max(...p.candidates.map((c) => c.p))
+    expect(p.p).toBe(best)
+    expect(p.candidates.find((c) => c.stream_quota === p.seriesUsed)!.p).toBe(best)
+  })
+
+  it("MIT's Bio series is not used for a Phys student", () => {
+    const e = eligibility(course('027D'), 'PHYS')
+    expect(e.series.map((s) => s.stream_quota)).toEqual(['OTHER'])
+    const p = predictCourse(engine, course('027D'), student('PHYS'))
+    expect(p.seriesUsed).toBe('OTHER')
+    expect(p.candidates.map((c) => c.stream_quota)).toEqual(['OTHER'])
+  })
+
+  it('029 shows for every stream, with the subject-prerequisite note', () => {
+    for (const s of STREAMS) {
+      expect(eligibility(course('029W'), s).shown).toBe(true)
+      const p = predictCourse(engine, course('029W'), student(s))
+      expect(p.notes.map((n) => n.key)).toContain('subjectPrerequisite')
+    }
+  })
+
+  it('118 shows for BIO and PHYS only', () => {
+    const shown = STREAMS.filter((s) => eligibility(course('118D'), s).shown)
+    expect(shown).toEqual(['BIO', 'PHYS'])
+    expect(predictCourse(engine, course('118D'), student('ARTS')).status).toBe('not_eligible')
+  })
+
+  it('eligibility-uncertain courses are shown to every stream with a warning, never hidden', () => {
+    const uncertain: Course = { ...course('118D'), eligibility_uncertain: true }
+    for (const s of STREAMS) {
+      const e = eligibility(uncertain, s)
+      expect(e.shown).toBe(true)
+      expect(e.uncertain).toBe(true)
+      const p = predictCourse(engine, uncertain, student(s))
+      expect(p.status).toBe('scored')
+      expect(p.notes.map((n) => n.key)).toContain('eligibilityUncertain')
+    }
+  })
+
+  it('a course without history or usable fallback is shown with status no_history', () => {
+    const fresh: Course = {
+      ...course('141D'),
+      course_id: 'no-such-course',
+      has_history: false,
+    }
+    const p = predictCourse(engine, fresh, student('OTHER'))
+    expect(p.status).toBe('no_history')
+    expect(p.p).toBeNull()
+    expect(p.reason).toBeTruthy()
+  })
+})
+
+describe('engine data', () => {
+  it('refuses data from another data_version', () => {
+    expect(() =>
+      createEngine({
+        params,
+        series: { ...seriesData, data_version: 'sha256:other' },
+        courses: coursesData,
+        districts: districtsData,
+      }),
+    ).toThrow(/data_version/)
+  })
+  it('scores every 2025/26 course for an eligible student', () => {
+    for (const c of coursesData.courses) {
+      const p = predictCourse(engine, c, student(c.streams[0]!, 1.2, 'kandy'))
+      expect({ uni: c.uni_code, status: p.status, inOpenUnit: p.p! > 0 && p.p! < 1 }).toEqual({
+        uni: c.uni_code,
+        status: 'scored',
+        inOpenUnit: true,
+      })
+    }
+  })
+})
